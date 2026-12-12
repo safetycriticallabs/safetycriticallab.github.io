@@ -34,8 +34,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True   # importing stamp_shell must not leave a __pycache__ folder in this public repository
+from stamp_shell import nav_html   # noqa: E402
+
 HERE = Path(__file__).parent
-SHELL_SRC = HERE / "position.html"   # nav and footer copied verbatim, as generate_faq.py does
+SHELL_SRC = HERE / "position.html"   # the footer is copied verbatim from here; the header comes from stamp_shell.py
 OUT = HERE / "requirements.html"
 
 TITLE = "Every Requirement in the AI Requirements Framework | Safety Critical Labs"
@@ -162,8 +165,7 @@ if not areas:
     sys.exit("generate_requirements.py: no area entries found in framework.json")
 
 shell = SHELL_SRC.read_text()
-nav = grab(r'<nav class="global-nav".*?</nav>', shell, "the global nav")
-nav = nav.replace(' class="active"', '')   # position.html marks itself active; this page is not Position
+nav = nav_html("requirements")   # the header is written once, in stamp_shell.py, and marks this page's own link
 footer = grab(r'<footer class="site-footer".*?</footer>', shell, "the site footer")
 
 sections, n_subs = [], 0

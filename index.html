@@ -927,10 +927,10 @@
      button (theirs is black; ours is the brand blue) with light text. ── */
   .gn-text { font-weight: 700; letter-spacing: 0.02em; }
   .gn-text-full { font-size: 19px; }
-  @media (min-width: 881px) {
-    .gn-links { margin-left: auto; gap: clamp(18px, 2vw, 28px); }  /* right cluster + tighter word spacing */
-    .gn-search { margin-left: 12px !important; }  /* nudge the words a bit further right */
-  }
+  /* The spacing of the doors and of the Ask SCL button is set once, in
+     styles.css: the doors' gap and the magnifier's margin in its min-width
+     881px block, the Ask SCL button from 1000px in THE BAR. This page held
+     its own copy until 2026-12-12. */
   .gn-cta {
     background: #0C2242 !important;
     color: #FAF9F5 !important;
@@ -951,16 +951,16 @@
   /* No hairline under the header. */
   .global-nav { border-bottom: none !important; }
 
-  /* ── Nav dropdowns (Company / Briefings) — reuse the shared .gn-dropdown
-     component (styles.css). Desktop only: match the toggle to the other nav
-     links and recolor the flyout panel to this page's palette (dark navy panel
+  /* ── Nav dropdowns: reuse the shared .gn-dropdown
+     component (styles.css). Desktop only: recolor the flyout panel to this
+     page's palette (dark navy panel
      + cream items; the body* navy rule would otherwise hide cream text). Restored
      to navy 2026-09-11 after a spell as a beige panel. Mobile
-     uses the shared hamburger-accordion styling untouched. ── */
+     uses the shared hamburger-accordion styling untouched. The doors' size
+     and case are set once, in styles.css (THE BAR). ── */
   @media (min-width: 881px) {
     .gn-dropdown-toggle {
-      font-family: var(--sans); font-size: 13px; font-weight: 500;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      font-family: var(--sans); font-weight: 500;
       color: #0C2242 !important; padding: 8px 0;
     }
     .gn-dropdown-menu {
@@ -2226,7 +2226,7 @@ html.vt-fw::view-transition-new(root) { animation-duration: 0.2s; }
     </svg>
 
 <!-- NAV -->
-<nav class="global-nav">
+<nav class="global-nav" aria-label="Site">
   <div class="global-nav-inner">
     <a href="/" class="gn-wordmark" aria-label="Safety Critical Labs">
       <span class="gn-text gn-text-full"><em>Safety Critical</em> Labs</span><span class="gn-text gn-text-abbr" aria-hidden="true">SCL</span>
@@ -2235,10 +2235,28 @@ html.vt-fw::view-transition-new(root) { animation-duration: 0.2s; }
       <span></span><span></span><span></span>
     </button>
     <ul class="gn-links">
-      <li><a href="/framework">Framework</a></li>
-      <li><a href="/process">Process</a></li>
       <li class="gn-dropdown">
-        <button class="gn-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Company <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <ul class="gn-dropdown-menu">
+          <li><a href="/framework">Framework</a></li>
+          <li><a href="/requirements">Requirements</a></li>
+          <li><a href="/glossary">Glossary</a></li>
+          <li><a href="/documents">Documents</a></li>
+          <li><a href="/evidence">Evidence</a></li>
+        </ul>
+      </li>
+      <li class="gn-dropdown">
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Certification">Certification</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <ul class="gn-dropdown-menu">
+          <li><a href="/process">Process</a></li>
+          <li><a href="/assess">Assess</a></li>
+          <li><a href="/verify">Verify</a></li>
+          <li><a href="/deliverables">What SCL issues</a></li>
+          <li><a href="/mark">The SCL mark</a></li>
+        </ul>
+      </li>
+      <li class="gn-dropdown">
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Company">Company</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
           <li><a href="/position">Position</a></li>
           <li><a href="/expertise">Expertise</a></li>
@@ -2247,7 +2265,7 @@ html.vt-fw::view-transition-new(root) { animation-duration: 0.2s; }
         </ul>
       </li>
       <li class="gn-dropdown">
-        <button class="gn-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Briefings <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="News">News</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
           <li><a href="/news">News</a></li>
           <li><a href="/updates">Updates</a></li>
@@ -2256,10 +2274,11 @@ html.vt-fw::view-transition-new(root) { animation-duration: 0.2s; }
       </li>
     </ul>
     <a href="/search" class="gn-search" aria-label="Ask SCL" title="Ask SCL">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="gn-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/>
         <line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
+      <span class="gn-search-text">Ask SCL</span>
     </a>
     <a href="/contact" class="gn-cta">Get Certified</a>
   </div>

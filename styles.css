@@ -845,6 +845,150 @@ h2.section-title {
   .gn-links > li > a { color: #0C2242; }
 }
 
+/* ═══════════════════════════════════════════════════════════
+   THE BAR (2026-12-12)
+   Four doors, each a menu, written with one capital at 14px. Ask SCL in words
+   as a quiet button beside Get Certified. A menu opens under the pointer, on a
+   click or a tap, or from the keyboard (nav.js); it arrives in 200ms and
+   leaves in 150ms. The markup is written by stamp_shell.py, once for every
+   page.
+   Every selector here starts at .global-nav. index.html's own <style> holds
+   an older copy of the shell and is parsed after this file, so a bare class
+   here would lose to it. framework.html and assess.html recolor the bar for
+   the night with the same prefix, later in the page, and so still win.
+   ═══════════════════════════════════════════════════════════ */
+
+/* One capital and no spacing: the doors and the links under them, at every width. */
+.global-nav .gn-dropdown-toggle,
+.global-nav .gn-dropdown-menu a { text-transform: none; letter-spacing: 0; }
+/* The door that holds the page being read. */
+.global-nav .gn-dropdown-toggle.has-active { color: #0C2242; font-weight: 600; }
+/* The Ask SCL button holds a magnifier and its name. Below 1000px it shows
+   the magnifier, as it always has; from 1000px it shows the name. */
+.global-nav .gn-search-text { display: none; }
+
+/* The copy of Get Certified at the foot of the phone sheet (nav.js) is a link
+   inside .gn-links, so the older hover rule for links in the bar recolored
+   its words under a mouse pointer and they could not be read on the button.
+   It keeps the button's own words. framework.html and assess.html, where the
+   button is light, answer this with navy. */
+.global-nav .gn-links .gn-menu-cta-item .gn-cta:hover { color: #FAF9F5 !important; text-decoration: none; }
+
+@media (min-width: 881px) {
+  .global-nav .gn-dropdown-toggle { font-size: 14px; transition: color 0.15s ease; }
+  .global-nav .gn-dropdown-menu a { font-size: 14px; }
+  /* The door of the page being read is set heavier (above), and a heavier
+     label is wider. Each label therefore keeps the room of its heavier form
+     (an unseen second copy, from the data-label stamp_shell.py writes), so
+     the doors stand in the same place on every page. */
+  .global-nav .gn-dropdown-toggle .gn-lbl { display: inline-grid; justify-items: center; }
+  .global-nav .gn-dropdown-toggle .gn-lbl::after {
+    content: attr(data-label); content: attr(data-label) / "";
+    font-weight: 600; height: 0; overflow: hidden; visibility: hidden;
+    pointer-events: none; -webkit-user-select: none; user-select: none;
+  }
+  /* If the bar is ever asked to hold more than it has room for, the wordmark
+     gives up its tail and the buttons at the far end stay inside the window.
+     A reader's own wider letter spacing does it from 881px to about 970px
+     and from 1000px to about 1060px; so does a font much wider than DM Sans
+     standing in for it. The margin keeps what is left of the wordmark from
+     touching the first door. Where there is room it changes nothing: it
+     takes 8px of the room between the wordmark and the first door, and the
+     doors' own margin, which fills that room, gives them up. That room is
+     27px at its least in DM Sans, and it was measured at 25, 21 and 9px
+     with the Mac's own font, Arial and Tahoma in its place: a wider margin
+     here would cut the wordmark for a visitor whose DM Sans did not
+     arrive. */
+  .global-nav .gn-wordmark { flex-shrink: 1; min-width: 0; margin-right: 8px; }
+  /* The door of the open menu is underlined, so the panel is seen to belong
+     to it while the pointer is inside the panel. The underline takes the
+     door's own color, so it holds on paper and on the night. */
+  .global-nav .gn-dropdown.open > .gn-dropdown-toggle {
+    text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;
+  }
+  /* A menu is always laid out and is shown by fading, so that it can arrive
+     and leave. Hidden, it takes no pointer and no focus. */
+  .global-nav .gn-dropdown-menu {
+    display: block; visibility: hidden; opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+  }
+  /* The second and third lines are for the moment before nav.js has run, and
+     for a browser with scripts off: there a menu opens under the pointer or
+     when its door has the focus. nav.js marks the bar .gn-js as it starts and
+     from then on opens and closes the menus itself. */
+  .global-nav .gn-dropdown.open .gn-dropdown-menu,
+  .global-nav:not(.gn-js) .gn-dropdown:hover .gn-dropdown-menu,
+  .global-nav:not(.gn-js) .gn-dropdown:focus-within .gn-dropdown-menu {
+    visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+  }
+  /* The 12px between a door and its menu belongs to the menu, so the pointer
+     can cross it without the menu closing. */
+  .global-nav .gn-dropdown-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 13px; }
+  /* The last menu reaches under the two buttons at the end of the bar, and
+     that strip would take their lowest pixels. The buttons stand above it. */
+  .global-nav .gn-search,
+  .global-nav .global-nav-inner > .gn-cta { position: relative; z-index: 301; }
+  /* With no script a menu that is leaving can still be caught by the pointer
+     for the 150ms it stays visible, which is the only grace CSS can give. */
+  .global-nav:not(.gn-js) .gn-dropdown-menu { pointer-events: auto; }
+  /* Going from one open door to the next, or leaving for a chosen page, the
+     menus and the arrows of their doors change at once (nav.js). */
+  .global-nav.gn-cut .gn-dropdown-menu,
+  .global-nav.gn-cut .gn-dropdown-arrow { transition: none !important; }
+  /* The keyboard's place in a menu: the row lights as it does under the
+     pointer and carries a ring that can be read on the navy panel. The
+     browser's own ring is blue on navy there. The corners are said again
+     because framework.html and assess.html give every focused link in the
+     bar corners of 4px, and the row under the pointer has 6px. */
+  .global-nav .gn-dropdown-menu a:focus-visible {
+    color: #FAF9F5 !important; background: rgba(250,249,245,0.10); border-radius: 6px;
+    outline: 2px solid #79A8D5; outline-offset: -2px;
+  }
+}
+@media (min-width: 881px) and (hover: hover) {
+  /* A link under the pointer in a menu: cream on a lighter row, on every
+     page. The older rule for links in the bar (.gn-links a:hover) would turn
+     it blue and underline it, and its own page's link navy, neither of which
+     can be read on the navy panel. */
+  .global-nav .gn-dropdown-menu a:hover,
+  .global-nav .gn-dropdown-menu a.active:hover {
+    color: #FAF9F5 !important; background: rgba(250,249,245,0.10); text-decoration: none;
+  }
+}
+@media (min-width: 881px) and (prefers-reduced-motion: reduce) {
+  .global-nav .gn-dropdown .gn-dropdown-menu,
+  .global-nav:not(.gn-js) .gn-dropdown:hover .gn-dropdown-menu,
+  .global-nav:not(.gn-js) .gn-dropdown:focus-within .gn-dropdown-menu,
+  .global-nav .gn-dropdown.open .gn-dropdown-menu { transform: none; transition: none; }
+}
+@media (forced-colors: active) {
+  /* The three bars of the menu button are painted as backgrounds, which
+     forced colors takes away: without this the button cannot be seen, open
+     or closed. framework.html and assess.html color the bars later in the
+     page with this same selector, hence !important. */
+  .global-nav .gn-hamburger span { background: CanvasText !important; forced-color-adjust: none; }
+}
+@media (min-width: 881px) and (forced-colors: active) {
+  /* The lighter row cannot show where colors are forced, so there the link
+     under the pointer is underlined. */
+  .global-nav .gn-dropdown-menu a:hover,
+  .global-nav .gn-dropdown-menu a.active:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (min-width: 1000px) {
+  .global-nav .gn-search {
+    width: auto; height: 40px; padding: 0 18px; margin-left: 28px; margin-right: 10px;
+    border: 1px solid transparent;   /* shows as an edge where colors are forced */
+    border-radius: 8px; background: rgba(12,34,66,0.06);
+    font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .global-nav .gn-search:hover { color: #0C2242; background: rgba(12,34,66,0.11); transform: none; }
+  .global-nav .gn-search.active { background: rgba(12,34,66,0.11); }
+  .global-nav .gn-search-icon { display: none; }
+  .global-nav .gn-search-text { display: inline; }
+}
+
 /* ── Inner hero: flat cream, navy ink ── */
 .inner-hero { background: #FAF9F5; border-bottom: none; }
 .inner-hero h1 { color: #0C2242; }

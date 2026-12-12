@@ -991,11 +991,17 @@ html.fwx-door.fwx-scene .pub-standard-rows > .btn:focus-visible, html.fwx-door.f
 .global-nav .gn-links a, .global-nav .gn-dropdown-toggle, .global-nav .gn-search { color: rgba(250,249,245,0.82); }
 .global-nav .gn-links a.active, .global-nav .gn-dropdown-toggle.has-active { color: #FAF9F5 !important; }
 .global-nav .gn-search:hover { color: #FAF9F5; }
+@media (min-width: 1000px) {   /* the Ask SCL button in words (styles.css, THE BAR) */
+  .global-nav .gn-search { color: #FAF9F5; background: rgba(250,249,245,0.12); }
+  .global-nav .gn-search:hover, .global-nav .gn-search.active { background: rgba(250,249,245,0.2); }
+}
 @media (hover: hover) {
   .global-nav .gn-links a:hover, .global-nav .gn-links a.active:hover, .global-nav .gn-dropdown-toggle:hover { color: #FAF9F5 !important; }
 }
 .global-nav .gn-cta { background: #FAF9F5 !important; color: #0C2242 !important; border-color: #FAF9F5 !important; }
 .global-nav .gn-cta:hover { background: #EBF1F8 !important; border-color: #EBF1F8 !important; color: #0C2242 !important; }
+/* The copy of this button in the phone sheet: styles.css (THE BAR) holds its words cream under a pointer, and here the button is light. */
+.global-nav .gn-links .gn-menu-cta-item .gn-cta:hover { color: #0C2242 !important; }
 .global-nav .gn-hamburger span { background: #FAF9F5; }
 .global-nav a:focus-visible, .global-nav button:focus-visible, .global-nav .gn-dropdown-toggle:focus-visible { outline: 2px solid #79A8D5; outline-offset: 3px; border-radius: 4px; }
 @media (min-width: 881px) {
@@ -1341,7 +1347,7 @@ html.vt-go::view-transition-group(site-nav) { z-index: 1; }
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
-<nav class="global-nav">
+<nav class="global-nav" aria-label="Site">
   <div class="global-nav-inner">
     <a href="/" class="gn-wordmark" aria-label="Safety Critical Labs">
       <span class="gn-text gn-text-full"><em>Safety Critical</em> Labs</span><span class="gn-text gn-text-abbr" aria-hidden="true">SCL</span>
@@ -1350,10 +1356,28 @@ html.vt-go::view-transition-group(site-nav) { z-index: 1; }
       <span></span><span></span><span></span>
     </button>
     <ul class="gn-links">
-      <li><a href="/framework" class="active">Framework</a></li>
-      <li><a href="/process">Process</a></li>
       <li class="gn-dropdown">
-        <button class="gn-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Company <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <button class="gn-dropdown-toggle has-active" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <ul class="gn-dropdown-menu">
+          <li><a href="/framework" class="active" aria-current="page">Framework</a></li>
+          <li><a href="/requirements">Requirements</a></li>
+          <li><a href="/glossary">Glossary</a></li>
+          <li><a href="/documents">Documents</a></li>
+          <li><a href="/evidence">Evidence</a></li>
+        </ul>
+      </li>
+      <li class="gn-dropdown">
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Certification">Certification</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <ul class="gn-dropdown-menu">
+          <li><a href="/process">Process</a></li>
+          <li><a href="/assess">Assess</a></li>
+          <li><a href="/verify">Verify</a></li>
+          <li><a href="/deliverables">What SCL issues</a></li>
+          <li><a href="/mark">The SCL mark</a></li>
+        </ul>
+      </li>
+      <li class="gn-dropdown">
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Company">Company</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
           <li><a href="/position">Position</a></li>
           <li><a href="/expertise">Expertise</a></li>
@@ -1362,7 +1386,7 @@ html.vt-go::view-transition-group(site-nav) { z-index: 1; }
         </ul>
       </li>
       <li class="gn-dropdown">
-        <button class="gn-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Briefings <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
+        <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="News">News</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
           <li><a href="/news">News</a></li>
           <li><a href="/updates">Updates</a></li>
@@ -1371,10 +1395,11 @@ html.vt-go::view-transition-group(site-nav) { z-index: 1; }
       </li>
     </ul>
     <a href="/search" class="gn-search" aria-label="Ask SCL" title="Ask SCL">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="gn-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/>
         <line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
+      <span class="gn-search-text">Ask SCL</span>
     </a>
     <a href="/contact" class="gn-cta">Get Certified</a>
   </div>
@@ -3146,6 +3171,9 @@ gsap.utils.toArray('.slide-right').forEach(function(el) {
       if (!SCROLL_KEYS[ev.key]) return;
       var tg = ev.target && ev.target.tagName;
       if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (ev.target && ev.target.isContentEditable)) return;
+      /* Space on a button presses the button and scrolls nothing, so it is
+         let through: the four doors of the bar are buttons. */
+      if (tg === 'BUTTON' && (ev.key === ' ' || ev.key === 'Spacebar')) return;
     }
     if (ev.cancelable) ev.preventDefault();
   }

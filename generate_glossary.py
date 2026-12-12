@@ -50,8 +50,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True   # importing stamp_shell must not leave a __pycache__ folder in this public repository
+from stamp_shell import nav_html   # noqa: E402
+
 HERE = Path(__file__).parent
-SHELL_SRC = HERE / "position.html"   # nav and footer copied verbatim, as the other generators do
+SHELL_SRC = HERE / "position.html"   # the footer is copied verbatim from here; the header comes from stamp_shell.py
 SRC = HERE / "framework.json"
 OUT = HERE / "glossary.html"
 
@@ -291,8 +294,7 @@ def grab(pattern, text, what):
     return m.group(0)
 
 
-nav = grab(r'<nav class="global-nav".*?</nav>', shell, "the global nav")
-nav = nav.replace(' class="active"', '')   # position.html marks itself active; this page is not Position
+nav = nav_html("glossary")   # the header is written once, in stamp_shell.py, and marks this page's own link
 footer = grab(r'<footer class="site-footer".*?</footer>', shell, "the site footer")
 updated = data.get("updated", "")
 version = data.get("version", "")

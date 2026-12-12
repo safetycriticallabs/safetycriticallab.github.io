@@ -31,8 +31,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True   # importing stamp_shell must not leave a __pycache__ folder in this public repository
+from stamp_shell import nav_html   # noqa: E402
+
 HERE = Path(__file__).parent
-SHELL_SRC = HERE / "position.html"   # nav and footer are copied verbatim from here
+SHELL_SRC = HERE / "position.html"   # the footer is copied verbatim from here; the header comes from stamp_shell.py
 OUT = HERE / "questions.html"
 
 TITLE = "Questions About AI Certification, Answered | Safety Critical Labs"
@@ -74,8 +77,7 @@ for e in entries:
     seen.add(eid)
 
 shell = SHELL_SRC.read_text()
-nav = grab(r'<nav class="global-nav".*?</nav>', shell, "the global nav")
-nav = nav.replace(' class="active"', '')   # position.html marks itself active; this page is not Position
+nav = nav_html("questions")   # the header is written once, in stamp_shell.py; /questions is in no menu, so nothing in it is marked
 footer = grab(r'<footer class="site-footer".*?</footer>', shell, "the site footer")
 
 blocks = []

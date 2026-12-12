@@ -398,101 +398,6 @@ h2.section-title {
   }
 }
 
-/* ─── FOOTER (superseded by the navy footer below; kept for the layout rules) ─── */
-.site-footer {
-  background: var(--cream-2);
-  padding: 0;
-  border-top: 1px solid rgba(46,109,180,0.18);
-}
-
-.footer-inner {
-  max-width: calc(var(--content-max) + 80px);
-  margin: 0 auto;
-  padding: 88px 40px 32px;
-}
-
-/* Column grid */
-.footer-cols {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 48px;
-  margin-bottom: 64px;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.footer-col-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 6px;
-}
-
-.footer-col a {
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(46,109,180,0.72);
-  text-decoration: none;
-  transition: color 0.25s;
-  letter-spacing: 0.01em;
-}
-.footer-col a:hover { color: var(--blue-dk); }
-
-.footer-divider {
-  height: 1px;
-  background: rgba(46,109,180,0.18);
-  margin: 0 0 24px;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.footer-copyright {
-  font-size: 13px;
-  color: rgba(46,109,180,0.6);
-}
-
-.footer-version {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(46,109,180,0.5);
-}
-
-.footer-meta {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-}
-
-.footer-meta a {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(46,109,180,0.6);
-  text-decoration: none;
-  transition: color 0.25s;
-}
-.footer-meta a:hover { color: var(--blue); }
-
-/* Legacy footer markup support — hidden so old pages don't break visually */
-.footer-top, .footer-wordmark { display: none; }
-
 /* ─── RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 880.98px) {
   /* One 24px phone gutter, matching .inner-hero and .page-section below, so the
@@ -586,42 +491,6 @@ h2.section-title {
   .inner-hero h1 { font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; }
   .inner-hero-lead { font-size: 15px; padding-left: 16px; }
   .page-section { padding: calc(var(--section-space) / 2) 24px; }
-  .footer-inner { padding: 48px 24px 24px; }
-  .footer-top {
-    flex-direction: column;
-    gap: 28px;
-  }
-  .footer-top--row {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 28px;
-  }
-  .footer-top--row .footer-wordmark .footer-seal {
-    width: 140px;
-  }
-  .footer-top--row .footer-content {
-    align-items: center;
-    text-align: center;
-  }
-  .footer-top--row .footer-nav-row {
-    justify-content: center;
-  }
-  .footer-top--row .footer-tagline {
-    text-align: center;
-    margin: 0 auto;
-  }
-  .footer-nav-row {
-    justify-content: center;
-    gap: 20px 24px;
-  }
-  .footer-tagline { margin: 0 auto; font-size: 14px; }
-  .footer-divider { margin: 36px 0 18px; }
-  .footer-bottom {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
 
 }
 
@@ -816,10 +685,13 @@ h2.section-title {
   .gn-links { margin-left: auto; gap: clamp(18px, 2vw, 28px); }
   .gn-search { margin-left: 12px; }
   .gn-dropdown-toggle { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #0C2242; padding: 8px 0; }
-  .gn-dropdown-menu { left: 0; right: auto; background: rgba(12,34,66,0.97); border: 1px solid rgba(250,249,245,0.14); box-shadow: 0 14px 34px rgba(12,34,66,0.30); border-radius: 10px; padding: 8px; }
-  .gn-dropdown-menu a { color: rgba(250,249,245,0.72); padding: 9px 14px; border-radius: 6px; }
-  .gn-dropdown-menu a:hover { color: #FAF9F5; background: rgba(250,249,245,0.10); }
-  .gn-dropdown-menu a.active { color: #FAF9F5; }
+  /* A menu stands on white with navy words (2026-12-12; a navy panel with
+     light words before that). framework.html and assess.html keep the
+     night's panel and its light words, in their own <style>. */
+  .gn-dropdown-menu { left: 0; right: auto; background: #FFFFFF; border: 1px solid rgba(12,34,66,0.12); box-shadow: 0 12px 32px rgba(12,34,66,0.10); border-radius: 10px; padding: 8px; }
+  .gn-dropdown-menu a { color: rgba(12,34,66,0.72); padding: 9px 14px; border-radius: 6px; }
+  .gn-dropdown-menu a:hover { color: #0C2242; background: rgba(12,34,66,0.06); }
+  .gn-dropdown-menu a.active { color: #0C2242; }
 }
 @media (max-width: 880.98px) {   /* same bound as the phone accordion block above, so no band is left uncovered */
   .gn-dropdown-toggle { text-transform: uppercase; letter-spacing: -0.01em; color: #0C2242; }
@@ -875,8 +747,18 @@ h2.section-title {
 .global-nav .gn-links .gn-menu-cta-item .gn-cta:hover { color: #FAF9F5 !important; text-decoration: none; }
 
 @media (min-width: 881px) {
-  .global-nav .gn-dropdown-toggle { font-size: 14px; transition: color 0.15s ease; }
+  /* A door changes at once. When its menu opens its words turn light and its
+     fill turns navy in the same frame, and they turn back the same way. Faded
+     over 150ms they crossed: the words were the color of the ground under
+     them on the way, and for a few frames the label could not be read. */
+  .global-nav .gn-dropdown-toggle { font-size: 14px; transition: none; }
   .global-nav .gn-dropdown-menu a { font-size: 14px; }
+  /* The words of a menu, navy on its white panel. They are marked important
+     because the home page paints everything under body navy at full
+     strength, and a link at rest would stand darker there than on any other
+     page. */
+  .global-nav .gn-dropdown-menu a { color: rgba(12,34,66,0.72) !important; }
+  .global-nav .gn-dropdown-menu a.active { color: #0C2242 !important; }
   /* The door of the page being read is set heavier (above), and a heavier
      label is wider. Each label therefore keeps the room of its heavier form
      (an unseen second copy, from the data-label stamp_shell.py writes), so
@@ -892,7 +774,11 @@ h2.section-title {
      A reader's own wider letter spacing does it from 881px to about 970px
      and from 1000px to about 1060px; so does a font much wider than DM Sans
      standing in for it. The margin keeps what is left of the wordmark from
-     touching the first door. Where there is room it changes nothing: it
+     touching the first door's words. The fill of that door, which shows
+     while its menu is open, and the door's own click area reach 10px nearer
+     than its words do, so in those cases they lie over the last 2px of what
+     is left of the wordmark; it is left so, for the reason this note ends
+     on. Where there is room the margin changes nothing: it
      takes 8px of the room between the wordmark and the first door, and the
      doors' own margin, which fills that room, gives them up. That room is
      27px at its least in DM Sans, and it was measured at 25, 21 and 9px
@@ -900,12 +786,30 @@ h2.section-title {
      here would cut the wordmark for a visitor whose DM Sans did not
      arrive. */
   .global-nav .gn-wordmark { flex-shrink: 1; min-width: 0; margin-right: 8px; }
-  /* The door of the open menu is underlined, so the panel is seen to belong
-     to it while the pointer is inside the panel. The underline takes the
-     door's own color, so it holds on paper and on the night. */
-  .global-nav .gn-dropdown.open > .gn-dropdown-toggle {
-    text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;
-  }
+  /* The door of the open menu is filled, so the panel is seen to belong to it
+     while the pointer is inside the panel: navy with light words, as the
+     filled button at the end of the bar is (2026-12-12; it was underlined
+     before that). Every door keeps the room of the fill at all times and
+     gives the same room back as a margin, so no door and no label moves
+     when one is filled, and a menu opens flush with the left edge of its
+     door. The corners are said with this many classes because a door with
+     the keyboard's focus is given corners of 4px further down this file
+     and, on framework.html and assess.html, in the page itself. Those two
+     pages fill the door with their own light button's colors. */
+  .global-nav .gn-links .gn-dropdown > .gn-dropdown-toggle { padding: 8px 10px; margin: 0 -10px; border-radius: 8px; }
+  .global-nav .gn-dropdown-menu { left: -10px; }
+  .global-nav .gn-dropdown.open > .gn-dropdown-toggle,
+  .global-nav:not(.gn-js) .gn-dropdown:hover > .gn-dropdown-toggle,
+  .global-nav:not(.gn-js) .gn-dropdown:focus-within > .gn-dropdown-toggle { background: #0C2242; }
+  /* The label and the arrow are named beside the door because the home page
+     colors every element under body by name, and they would stay navy on the
+     navy fill. */
+  .global-nav .gn-dropdown.open > .gn-dropdown-toggle,
+  .global-nav .gn-dropdown.open > .gn-dropdown-toggle > span,
+  .global-nav:not(.gn-js) .gn-dropdown:hover > .gn-dropdown-toggle,
+  .global-nav:not(.gn-js) .gn-dropdown:hover > .gn-dropdown-toggle > span,
+  .global-nav:not(.gn-js) .gn-dropdown:focus-within > .gn-dropdown-toggle,
+  .global-nav:not(.gn-js) .gn-dropdown:focus-within > .gn-dropdown-toggle > span { color: #FAF9F5 !important; }
   /* A menu is always laid out and is shown by fading, so that it can arrive
      and leave. Hidden, it takes no pointer and no focus. */
   .global-nav .gn-dropdown-menu {
@@ -933,27 +837,28 @@ h2.section-title {
      for the 150ms it stays visible, which is the only grace CSS can give. */
   .global-nav:not(.gn-js) .gn-dropdown-menu { pointer-events: auto; }
   /* Going from one open door to the next, or leaving for a chosen page, the
-     menus and the arrows of their doors change at once (nav.js). */
+     menus, the arrows of their doors and the fill of the doors change at
+     once (nav.js). */
   .global-nav.gn-cut .gn-dropdown-menu,
-  .global-nav.gn-cut .gn-dropdown-arrow { transition: none !important; }
-  /* The keyboard's place in a menu: the row lights as it does under the
-     pointer and carries a ring that can be read on the navy panel. The
-     browser's own ring is blue on navy there. The corners are said again
+  .global-nav.gn-cut .gn-dropdown-arrow,
+  .global-nav.gn-cut .gn-dropdown-toggle { transition: none !important; }
+  /* The keyboard's place in a menu: the row darkens as it does under the
+     pointer and carries a ring inside the row. The corners are said again
      because framework.html and assess.html give every focused link in the
-     bar corners of 4px, and the row under the pointer has 6px. */
+     bar corners of 4px, and the row under the pointer has 6px. Those two
+     pages color the row and the ring for the night. */
   .global-nav .gn-dropdown-menu a:focus-visible {
-    color: #FAF9F5 !important; background: rgba(250,249,245,0.10); border-radius: 6px;
-    outline: 2px solid #79A8D5; outline-offset: -2px;
+    color: #0C2242 !important; background: rgba(12,34,66,0.06); border-radius: 6px;
+    outline: 2px solid var(--blue-dk); outline-offset: -2px;
   }
 }
 @media (min-width: 881px) and (hover: hover) {
-  /* A link under the pointer in a menu: cream on a lighter row, on every
-     page. The older rule for links in the bar (.gn-links a:hover) would turn
-     it blue and underline it, and its own page's link navy, neither of which
-     can be read on the navy panel. */
+  /* A link under the pointer in a menu: full navy on a faintly darker row.
+     The older rule for links in the bar (.gn-links a:hover) would turn it
+     blue and underline it. */
   .global-nav .gn-dropdown-menu a:hover,
   .global-nav .gn-dropdown-menu a.active:hover {
-    color: #FAF9F5 !important; background: rgba(250,249,245,0.10); text-decoration: none;
+    color: #0C2242 !important; background: rgba(12,34,66,0.06); text-decoration: none;
   }
 }
 @media (min-width: 881px) and (prefers-reduced-motion: reduce) {
@@ -970,10 +875,14 @@ h2.section-title {
   .global-nav .gn-hamburger span { background: CanvasText !important; forced-color-adjust: none; }
 }
 @media (min-width: 881px) and (forced-colors: active) {
-  /* The lighter row cannot show where colors are forced, so there the link
-     under the pointer is underlined. */
+  /* The darker row cannot show where colors are forced, so there the link
+     under the pointer is underlined. Nor can the fill of the open door, so
+     there the door is underlined, as it was on every screen before the fill. */
   .global-nav .gn-dropdown-menu a:hover,
   .global-nav .gn-dropdown-menu a.active:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .global-nav .gn-dropdown.open > .gn-dropdown-toggle {
+    text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;
+  }
 }
 @media (min-width: 1000px) {
   .global-nav .gn-search {
@@ -1142,34 +1051,97 @@ h2.section-title {
 }
 
 
-/* ── Footer: dark-navy block (SCL mark + grouped columns, no socials) ── */
-.site-footer { background: #0C2242; border-top: none; margin-top: 40px; }
-.site-footer .footer-inner { padding-top: 156px; padding-bottom: 116px; min-height: 480px; }
-.footer-top { display: flex; gap: clamp(56px, 9vw, 150px); align-items: stretch; }
-.footer-brand { flex: 0 0 auto; min-width: 240px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; }
-.footer-logo { font-family: var(--sans); font-weight: 700; font-size: 56px; letter-spacing: -0.02em; line-height: 1; color: #FAF9F5; }
-.footer-brand-bottom { display: flex; flex-direction: column; gap: 16px; }
-.site-footer .footer-copyright { margin: 0; font-size: 13px; line-height: 1.6; color: rgba(250,249,245,0.5); }
-.footer-social { display: flex; gap: 15px; margin-top: 14px; }
-.footer-social a { color: rgba(250,249,245,0.58); display: inline-flex; transition: color 0.2s ease; }
-.footer-social a:hover { color: #FAF9F5; }
-.footer-cols { flex: 1; display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; margin-bottom: 0; }
-.footer-col { display: flex; flex-direction: column; gap: 52px; border: none; }
-.footer-col-group { display: flex; flex-direction: column; }
-.site-footer .footer-col-label { font-size: 14px; font-weight: 600; color: #FAF9F5; margin-bottom: 18px; text-transform: none; letter-spacing: 0; padding: 0; }
-.footer-col-group a { display: block; font-size: 14px; color: rgba(250,249,245,0.6); text-decoration: none; padding: 7px 0; transition: color .2s ease; letter-spacing: 0.01em; }
-.footer-col-group a:hover { color: #FAF9F5; }
-@media (max-width: 900px) {
-  .site-footer .footer-inner { padding-top: 64px; padding-bottom: 56px; }
-  .footer-top { flex-direction: column; gap: 48px; }
-  .footer-brand { flex: none; gap: 28px; }
-  .footer-cols { grid-template-columns: repeat(2,1fr); gap: 44px 30px; }
-  .footer-col { gap: 36px; }
-  .site-footer .footer-col-label::after { display: none; }
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE FOOTER (2026-12-12)
+   One footer for every page, written once in stamp_shell.py (footer_html) and
+   stamped into each page; never edit it inside a page. Its lists are the bar's
+   four doors under the bar's own names, with what only the footer carries, and
+   a list for Ask SCL. Under them a row holds the copyright, the legal links,
+   the privacy choices and our accounts.
+
+   EVERY RULE BEGINS .site-footer AND EVERY COLOR IS MARKED IMPORTANT. The home
+   page paints every element under body navy (body * with !important), which
+   would leave the footer's words navy on navy; a color here wins by naming
+   more. The ground is the one rule that names .site-footer alone and is not
+   marked: framework.html and assess.html stand the footer on their night
+   ground with a rule of the same weight, later in the page, and theirs is to
+   win.
+
+   IT CHANGES WHERE THE BAR CHANGES. 880.98px and under: the mark above the
+   lists, the lists run down two columns (three from 600px) in the order they
+   are written, the foot row stacked.
+   881px and over: the lists side by side. 1100px and over: the mark beside
+   the lists. The inner box and its gutters are the bar's (--content-max, 40px,
+   24px on a phone), so the mark stands under the wordmark and our accounts
+   end under Get Certified.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.site-footer { background: #0C2242; border-top: 0; margin-top: 40px; padding: 0; }
+.site-footer .footer-inner { max-width: calc(var(--content-max) + 80px); margin: 0 auto; padding: 120px 40px 40px; }
+.site-footer .footer-top { display: flex; flex-direction: column; gap: 56px; }
+.site-footer .footer-brand { flex: 0 0 auto; }
+.site-footer .footer-logo { font-family: var(--sans); font-weight: 700; font-size: 56px; letter-spacing: -0.02em; line-height: 1; color: #FAF9F5 !important; }
+/* The name and what we are, as two paragraphs: written as one they are read
+   out as one name where no stylesheet is read, and by a screen reader. */
+.site-footer .footer-line { margin: 18px 0 0; }
+.site-footer .footer-name, .site-footer .footer-what { margin: 0; padding: 0; font-family: var(--sans); font-size: 14px; line-height: 1.5; letter-spacing: 0.01em; }
+.site-footer .footer-name { font-weight: 500; color: #FAF9F5 !important; }
+.site-footer .footer-what { font-weight: 400; color: rgba(250,249,245,0.62) !important; }
+/* Each list is as wide as its longest link and the room left over is shared
+   out between them, so the first list starts where the lists start and the
+   last one ends on the bar's right edge, whatever the links are called. */
+.site-footer .footer-cols { flex: 1 1 auto; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; align-items: start; gap: 48px 32px; margin: 0; }
+.site-footer .footer-col { display: block; min-width: 0; border: 0; }
+.site-footer .footer-col-label { margin: 0 0 12px; padding: 0; font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; color: #FAF9F5 !important; }
+.site-footer .footer-col-group { display: block; list-style: none; margin: 0; padding: 0; }
+.site-footer .footer-col-group li { display: block; margin: 0; padding: 0; }
+.site-footer .footer-col-group a { display: block; padding: 7px 0; font-family: var(--sans); font-size: 14px; font-weight: 400; line-height: 1.4; letter-spacing: 0.01em; color: rgba(250,249,245,0.62) !important; text-decoration: none; transition: color 0.2s ease; }
+/* The row at the foot. */
+.site-footer .footer-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; margin-top: 96px; padding-top: 22px; border-top: 1px solid rgba(250,249,245,0.14); }
+.site-footer .footer-copyright { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 400; line-height: 1.6; color: rgba(250,249,245,0.56) !important; }
+.site-footer .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; max-width: none; list-style: none; margin: 0; padding: 0; }
+.site-footer .footer-legal li { display: block; margin: 0; padding: 0; }
+.site-footer .footer-legal a { display: block; padding: 6px 0; font-family: var(--sans); font-size: 13px; font-weight: 400; line-height: 1.6; color: rgba(250,249,245,0.62) !important; text-decoration: none; transition: color 0.2s ease; }
+/* An icon is 18px and its link 30px, so a finger has something to land on;
+   the outer 6px is given back so the last icon ends on the bar's right edge. */
+.site-footer .footer-social { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0 -6px 0 auto; padding: 0; }
+.site-footer .footer-social li { display: block; margin: 0; padding: 0; }
+.site-footer .footer-social a { display: flex; padding: 6px; color: rgba(250,249,245,0.62) !important; transition: color 0.2s ease; }
+/* An icon is drawn in its link's color. The home page's body-wide navy would
+   repaint the svg and its path, navy on navy; both take the link's color back. */
+.site-footer .footer-social svg, .site-footer .footer-social svg * { color: inherit !important; fill: currentColor; }
+.site-footer .footer-social svg { display: block; }
+.site-footer a:focus-visible { color: #FAF9F5 !important; outline: 2px solid #79A8D5; outline-offset: 3px; border-radius: 2px; }
+.site-footer .footer-social a:focus-visible { outline-offset: 0; border-radius: 4px; }
+@media (hover: hover) {
+  .site-footer .footer-col-group a:hover, .site-footer .footer-legal a:hover, .site-footer .footer-social a:hover { color: #FAF9F5 !important; }
 }
-/* Phones keep the ≤900px two-column grid, all groups open — the old +/−
-   accordion was removed 2026-07-17 (footer.js is now a stub for the same
-   reason). No ≤560px override: the 2-col layout carries down. */
+@media (min-width: 1100px) {
+  .site-footer .footer-top { flex-direction: row; align-items: flex-start; gap: clamp(64px, 8vw, 128px); }
+}
+@media (max-width: 880.98px) {
+  .site-footer .footer-inner { padding: 64px 24px 32px; }
+  .site-footer .footer-top { gap: 44px; }
+  .site-footer .footer-logo { font-size: 48px; }
+  /* Under the bar's change the lists run down two columns (three from 600px)
+     in the order they are written, and the browser shares them out so the
+     columns come out near the same height. Set side by side in rows they left
+     the long list of Certification beside a short one and the last list alone
+     on a row of its own. The room under a list is padding and not a margin,
+     and the last 40px are taken back. Padding is part of a list's own height,
+     so the columns are shared out and the row at the foot is placed by plain
+     sums; a margin where a column ends is not always counted. */
+  .site-footer .footer-cols { display: block; column-count: 2; column-gap: 24px; margin-bottom: -40px; }
+  .site-footer .footer-col { -webkit-column-break-inside: avoid; break-inside: avoid; padding-bottom: 40px; }
+  .site-footer .footer-foot { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 56px; }
+  .site-footer .footer-social { margin: 0 0 0 -6px; }
+}
+@media (min-width: 600px) and (max-width: 880.98px) {
+  .site-footer .footer-cols { column-count: 3; }
+}
+@media (forced-colors: active) {
+  .site-footer { border-top: 1px solid CanvasText; }
+  .site-footer a:focus-visible { outline-color: Highlight; }
+}
 
 /* ── Mobile-menu CTA (cloned in by nav.js) ── The bar's "Get Certified" pill
    is hidden at ≤880.98px, so nav.js clones it in as the menu's last item. Menu
@@ -1212,23 +1184,13 @@ main:focus { outline: none; }   /* main[tabindex="-1"] is a skip target, not an 
 .inner-hero:hover .fw-hero-glow { opacity: 1; }
 .inner-hero-inner { z-index: 2; position: relative; }
 
-/* YOUR PRIVACY CHOICES (2026-11-21). The footer's closing line carries a link
-   beside the copyright, and footer.js opens it as a dialog on every page.
-   With scripts off, or on a browser with no dialog element, it is a plain
-   link to /privacy. The dialog takes the certificate modal's ground, corner
-   and shadow and the nav button's look for Done. Colors are marked important
-   because the home page paints everything under body navy. */
-.footer-legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
-/* Between the stacked footer and a wide one the brand column keeps the width
-   it had, so the link columns are not squeezed: the link goes under the
-   copyright there and beside it everywhere else. */
-@media (min-width: 901px) and (max-width: 1199.98px) { .footer-legal { max-width: 240px; } }
-.site-footer .footer-choices {
-  font-size: 13px; line-height: 1.6; color: rgba(250,249,245,0.72) !important;
-  text-decoration: underline; text-decoration-color: rgba(250,249,245,0.35); text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-.site-footer .footer-choices:hover { color: #FAF9F5 !important; text-decoration-color: currentColor; }
+/* YOUR PRIVACY CHOICES (2026-11-21). The footer's row of legal links carries
+   a link (class footer-choices, styled with that row in THE FOOTER), and
+   footer.js opens it as a dialog on every page. With scripts off, or on a
+   browser with no dialog element, it is a plain link to /privacy. The dialog
+   takes the certificate modal's ground, corner and shadow and the nav
+   button's look for Done. Colors are marked important because the home page
+   paints everything under body navy. */
 html.pc-open { overflow: hidden; }
 .pc-dialog {
   box-sizing: border-box; width: min(560px, calc(100vw - 32px)); max-width: none;

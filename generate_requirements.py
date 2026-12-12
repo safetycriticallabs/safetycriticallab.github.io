@@ -35,10 +35,9 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True   # importing stamp_shell must not leave a __pycache__ folder in this public repository
-from stamp_shell import nav_html   # noqa: E402
+from stamp_shell import nav_html, footer_html   # noqa: E402
 
 HERE = Path(__file__).parent
-SHELL_SRC = HERE / "position.html"   # the footer is copied verbatim from here; the header comes from stamp_shell.py
 OUT = HERE / "requirements.html"
 
 TITLE = "Every Requirement in the AI Requirements Framework | Safety Critical Labs"
@@ -65,13 +64,6 @@ def unwrap(s):
 
 def anchor(rid):
     return "ai-" + rid[3:].replace(".", "-").lower()
-
-
-def grab(pattern, source, what):
-    m = re.search(pattern, source, re.S)
-    if not m:
-        sys.exit(f"generate_requirements.py: could not find {what} in {SHELL_SRC.name}")
-    return m.group(0)
 
 
 def drop_title_continuation(body):
@@ -164,9 +156,8 @@ for e in entries:
 if not areas:
     sys.exit("generate_requirements.py: no area entries found in framework.json")
 
-shell = SHELL_SRC.read_text()
 nav = nav_html("requirements")   # the header is written once, in stamp_shell.py, and marks this page's own link
-footer = grab(r'<footer class="site-footer".*?</footer>', shell, "the site footer")
+footer = footer_html()           # and so is the footer, which is the same on every page
 
 sections, n_subs = [], 0
 for a in areas:

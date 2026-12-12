@@ -32,10 +32,9 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True   # importing stamp_shell must not leave a __pycache__ folder in this public repository
-from stamp_shell import nav_html   # noqa: E402
+from stamp_shell import nav_html, footer_html   # noqa: E402
 
 HERE = Path(__file__).parent
-SHELL_SRC = HERE / "position.html"   # the footer is copied verbatim from here; the header comes from stamp_shell.py
 OUT = HERE / "questions.html"
 
 TITLE = "Questions About AI Certification, Answered | Safety Critical Labs"
@@ -51,13 +50,6 @@ ID_RE = re.compile(r"^faq-\d+$")
 def esc(s):
     """Every value out of faq.json passes through here, text and attributes alike."""
     return html.escape(str(s), quote=True)
-
-
-def grab(pattern, source, what):
-    m = re.search(pattern, source, re.S)
-    if not m:
-        sys.exit(f"generate_faq.py: could not find {what} in {SHELL_SRC.name}")
-    return m.group(0)
 
 
 data = json.loads((HERE / "faq.json").read_text())
@@ -76,9 +68,8 @@ for e in entries:
         sys.exit(f"generate_faq.py: id {eid!r} collides with a reserved page anchor")
     seen.add(eid)
 
-shell = SHELL_SRC.read_text()
 nav = nav_html("questions")   # the header is written once, in stamp_shell.py; /questions is in no menu, so nothing in it is marked
-footer = grab(r'<footer class="site-footer".*?</footer>', shell, "the site footer")
+footer = footer_html()        # and so is the footer, which is the same on every page
 
 blocks = []
 for e in entries:

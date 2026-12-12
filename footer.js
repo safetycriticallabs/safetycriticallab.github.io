@@ -1,7 +1,8 @@
-/* Footer behavior: the privacy choices dialog at the end of this file, and
-   nothing else. The phone accordion was removed 2026-07-17 in favor
-   of the always-open two-column layout (the ≤900px grid in styles.css now
-   carries down to phones). Every page with a footer includes this file. */
+/* Footer behavior: the privacy choices dialog at the end of this file.
+   Before it stands the hero cursor glow that the support pages share, under
+   its own note. The phone accordion was removed 2026-07-17 in favor of lists
+   that are always open; how the footer is laid out at each width is in
+   styles.css (THE FOOTER). Every page with a footer includes this file. */
 
 /* Hero cursor glow — shared driver for the support pages' .inner-hero
    radial highlight (promoted 2026-08-24 from per-page copies). No-op on
@@ -17,7 +18,8 @@
   });
 })();
 
-/* YOUR PRIVACY CHOICES (2026-11-21). The link beside the copyright opens a
+/* YOUR PRIVACY CHOICES (2026-11-21). The last link of the footer's legal row
+   (class footer-choices, written by stamp_shell.py) opens a
    dialog that says what the Site keeps in a visitor's browser and offers the
    one choice there is. With scripts off, or with no dialog element, the link
    goes to /privacy as written.

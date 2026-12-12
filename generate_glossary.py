@@ -51,10 +51,9 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True   # importing stamp_shell must not leave a __pycache__ folder in this public repository
-from stamp_shell import nav_html   # noqa: E402
+from stamp_shell import nav_html, footer_html   # noqa: E402
 
 HERE = Path(__file__).parent
-SHELL_SRC = HERE / "position.html"   # the footer is copied verbatim from here; the header comes from stamp_shell.py
 SRC = HERE / "framework.json"
 OUT = HERE / "glossary.html"
 
@@ -284,18 +283,8 @@ for c in CATEGORIES:
         f'      <h2 class="gl-cat-title">{esc(label)} <span class="gl-cat-n">{len(rows)}</span></h2>\n'
         + "\n".join(items) + "\n    </section>")
 
-shell = SHELL_SRC.read_text()
-
-
-def grab(pattern, text, what):
-    m = re.search(pattern, text, re.S)
-    if not m:
-        sys.exit(f"generate_glossary.py: could not find {what} in {SHELL_SRC.name}")
-    return m.group(0)
-
-
 nav = nav_html("glossary")   # the header is written once, in stamp_shell.py, and marks this page's own link
-footer = grab(r'<footer class="site-footer".*?</footer>', shell, "the site footer")
+footer = footer_html()       # and so is the footer, which is the same on every page
 updated = data.get("updated", "")
 version = data.get("version", "")
 published = data.get("published", "")   # the deposit date; "updated" is the corpus regeneration

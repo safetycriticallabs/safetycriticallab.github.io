@@ -148,7 +148,7 @@ page = f"""<!DOCTYPE html>
     </div>
     <p class="inner-hero-lead">
       The full Ask SCL question library, in plain text. These are the same answers the
-      assistant on <a href="/search">Ask SCL</a> draws from. Last updated {esc(updated)}.
+      assistant on <a href="/search">Ask SCL</a> draws from. Last updated {esc(updated)}. The answers follow Version 3.7 of the framework. Version 4.0 is published, and this page is being brought up to it.
     </p>
   </div>
 </div>

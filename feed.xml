@@ -6,6 +6,14 @@
     <description>Framework releases, publications and operational updates from Safety Critical Labs.</description>
     <language>en</language>
     <item>
+      <title>Framework v4.0 released, and eight standards open for comment</title>
+      <link>https://doi.org/10.5281/zenodo.PENDING-V4-0-DOI</link>
+      <guid isPermaLink="false">scl-framework-v4-0-released-and-eight-standards-open-for-comment</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Framework Release</category>
+      <description>Version 4.0 of the AI Requirements Framework was deposited on December 21, 2026 under a new citable DOI and is now the standard SCL assesses against. It is the first major revision since the framework was published. It has fifteen requirement areas, AI-1 to AI-15, and comes in two parts: the standard itself (SCL-ARF-001) and the part that supports applying it (SCL-ARF-002). Every verification now </description>
+    </item>
+    <item>
       <title>Framework v3.7 released</title>
       <link>https://doi.org/10.5281/zenodo.22775993</link>
       <guid isPermaLink="false">scl-framework-v3-7-released</guid>

@@ -288,6 +288,11 @@ footer = footer_html()       # and so is the footer, which is the same on every 
 updated = data.get("updated", "")
 version = data.get("version", "")
 published = data.get("published", "")   # the deposit date; "updated" is the corpus regeneration
+# While framework.json is still the 3.7 corpus, the page says so (added for the
+# Version 4.0 release, 2026-12-21). It drops out once framework.json is rebuilt at 4.0.
+NOTE_STILL_37 = '<strong>Version 4.0 is published, and this page is being brought up to it.</strong>'
+note = (NOTE_STILL_37 + ' ') if version.startswith("3.") else ""
+
 n_cats = len([c for c in CATEGORIES if any(t["cat"] == c for t in terms)])
 n_terms = len(terms)
 
@@ -395,7 +400,7 @@ html {{ scroll-behavior: auto; }}
 <div class="gl-wrap">
   <p class="gl-lede">These are the definitions an SCL assessment runs on. Where a term is taken from an
     existing standard, the source is named under the definition rather than paraphrased, so a reader can
-    check it. Where the framework defines a term itself, it says so. This is framework version
+    check it. Where the framework defines a term itself, it says so. {note}This is framework version
     {esc(version)}, deposited {esc(published)}; this page was regenerated from the corpus on {esc(updated)}.
     Cite the framework at the concept DOI
     <a href="https://doi.org/{CONCEPT_DOI}" rel="noopener">{CONCEPT_DOI}</a>, not at this URL.

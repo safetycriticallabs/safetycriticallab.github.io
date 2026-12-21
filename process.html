@@ -115,27 +115,6 @@
 
 /* risk score item renders as a normal card (no special emphasis). */
 
-/* CERTIFICATE REVEAL (inside Phase 4) */
-.cert-reveal {
-  margin-top: 32px;
-  display: flex; justify-content: center;
-}
-/* ?embed=1 strips the template's own page chrome, so the white sheet
-   fills the iframe exactly and this frame's border + shadow become the
-   sheet's paper edge — one surface, no backdrop behind it. */
-.cert-reveal-frame {
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  background: #fff;
-  box-shadow: 0 8px 32px rgba(15,35,64,0.12);
-}
-.cert-reveal-frame iframe {
-  width: 816px; height: 1056px;
-  border: none; display: block;
-  transform-origin: top left;
-  pointer-events: none;
-}
-
 /* EVIDENCE PACKAGE PARTS (used inside Phase 2) */
 .ev-intro { font-size: 16px; color: var(--ink-2); line-height: 1.8; font-weight: 300; margin-bottom: 24px; }
 /* .ev-note takes the shared .note-aside recipe. */
@@ -253,6 +232,386 @@
 @media (hover: none) {
 .cert-flip-hint {opacity: 0.8;}
 }
+/* ─── CERT SHEET: copied from the home page with the certificate (2026-12-21). It lays out
+   both faces of the turning certificate; without it the faces render as unstyled text.
+   The rules after this block repeat a few of these and win where they differ. ─────
+   Each face holds one .cert-sheet laid out at the template's own letter
+   size, 816 by 1056px (8.5 by 11in at 96dpi), with the template's own
+   values, then scaled down to fit the face. Laying it out at full size is
+   what makes it wrap line for line like the template. The copy before this
+   one set shrunken type by hand, drifted behind the template, and by
+   2026-09-26 was missing the exclusions, the risk score and the second
+   signature, with its bottom third clipped off the face.
+   Class names are the template's with a cert- prefix, except: .certificate
+   is .cert-sheet, .content is .cert-content, .specimen-overlay(-inner) is
+   .cert-specimen(-inner), .system-attribution is .cert-attribution,
+   .verify-block is .cert-verify, .verify-text a is the span .cert-verify-link,
+   .qr-target is .cert-qr (.back-qr is .cert-qr-lg), and .back-areas and
+   .back-area(-id, -label) are .cert-areas and .cert-area(-id, -label).
+   When certificate-template.html changes, change this too.
+   Colors carry !important only because the home-only `body, body *` navy
+   rule would otherwise flatten them. */
+.cert-sheet {
+  --cert-navy: #0C2242;
+  --cert-navy-mid: #33475F;
+  --cert-navy-light: #6b7891;   /* the template's small-type ink, darker than the site --ink-3 */
+  --cert-rule: #E4E8EC;
+  --cert-rule-strong: #c8ccd4;
+  position: absolute; top: 0; left: 0;
+  width: 816px; height: 1056px;
+  padding: 0.55in 0.75in;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.36520);    /* 298 / 816: the 300px face less its 1px border each side */
+  transform-origin: top left;
+  /* Start from the template page's defaults so nothing inherited from the
+     card (the body's 1.6 leading, the tile's alignment) leaks into the sheet. */
+  font: 400 16px/normal 'DM Sans', sans-serif;
+  /* The template asks Google for DM Sans without its opsz axis and is served
+     it fixed at optical size 14. This page loads the axis, and automatic
+     optical sizing then sets opsz from each font size: the 8.5px disclaimer
+     sets at 9, about 1% wider (it ran to a third line), and the 38px system
+     name at 38, about 7% narrower. Pinning 14 matches the template at every
+     size. */
+  font-variation-settings: "opsz" 14;
+  letter-spacing: normal; word-spacing: normal;
+  text-transform: none; text-align: left;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  color: var(--cert-navy) !important;
+}
+
+.cert-specimen {
+  position: absolute; inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none; -webkit-user-select: none;
+}
+.cert-specimen-inner {
+  position: absolute; top: 50%; left: 50%;
+  width: 220%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  display: flex; flex-direction: column;
+  gap: 1.1in;
+  text-align: center;
+}
+.cert-specimen-inner span {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: 52px;
+  letter-spacing: 0.35em; word-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(15,35,64,0.07) !important;
+  white-space: nowrap;
+}
+
+.cert-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  flex: 1;
+}
+
+.cert-body-region {
+  position: relative;
+  flex: 1;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.cert-body-content { position: relative; z-index: 1; }
+.cert-body-footer  { position: relative; z-index: 1; margin-top: auto; }
+
+.cert-watermark {
+  position: absolute; top: 42%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%; height: auto;
+  opacity: 0.05;
+  pointer-events: none; user-select: none;
+  z-index: 0;
+}
+
+.cert-head { text-align: center; margin-bottom: 22px; }
+.cert-head-logo {
+  width: 84px; height: 84px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  display: block;
+}
+.cert-head-wordmark {
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--cert-navy) !important;
+  margin-bottom: 4px;
+}
+.cert-head-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cert-navy-light) !important;
+}
+
+.cert-top-rule {
+  width: 100%; height: 1px;
+  background: var(--cert-navy);
+  margin-bottom: 22px;
+}
+
+.cert-doc-type {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--cert-navy) !important;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.cert-focal { text-align: center; margin-bottom: 18px; }
+.cert-verb {
+  font-size: 21px;
+  color: var(--cert-navy-mid) !important;
+  margin-bottom: 14px;
+}
+.cert-system-name {
+  font-size: 38px; font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--cert-navy) !important;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  text-wrap: balance;
+  word-wrap: break-word;
+}
+.cert-attribution {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cert-navy-light) !important;
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.cert-standard-lead {
+  font-size: 14px;
+  color: var(--cert-navy-mid) !important;
+  margin-bottom: 8px;
+}
+.cert-standard-name {
+  font-size: 22px; font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cert-navy) !important;
+  margin-bottom: 10px;
+  text-wrap: balance;
+}
+.cert-standard-tail {
+  font-size: 14px; line-height: 1.6;
+  color: var(--cert-navy-mid) !important;
+  max-width: 5.0in;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.cert-standard-tail strong,
+.cert-back-note strong { color: var(--cert-navy) !important; font-weight: 600; }
+
+.cert-claim { text-align: center; margin-bottom: 18px; }
+.cert-claim-label,
+.cert-score-label,
+.cert-excl-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--cert-navy-light) !important;
+  margin-bottom: 8px;
+}
+.cert-claim-body {
+  font-size: 15.5px; line-height: 1.5;
+  color: var(--cert-navy-mid) !important;
+  max-width: 5.4in;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+/* Notable exclusions and the assessed risk score, paired on one row */
+.cert-pair {
+  display: grid; grid-template-columns: 2.1fr 1fr;
+  gap: 26px; align-items: center;
+  margin-bottom: 14px;
+}
+.cert-pair > .cert-score { border-left: 1px solid var(--cert-rule); padding-left: 26px; }
+.cert-score { text-align: center; }
+.cert-score-label { margin-bottom: 5px; }
+.cert-score-value {
+  font-size: 25px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--cert-navy) !important;
+  line-height: 1;
+}
+.cert-score-scale {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em;
+  color: var(--cert-navy-light) !important;
+  margin-left: 4px;
+}
+.cert-excl { text-align: center; }
+.cert-excl-body {
+  font-size: 13.5px; line-height: 1.5;
+  color: var(--cert-navy-mid) !important;
+  max-width: 5.4in;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+.cert-mid-rule {
+  width: 100%; height: 1px;
+  background: var(--cert-rule);
+  margin-bottom: 14px;
+}
+
+.cert-admin {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.cert-admin-cell {
+  text-align: center;
+  display: flex; flex-direction: column;
+  justify-content: center;
+}
+.cert-admin-cell + .cert-admin-cell { border-left: 1px solid var(--cert-rule); }
+.cert-admin-row { margin-bottom: 8px; }
+.cert-admin-row:last-child { margin-bottom: 0; }
+.cert-admin-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cert-navy-light) !important;
+  margin-bottom: 3px;
+}
+.cert-admin-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--cert-navy) !important;
+  letter-spacing: 0.02em;
+  word-wrap: break-word;
+}
+
+/* Two signatures: the lead assessor and the principal */
+.cert-sigs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 40px; margin-bottom: 16px;
+}
+.cert-signature { text-align: center; margin-bottom: 24px; }
+.cert-sig-line {
+  width: 220px; height: 1px;
+  background: var(--cert-navy);
+  margin: 0 auto 8px;
+}
+.cert-sig-name {
+  font-size: 13px; font-weight: 600;
+  color: var(--cert-navy) !important;
+  margin-bottom: 2px;
+}
+.cert-sig-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cert-navy-light) !important;
+}
+
+.cert-verify {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cert-rule);
+  margin-bottom: 12px;
+}
+.cert-verify-text {
+  flex: 1; min-width: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; line-height: 1.5;
+  color: var(--cert-navy-light) !important;
+}
+.cert-verify-text strong {
+  display: block;
+  font-weight: 500;
+  color: var(--cert-navy) !important;
+  font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+/* The template's verify line is a link; here it is plain text, because a
+   click anywhere on the tiled cert opens it rather than following a link. */
+.cert-verify-link { color: var(--cert-navy) !important; word-break: break-all; }
+
+.cert-qr {
+  width: 72px; height: 72px;
+  flex-shrink: 0;
+  position: relative;
+}
+.cert-qr svg { width: 100%; height: 100%; display: block; }
+.cert-qr:empty::before {
+  content: 'QR';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--cert-rule-strong);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--cert-navy-light) !important;
+}
+
+.cert-disclaimer {
+  font-size: 8.5px; line-height: 1.5;
+  color: var(--cert-navy-light) !important;
+  text-align: center;
+  max-width: 6.5in;
+  margin: 0 auto 10px;
+}
+
+.cert-accred {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8.5px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cert-navy-light) !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--cert-rule);
+}
+
+/* Back face: the requirement areas, the register note, the QR and the DOI */
+.cert-areas {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px 44px;
+  max-width: 6.2in;
+  margin: 0 auto 26px;
+}
+.cert-area { display: flex; gap: 12px; align-items: baseline; text-align: left; }
+.cert-area-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cert-navy) !important;
+  min-width: 44px;
+  flex-shrink: 0;
+}
+.cert-area-label { font-size: 13.5px; line-height: 1.35; color: var(--cert-navy-mid) !important; }
+.cert-back-note {
+  font-size: 14px; line-height: 1.6;
+  color: var(--cert-navy-mid) !important;
+  text-align: center;
+  max-width: 5.4in;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.cert-back-verify {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--cert-rule);
+  margin-bottom: 12px;
+}
+.cert-qr.cert-qr-lg { width: 120px; height: 120px; margin: 0 auto 12px; }
+.cert-back-doi {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--cert-navy-light) !important;
+  margin-top: 6px;
+}
+
+
 .cert-sheet {--cert-navy: #0C2242;
   --cert-navy-mid: #33475F;
   --cert-navy-light: #6b7891;   
@@ -535,11 +894,8 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
 
 /* The two certificates side by side: the turning one on the left, the full sheet on the right. Narrower, one above
    the other. */
-.pc-cert-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 32px; }
-.pc-cert-pair .cert-reveal { margin-top: 0; }
-.pc-cert-turn { --hp-cert-rest: 1.1; }
+.pc-cert-pair { max-width: 760px; margin: 32px auto 0; }
 .pc-cert-turn .hp-cert-obj { margin-top: 0; }
-@media (max-width: 1100px) { .pc-cert-pair { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <link rel="stylesheet" href="/paper.css">
 </head>
@@ -804,8 +1160,8 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
           </div>
           <div class="phase-subsection">
             <div class="phase-subsection-label">Certificate of conformance</div>
-<!-- THE TURNING CERTIFICATE, moved here from the home page on 2026-12-16. It stands beside the full certificate:
-     it tilts and turns, a press flips it to its verification face, and Expand lifts it into a modal. Its styles are the
+<!-- THE TURNING CERTIFICATE, moved here from the home page on 2026-12-16. It stands alone, centered (the flat copy beside it
+     was removed 2026-12-21): it tilts and turns, a press flips it to its verification face, and Expand lifts it into a modal. Its styles are the
      block pc-cert-css in the head; its scripts sit at the end of the body. -->
 <div class="pc-cert-pair">
   <div class="hp-cert pc-cert-turn">
@@ -1056,11 +1412,6 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
       <p class="hp-cert-cap">Specimen certificate. Shown to demonstrate the format. Not an issued certification.</p>
     </div>
   </div>
-  <div class="cert-reveal fade-up">
-              <div class="cert-reveal-frame" id="certFrame">
-                <iframe src="certificate-template.html?embed=1" id="certIframe" scrolling="no" title="SCL Certificate of Conformance preview"></iframe>
-              </div>
-            </div>
 </div>
           </div>
         </div>
@@ -1171,20 +1522,6 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
 
 /* Hero cursor glow driver lives in footer.js (promoted 2026-08-24) */
 
-// Scale certificate reveal iframe to fit its frame width
-function scaleCertReveal() {
-  const frame = document.getElementById('certFrame');
-  const iframe = document.getElementById('certIframe');
-  if (!frame || !iframe) return;
-  const nativeW = 816, nativeH = 1056;
-  const maxWidth = Math.min(frame.parentElement.offsetWidth, nativeW);
-  const scale = maxWidth / nativeW;
-  iframe.style.transform = 'scale(' + scale + ')';
-  frame.style.width = Math.round(nativeW * scale) + 'px';
-  frame.style.height = Math.round(nativeH * scale) + 'px';
-}
-window.addEventListener('load', scaleCertReveal);
-window.addEventListener('resize', scaleCertReveal);
 
 /* ─── GSAP SCROLL ANIMATIONS (guarded: CDN may be blocked) ── */
 if (window.gsap && window.ScrollTrigger) {

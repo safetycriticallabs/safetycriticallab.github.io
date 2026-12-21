@@ -123,6 +123,11 @@ entries = data["entries"]
 version = data.get("version", "")
 updated = data.get("updated", "")
 published = data.get("published", "")   # the deposit date; "updated" is the corpus regeneration
+# While framework.json is still the 3.7 corpus, the page says so (added for the
+# Version 4.0 release, 2026-12-21). It drops out once framework.json is rebuilt at 4.0.
+NOTE_STILL_37 = '<strong>Version 4.0 is published, and this page is being brought up to it.</strong>'
+note = (NOTE_STILL_37 + '\n      ') if version.startswith("3.") else ""
+
 
 # Continuation chunks exist for retrieval, not for reading: rejoin them onto the
 # entry they were split from so a requirement is rendered whole.
@@ -271,7 +276,7 @@ html {{ scroll-behavior: auto; }}
       <h1>{esc(H1)}</h1>
     </div>
     <p class="inner-hero-lead">
-      The complete text of the AI Requirements Framework, version {esc(version)}, deposited
+      {note}The complete text of the AI Requirements Framework, version {esc(version)}, deposited
       {esc(published)}, with this page regenerated from the corpus on {esc(updated)}. Every
       requirement is published with its rationale, the method by which it is
       verified, and the criteria that decide whether the verification succeeded. This is the same

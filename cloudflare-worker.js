@@ -55,6 +55,10 @@ const ALLOWED_HOSTS = [
   'www.federalregister.gov',
   'www.nist.gov',
   'csrc.nist.gov',
+  // European Commission "Have your say" consultations (added 2026-12-16 for the homepage record; needs a redeploy)
+  'ec.europa.eu',
+  // The UK Government consultations (www.gov.uk search API) are on the published list too, but the
+  // homepage fetches them directly because GOV.UK allows cross origin requests, so no entry is needed here.
   // Research institutions that sell no AI product or service
   'news.mit.edu',
   // Apex domain, NOT www. www.allenai.org 301s to http://allenai.org, and the

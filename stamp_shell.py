@@ -68,7 +68,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 # The labels are the names these pages carry on the site today.
 DOORS = [
     ("Standards", [
-        ("/framework", "Framework"),
+        ("/architecture", "Architecture"),
         ("/requirements", "Requirements"),
         ("/glossary", "Glossary"),
         ("/documents", "Documents"),
@@ -131,7 +131,7 @@ WHOLE_RE = re.compile(r'<!--(?:-?>|.*?--!?>)|<(script|style|textarea|title)\b.*?
 # of our seal.
 MARK = "SCL"
 NAME = "Safety Critical Labs"
-WHAT = "AI Certification Authority"
+WHAT = "AI Safety Research and Certification Authority"
 # The copyright's year. Change it here at the new year and run this file.
 YEAR = "2026"
 # The lists are the header's four doors, each under its own name with its own

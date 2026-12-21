@@ -250,6 +250,7 @@
 .fwx-fig-cap a:hover { text-decoration-color: var(--ink); }
 @media (max-width: 880.98px) { .fwx-measured-grid { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="/paper.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -266,7 +267,7 @@
       <li class="gn-dropdown">
         <button class="gn-dropdown-toggle has-active" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
-          <li><a href="/framework">Framework</a></li>
+          <li><a href="/architecture">Architecture</a></li>
           <li><a href="/requirements">Requirements</a></li>
           <li><a href="/glossary">Glossary</a></li>
           <li><a href="/documents">Documents</a></li>
@@ -335,7 +336,7 @@
 <!-- METHODOLOGY -->
 <section class="page-section failmode-section">
   <div class="section-inner">
-    <div class="fw-eyebrow-mono">[ Requirements Defined by Failure ]</div>
+    <div class="fw-eyebrow-mono">Requirements Defined by Failure</div>
     <h2 class="section-title" style="margin-bottom: 16px;">The failures these <br>requirements target.</h2>
     <p style="font-size:16px;color:var(--ink-2);font-weight:300;line-height:1.75;max-width:640px;">
       Each requirement area exists because a class of AI failure has already happened in the field. These are documented public cases, each mapped to the area written to catch that failure mode. The mapping names the target. It does not claim any outcome would have changed.
@@ -432,7 +433,7 @@
 <!-- MEASURED RESULTS -->
 <section class="page-section" id="ev-measured">
   <div class="section-inner">
-    <div class="fw-eyebrow-mono">[ Subject Under Test ]</div>
+    <div class="fw-eyebrow-mono">Subject Under Test</div>
     <div class="ev-method">
       <div class="ev-method-cell">
         <div class="ev-method-label">Dataset</div>
@@ -526,7 +527,7 @@
 
     <!-- Failures retained -->
     <div class="ev-callout">
-      <div class="fw-eyebrow-mono">[ Why the Failures Stay In ]</div>
+      <div class="fw-eyebrow-mono">Why the Failures Stay In</div>
       <h2>A bench that cannot fail its subject is not evidence.</h2>
       <p>
         Two of the four results above are failures. The softmax detector performs worse than chance. The out-of-the-box calibration does not pass. They are kept because they are the point. A verification method that certifies whatever it is pointed at proves nothing. These are held to the same pass and fail criteria a real assessment would apply, and they are allowed to fail.
@@ -534,7 +535,7 @@
     </div>
 
     <!-- Source -->
-    <div class="fw-eyebrow-mono">[ Reproduce It ]</div>
+    <div class="fw-eyebrow-mono">Reproduce It</div>
     <div class="ev-source-band" style="margin-top: 8px;">
       <div>
         <h2 class="section-title" style="margin-bottom: 16px;">Open pipeline. Open data.</h2>
@@ -559,7 +560,7 @@
           <a href="https://github.com/safetycriticallabs/cmapss-verification-demo" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top: 4px;">
             View the repository
           </a>
-          <a href="/framework" class="btn btn-outline" style="margin-top: 4px;">
+          <a href="/architecture" class="btn btn-outline" style="margin-top: 4px;">
             Read the framework
           </a>
         </div>
@@ -584,14 +585,14 @@
         <div class="footer-logo" aria-hidden="true">SCL</div>
         <div class="footer-line">
           <p class="footer-name">Safety Critical Labs</p>
-          <p class="footer-what">AI Certification Authority</p>
+          <p class="footer-what">AI Safety Research and Certification Authority</p>
         </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
           <p class="footer-col-label" id="footer-standards">Standards</p>
           <ul class="footer-col-group" aria-labelledby="footer-standards">
-            <li><a href="/framework">Framework</a></li>
+            <li><a href="/architecture">Architecture</a></li>
             <li><a href="/requirements">Requirements</a></li>
             <li><a href="/glossary">Glossary</a></li>
             <li><a href="/documents">Documents</a></li>
@@ -664,5 +665,6 @@
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>
 <script src="/area-key.js" defer></script>
+<script src="/page-sky.js" defer></script>
 </body>
 </html>

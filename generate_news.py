@@ -36,6 +36,14 @@ a first-of-month stamp on a framework release dates the deposit before it
 happened: /framework gives v3.7 as 15 September 2026, so the feed must not say
 1 September. Use it only where the site states the day itself.
 
+SOURCE LINKS. A row may link to a document that is not ours: the draft a public
+comment was made on, for example. That link carries
+class="update-link update-link--source". It is styled like every other row link
+and it is never taken as the row's address: only a link whose class is exactly
+"update-link" is. So the feed item, and the home page tile built from it, keep
+pointing at the row on /updates, and the reader reaches the outside document
+from there.
+
 Run: python3 generate_news.py
 """
 

@@ -12,3 +12,9 @@ __pycache__/
 # Local design mockups built by Claude from framework.html and evidence.html; never publish.
 framework-mockup.html
 evidence-mockup.html
+
+# Wrangler's local cache holds the Cloudflare account id and the signed-in email. Never publish.
+.wrangler/
+
+# Local preview config carries the Mac user name. Never publish.
+.claude/launch.json

@@ -277,7 +277,7 @@ html {{ scroll-behavior: auto; }}
       verified, and the criteria that decide whether the verification succeeded. This is the same
       text as the deposited record; cite the framework at the concept DOI
       <a href="https://doi.org/{CONCEPT_DOI}" rel="noopener">{CONCEPT_DOI}</a>, not at this URL.
-      The <a href="/framework">framework overview</a> summarizes the thirteen areas, and
+      The <a href="/architecture#framework">framework overview</a> summarizes the thirteen areas, and
       <a href="/search">Ask SCL</a> answers questions grounded in this text.
     </p>
   </div>

@@ -267,7 +267,7 @@
     nameEl.textContent = a.label;
     lineEl.textContent = a.prevents;
     toReq.href = '/requirements#ai-' + a.n;
-    toFw.href = '/framework#ai-' + a.n;
+    toFw.href = '/architecture#ai-' + a.n;
     card.setAttribute('aria-label', 'AI-' + a.n + ', ' + a.label);
     card.hidden = false;
     place(t);

@@ -176,6 +176,372 @@
    it, and the body-wide recolour was flattening the shared eyebrow, the phase
    subtitles, the blue evidence labels and the breadcrumb slash to one navy. */
 </style>
+<style id="pc-cert-css">
+/* Copied from the home page with the certificate. */
+.cert-doc {--cert-rest: 1.22;   
+  width: min(420px, 88vw);
+  aspect-ratio: 8.5 / 11;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  z-index: 4;
+  opacity: 1;
+  user-select: none; -webkit-user-select: none;}
+.cert-face {position: absolute; inset: 0;
+  background: #FAF9F5;
+  border: 1px solid var(--rule);
+  padding: 0;   
+  font-family: var(--sans);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 2px 6px rgba(15, 35, 64, 0.06),
+    0 20px 44px rgba(15, 35, 64, 0.10),
+    0 52px 120px rgba(15, 35, 64, 0.13);}
+.cert-back {transform: rotateY(180deg);}
+.cert-doc:not(.cert-show-back) .cert-back {visibility: hidden;}
+.cert-doc.cert-show-back        .cert-front {visibility: hidden;}
+.cert-stage {position: relative; perspective: 1300px; perspective-origin: 50% 42%;}
+.cert-stage .cert-doc {animation: none;
+  opacity: 1;
+  transform:
+    translate(-50%, -50%)
+    scale(var(--cert-rest, 1.22))
+    rotateX(var(--cert-rx, 0deg))
+    rotateY(var(--cert-ry, 0deg));
+  will-change: transform;
+  cursor: grab;
+  touch-action: pan-y;}
+.cert-stage .cert-doc.is-grabbing {cursor: grabbing;}
+@media (min-width: 1000px) and (min-height: 900px) {
+.cert-doc {--cert-rest: 1.30;}
+}
+@media (min-width: 1000px) and (min-height: 1000px) {
+.cert-doc {--cert-rest: 1.42;}
+}
+.cert-sheen {position: absolute; inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: var(--sheen-opacity, 0);
+  background: linear-gradient(
+    var(--sheen-angle, 110deg),
+    transparent 43%,
+    rgba(150, 195, 255, 0.12) 47%,   
+    rgba(255, 255, 255, 0.42) 50%,   
+    rgba(210, 165, 255, 0.12) 53%,   
+    transparent 57%);
+  transform: translate(var(--sheen-tx, 0px), var(--sheen-ty, 0px)) scale(1.25);
+  transition: opacity 0.45s ease-out;}
+.cert-stage .cert-watermark {transform: translate(-50%, -50%) translate(var(--wm-x, 0px), var(--wm-y, 0px));}
+.cert-stage .cert-back .cert-watermark {transform: translate(-50%, -50%) translate(calc(var(--wm-x, 0px) * -1), var(--wm-y, 0px));}
+.cert-flip-hint {position: absolute; bottom: 9px; right: 11px; z-index: 6;
+  font-family: var(--mono); font-size: 5px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-3);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--rule); border-radius: 999px;
+  padding: 3px 9px; cursor: pointer;
+  opacity: 0; transition: opacity .25s ease, color .2s ease, border-color .2s ease;
+  backface-visibility: hidden;}
+.cert-face:hover .cert-flip-hint {opacity: 0.9;}
+.cert-flip-hint:hover {color: var(--blue); border-color: var(--blue);}
+.cert-flip-hint:focus-visible {opacity: 0.9;}
+@media (hover: none) {
+.cert-flip-hint {opacity: 0.8;}
+}
+.cert-sheet {--cert-navy: #0C2242;
+  --cert-navy-mid: #33475F;
+  --cert-navy-light: #6b7891;   
+  --cert-rule: #E4E8EC;
+  --cert-rule-strong: #c8ccd4;
+  position: absolute; top: 0; left: 0;
+  width: 816px; height: 1056px;
+  padding: 0.55in 0.75in;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.36520);    
+  transform-origin: top left;
+  
+  font: 400 16px/normal "DM Sans", sans-serif;
+  
+  font-variation-settings: "opsz" 14;
+  letter-spacing: normal; word-spacing: normal;
+  text-transform: none; text-align: left;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  color: var(--cert-navy) !important;}
+.cert-watermark {position: absolute; top: 42%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%; height: auto;
+  opacity: 0.05;
+  pointer-events: none; user-select: none;
+  z-index: 0;}
+.cert-doc-type {font-family: "IBM Plex Mono", monospace;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--cert-navy) !important;
+  text-align: center;
+  margin-bottom: 16px;}
+.cert-standard-tail strong,
+.cert-back-note strong {color: var(--cert-navy) !important; font-weight: 600;}
+.cert-qr {width: 72px; height: 72px;
+  flex-shrink: 0;
+  position: relative;}
+.cert-qr svg {width: 100%; height: 100%; display: block;}
+.cert-qr:empty::before {content: "QR";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--cert-rule-strong);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  color: var(--cert-navy-light) !important;}
+.cert-back-note {font-size: 14px; line-height: 1.6;
+  color: var(--cert-navy-mid) !important;
+  text-align: center;
+  max-width: 5.4in;
+  margin: 0 auto;
+  text-wrap: balance;}
+.cert-back-verify {text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--cert-rule);
+  margin-bottom: 12px;}
+.cert-qr.cert-qr-lg {width: 120px; height: 120px; margin: 0 auto 12px;}
+.cert-back-doi {font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--cert-navy-light) !important;
+  margin-top: 6px;}
+@media (prefers-reduced-motion: reduce) {
+.cert-doc {animation: none !important;
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) !important;}
+.cert-doc.cert-show-back .cert-back {transform: none;}
+}
+.global-nav, .page-shell,
+  section, .fw-showcase, .news-section,
+  .cert-doc, .cert-face, .cert-front, .cert-back, .cert-qr {background: #FAF9F5 !important;
+    box-shadow: none !important;}
+.cert-sheen {background: none !important;}
+#sc-cert, #sc-fw {grid-column: span 3;}
+@media (max-width: 1100px) {
+#sc-cert, #sc-fw, #sc-ask, #sc-assess {grid-column: span 3;}
+}
+.sc-stage {flex: 1; display: flex; align-items: center; justify-content: center; margin: 6px 0 10px;}
+.sc-expand {position: absolute; top: 20px; right: 22px; z-index: 5; cursor: pointer; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #FAF9F5 !important; background: none; border: none; padding: 0; display: inline-flex; align-items: center; gap: 7px; opacity: 0.55; transition: opacity 0.25s ease;}
+.sc-card:hover .sc-expand {opacity: 1;}
+.sc-expand-arw {display: inline-block; transition: transform 0.25s ease;}
+.sc-expand:hover .sc-expand-arw {transform: translateX(4px);}
+#sc-cert-stage .cert-doc {width: 300px; --cert-rest: 0.68;}
+#sc-cert {background:
+      radial-gradient(ellipse 54% 46% at 50% 40%, rgba(255,255,255,0.82), rgba(255,255,255,0) 56%),
+      radial-gradient(ellipse 98% 94% at 50% 44%, transparent 42%, rgba(12, 34, 66,0.15) 100%),
+      #FAF9F5 !important; border: 1px solid rgba(12, 34, 66,0.12); box-shadow: 0 2px 26px rgba(12, 34, 66,0.06);}
+#sc-cert .sc-label {color: #0C2242 !important;}
+#sc-cert-stage:not(.is-expanded) .cert-doc {animation: cert-turntable 16s linear infinite;}
+#sc-cert-stage:not(.is-expanded) .cert-doc,
+  #sc-cert-stage:not(.is-expanded) .cert-doc.is-grabbing {cursor: pointer;}
+#sc-cert-stage:not(.is-expanded) .cert-front {animation: cert-vis-front 16s linear infinite;}
+#sc-cert-stage:not(.is-expanded) .cert-back {animation: cert-vis-back  16s linear infinite;}
+@keyframes cert-vis-front {0%, 25%      { visibility: visible; }
+    25.01%, 75%  { visibility: hidden; }
+    75.01%, 100% { visibility: visible; }}
+@keyframes cert-vis-back {0%, 25%      { visibility: hidden; }
+    25.01%, 75%  { visibility: visible; }
+    75.01%, 100% { visibility: hidden; }}
+@keyframes cert-turntable {0%   { transform: translate(-50%,-50%) scale(var(--cert-rest,0.68)) rotateX(5deg) rotateY(0deg); }
+    100% { transform: translate(-50%,-50%) scale(var(--cert-rest,0.68)) rotateX(5deg) rotateY(360deg); }}
+#sc-cert-stage.is-expanded .cert-doc {--cert-rest: 1.15; top: calc(50% - 34px);}
+@media (min-width:900px) and (min-height:760px) {
+#sc-cert-stage.is-expanded .cert-doc {--cert-rest:1.3;}
+}
+@media (min-width:900px) and (min-height:880px) {
+#sc-cert-stage.is-expanded .cert-doc {--cert-rest:1.42;}
+}
+@media (min-width:900px) and (min-height:1000px) {
+#sc-cert-stage.is-expanded .cert-doc {--cert-rest:1.52;}
+}
+@media (max-width:419.98px) {
+#sc-cert-stage.is-expanded .cert-doc {--cert-rest:1;}
+}
+@media (max-width:359.98px) {
+#sc-cert-stage.is-expanded .cert-doc {--cert-rest:0.85;}
+}
+@media (max-width:640px) {
+#sc-cert-stage.is-expanded .cert-front .cert-flip-hint {top:9px; bottom:auto;}
+}
+@media (max-width:1200px) {
+#sc-cert-stage:not(.is-expanded) .cert-doc {--cert-rest: 0.58;}
+}
+@media (max-width:900px) {
+#sc-cert-stage:not(.is-expanded) .cert-doc {--cert-rest: 0.55;}
+}
+@media (max-width:640px) {
+#sc-cert-stage:not(.is-expanded) .cert-doc {--cert-rest: 0.52;}
+}
+#sc-cert-stage:not(.is-expanded) {perspective: 1080px !important;}
+#sc-cert-stage:not(.is-expanded)::after {content: ""; position: absolute; left: 50%; bottom: 10%; z-index: 0; pointer-events: none;
+    width: 46%; height: 26px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 50%, rgba(12, 34, 66,0.38), transparent 72%);
+    filter: blur(8px);}
+#sc-ask .sc-label a, #sc-subscribe .sc-label a, #sc-cert .sc-label a {color:#0C2242 !important; text-decoration:none;}
+#sc-ask .sc-label a:hover, #sc-subscribe .sc-label a:hover, #sc-cert .sc-label a:hover {text-decoration:underline; text-underline-offset:3px;}
+#sc-ask .sc-label a:hover .sc-label-arw, #sc-subscribe .sc-label a:hover .sc-label-arw, #sc-cert .sc-label a:hover .sc-label-arw {transform:translateX(4px);}
+#sc-ask :focus-visible, #sc-subscribe :focus-visible, #sc-cert .sc-label a:focus-visible {outline:2px solid #2E6DB4; outline-offset:2px;}
+#sc-cert .sc-expand {color:#0C2242 !important;}
+#sc-fw .sc-expand {color:#FAF9F5 !important;}
+.sc-modal-close {position:absolute; top:16px; right:16px; z-index:8; display:none; border:none; background:#0C2242; color:#FAF9F5 !important; border-radius:50%; width:42px; height:42px; font-size:0; line-height:1; cursor:pointer; box-shadow:0 4px 16px rgba(12,34,66,.32); transition:background .2s ease, transform .2s ease;}
+.sc-modal-close::before, .sc-modal-close::after {content:""; position:absolute; top:50%; left:50%; width:16px; height:2px; background:#FAF9F5; border-radius:1px;}
+.sc-modal-close::before {transform:translate(-50%,-50%) rotate(45deg);}
+.sc-modal-close::after {transform:translate(-50%,-50%) rotate(-45deg);}
+.sc-modal-close:hover {background:#081A34; transform:scale(1.08);}
+.is-expanded .sc-modal-close {display:flex; align-items:center; justify-content:center;}
+.sc-modal-cta {display:none;}
+.is-expanded .sc-modal-cta {display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+    z-index:8;
+    background:#0C2242; color:#FAF9F5 !important;
+    height:40px; padding:0 26px; border-radius:8px;
+    font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:0.01em;
+    text-decoration:none; white-space:nowrap;
+    box-shadow:0 8px 24px rgba(12,34,66,0.28);
+    transition:background .2s ease, transform .2s ease, opacity .2s ease, visibility 0s linear 0s;}
+.is-expanded .sc-modal-cta:hover {background:#081A34; transform:translateX(-50%) translateY(-2px);}
+#fw-showcase.is-expanded .fw3d-detail.is-on ~ .sc-modal-cta {opacity:0; visibility:hidden; pointer-events:none;
+    transition:background .2s ease, transform .2s ease, opacity .2s ease, visibility 0s linear .2s;}
+#fw-showcase.is-expanded .sc-modal-close {background:#FAF9F5; box-shadow:0 4px 16px rgba(0,0,0,.42);}
+#fw-showcase.is-expanded .sc-modal-close::before,
+  #fw-showcase.is-expanded .sc-modal-close::after {background:#0C2242;}
+#fw-showcase.is-expanded .sc-modal-close:hover {background:var(--blue-lt);}
+#fw-showcase.is-expanded .sc-modal-cta {background:#FAF9F5; color:#0C2242 !important;}
+#fw-showcase.is-expanded .sc-modal-cta:hover {background:var(--blue-lt);}
+.sc-modal-backdrop {position:fixed; inset:0; background:rgba(12,34,66,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:500;}
+body.sc-modal-open .sc-modal-backdrop {opacity:1; pointer-events:auto;}
+body.sc-modal-open {overflow:hidden;}
+#sc-cert-stage.is-expanded, #fw-showcase.is-expanded {position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(92vw,900px); height:min(92vh,800px); height:min(92dvh,800px); max-width:none; margin:0; z-index:510; border-radius:18px; box-shadow:0 40px 120px rgba(12,34,66,.5);}
+#sc-cert-stage.is-expanded {background:#FAF9F5;}
+body.sc-modal-open .sc-card {transform:none!important; transition:none!important;}
+#sc-cert-stage .cert-face {background:#ffffff!important; border:1px solid rgba(12,34,66,0.14)!important; box-shadow:0 4px 14px rgba(12,34,66,.10),0 24px 60px rgba(12,34,66,.16)!important;}
+#sc-cert-stage .cert-front-inner {z-index: 1;}
+#sc-cert-stage:not(.is-expanded) .cert-tpl-frame {visibility: hidden;}
+#sc-cert-stage.is-expanded .cert-front-inner {display: none;}
+#sc-cert-stage .cert-tpl-frame {position: absolute; top: 0; left: 0;
+    width: 816px; height: 1056px;
+    transform: scale(0.36520);      
+    transform-origin: top left;
+    border: none; pointer-events: none; background: #fff;
+    z-index: 0;}
+#sc-cert-stage .cert-sheen {background:linear-gradient(var(--sheen-angle,110deg),transparent 43%,rgba(150,195,255,.12) 47%,rgba(255,255,255,.42) 50%,rgba(210,165,255,.12) 53%,transparent 57%)!important;}
+#sc-cert-stage .cert-qr {background:#ffffff!important;}
+@media (max-width: 640px) {
+#sc-cert, #sc-fw, #sc-ask, #sc-assess, #sc-subscribe {grid-column: auto;}
+}
+@media (min-width: 1101px) {
+#sc-cert {grid-column: span 2;}
+}
+.hp-cert {--hp-cert-rest: 1.3;}
+.hp-cert-obj {min-width: 0; margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(580px * var(--hp-cert-rest) / 1.3) auto auto; justify-items: center;}
+.hp-cert-cap {grid-row: 2; margin: 16px 0 0; font-size: 12.5px; line-height: 16px; text-align: center; color: rgba(12,34,66,0.72) !important;}
+.hp-cert #sc-cert.sc-card {display: contents; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; min-height: 0 !important; box-shadow: none !important; overflow: visible !important; transform: none !important; transition: none !important;}
+.hp-cert #sc-cert.sc-card:hover {transform: none !important; box-shadow: none !important;}
+.hp-cert #sc-cert .sc-label {display: none !important;}
+.hp-cert #sc-cert-stage.sc-stage:not(.is-expanded) {grid-row: 1; grid-column: 1; align-self: stretch; justify-self: center;
+  width: 100%; max-width: 560px; height: auto; margin: 0; flex: none; overflow: visible;
+  perspective: calc(1080px * var(--hp-cert-rest) / 0.68) !important;
+  perspective-origin: 50% calc(50% - 43.8px * var(--hp-cert-rest));}
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-doc,
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-doc.cert-doc {--cert-rest: 1; width: calc(300px * var(--hp-cert-rest));}
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-sheet {transform: scale(calc(0.367647 * var(--hp-cert-rest) - 0.002451));}
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-face {box-shadow: 0 calc(4px * var(--hp-cert-rest)) calc(14px * var(--hp-cert-rest)) rgba(12,34,66,.10), 0 calc(24px * var(--hp-cert-rest)) calc(60px * var(--hp-cert-rest)) rgba(12,34,66,.16) !important;}
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-flip-hint {bottom: calc(9px * var(--hp-cert-rest)); right: calc(11px * var(--hp-cert-rest)); transform: scale(var(--hp-cert-rest)); transform-origin: 100% 100%;}
+.hp-cert #sc-cert-stage:not(.is-expanded)::after {left: 50%; top: calc(50% + 200px * var(--hp-cert-rest)); bottom: auto; width: 178.45px; height: 26px;
+  transform: translate(-50%, -50%) scale(calc(var(--hp-cert-rest) / 0.68));}
+.hp-cert #sc-cert-stage.sc-stage:not(.is-expanded) {pointer-events: none;}
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-doc {pointer-events: auto;}
+.hp-cert #sc-cert-stage:not(.is-expanded)::before {content: ""; position: absolute; left: 50%; top: 50%; z-index: 0;
+  width: calc(300px * var(--hp-cert-rest)); aspect-ratio: 8.5 / 11; transform: translate(-50%, -50%);
+  pointer-events: auto; cursor: pointer;}
+.hp-cert #sc-cert .sc-expand {grid-row: 3; position: static; top: auto; right: auto; margin: 10px 0 0; justify-self: center; opacity: 1; font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(12,34,66,0.72) !important; transition: color .15s ease;}
+.hp-cert #sc-cert .sc-expand .sc-expand-arw {color: inherit !important; transform: none; transition: none;}
+.hp-cert #sc-cert .sc-expand:hover, .hp-cert #sc-cert .sc-expand:hover .sc-expand-arw {color: #2E6DB4 !important;}
+.hp-cert #sc-cert .sc-expand:focus-visible {outline: 2px solid #2E6DB4; outline-offset: 4px; border-radius: 4px;}
+@media (max-width: 1099.98px) {
+.hp-cert-obj {margin-top: 48px;}
+}
+@media (max-width: 559.98px) {
+.hp-cert-cap {line-height: 1.45;}
+}
+@media (max-width: 628.98px) {
+.hp-cert {--hp-cert-rest: 1.258;}
+}
+@media (max-width: 608.98px) {
+.hp-cert {--hp-cert-rest: 1.217;}
+}
+@media (max-width: 588.98px) {
+.hp-cert {--hp-cert-rest: 1.175;}
+}
+@media (max-width: 568.98px) {
+.hp-cert {--hp-cert-rest: 1.134;}
+}
+@media (max-width: 548.98px) {
+.hp-cert {--hp-cert-rest: 1.093;}
+}
+@media (max-width: 528.98px) {
+.hp-cert {--hp-cert-rest: 1.051;}
+}
+@media (max-width: 508.98px) {
+.hp-cert {--hp-cert-rest: 1.010;}
+}
+@media (max-width: 488.98px) {
+.hp-cert {--hp-cert-rest: 0.969;}
+}
+@media (max-width: 468.98px) {
+.hp-cert {--hp-cert-rest: 0.927;}
+}
+@media (max-width: 448.98px) {
+.hp-cert {--hp-cert-rest: 0.886;}
+}
+@media (max-width: 428.98px) {
+.hp-cert {--hp-cert-rest: 0.845;}
+}
+@media (max-width: 408.98px) {
+.hp-cert {--hp-cert-rest: 0.803;}
+}
+@media (max-width: 388.98px) {
+.hp-cert {--hp-cert-rest: 0.762;}
+}
+@media (max-width: 368.98px) {
+.hp-cert {--hp-cert-rest: 0.721;}
+}
+@media (max-width: 348.98px) {
+.hp-cert {--hp-cert-rest: 0.679;}
+}
+@media (max-width: 328.98px) {
+.hp-cert {--hp-cert-rest: 0.638;}
+}
+@media (max-width: 308.98px) {
+.hp-cert {--hp-cert-rest: 0.597;}
+}
+@media (max-width: 880.98px), (pointer: coarse) {
+.hp-cert #sc-cert .sc-expand {position: relative;}
+.hp-cert #sc-cert .sc-expand::before {content: ""; position: absolute; left: -12px; right: -12px; top: -14px; bottom: -14px;}
+}
+@media (prefers-reduced-motion: reduce) {
+.hp-cert #sc-cert-stage:not(.is-expanded) .cert-front,
+  .hp-cert #sc-cert-stage:not(.is-expanded) .cert-back {animation: none;}
+}
+
+/* The two certificates side by side: the turning one on the left, the full sheet on the right. Narrower, one above
+   the other. */
+.pc-cert-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 32px; }
+.pc-cert-pair .cert-reveal { margin-top: 0; }
+.pc-cert-turn { --hp-cert-rest: 1.1; }
+.pc-cert-turn .hp-cert-obj { margin-top: 0; }
+@media (max-width: 1100px) { .pc-cert-pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<link rel="stylesheet" href="/paper.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -193,7 +559,7 @@
       <li class="gn-dropdown">
         <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
-          <li><a href="/framework">Framework</a></li>
+          <li><a href="/architecture">Architecture</a></li>
           <li><a href="/requirements">Requirements</a></li>
           <li><a href="/glossary">Glossary</a></li>
           <li><a href="/documents">Documents</a></li>
@@ -263,7 +629,7 @@
 <!-- PHASES -->
 <section class="page-section phases-section">
   <div class="section-inner">
-    <div class="fw-eyebrow-mono">[ Four Phases ]</div>
+    <div class="fw-eyebrow-mono">Four Phases</div>
     <h2 class="fw-showcase-title">From kickoff to certificate.</h2>
     <div class="phases-layout">
       <div class="phases-detail">
@@ -413,7 +779,7 @@
             </div>
           </div>
           <div class="phase-subsection">
-            <div class="phase-subsection-label">[ Surveillance and recertification ]</div>
+            <div class="phase-subsection-label">Surveillance and recertification</div>
             <p class="ev-intro">
               Certificate issuance is not the end of the relationship. AI systems change behavior over time, so every certificate carries a defined surveillance cadence and the conditions that trigger recertification. The schedule below is calibrated to classification level and is set at issuance.
             </p>
@@ -437,12 +803,265 @@
             </div>
           </div>
           <div class="phase-subsection">
-            <div class="phase-subsection-label">[ Certificate of conformance ]</div>
-            <div class="cert-reveal fade-up">
+            <div class="phase-subsection-label">Certificate of conformance</div>
+<!-- THE TURNING CERTIFICATE, moved here from the home page on 2026-12-16. It stands beside the full certificate:
+     it tilts and turns, a press flips it to its verification face, and Expand lifts it into a modal. Its styles are the
+     block pc-cert-css in the head; its scripts sit at the end of the body. -->
+<div class="pc-cert-pair">
+  <div class="hp-cert pc-cert-turn">
+    <div class="hp-cert-obj">
+      <div class="sc-card" id="sc-cert">
+        <div class="sc-stage cert-stage" id="sc-cert-stage">
+          <div class="cert-doc">
+
+                  <!-- FRONT: the certificate of conformance. The .cert-sheet is a copy
+                       of certificate-template.html's front face; keep the two in step. -->
+                  <div class="cert-face cert-front">
+
+                    <!-- Card teaser: the template's front laid out at full size and scaled
+                         to the face, so it renders inside the flip and the turntable. -->
+                    <div class="cert-front-inner cert-sheet">
+
+                      <!-- SPECIMEN overlay, as on the template -->
+                      <div class="cert-specimen" aria-hidden="true">
+                        <div class="cert-specimen-inner">
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                        </div>
+                      </div>
+
+                      <div class="cert-content">
+
+                        <div class="cert-head">
+                          <img src="img/SCL_Logo_3d_sm.png" alt="Safety Critical Labs" class="cert-head-logo" draggable="false">
+                          <div class="cert-head-wordmark">Safety Critical Labs</div>
+                          <div class="cert-head-sub">AI Certification Authority</div>
+                        </div>
+
+                        <div class="cert-top-rule"></div>
+
+                        <div class="cert-body-region">
+                          <img src="img/SCL_Logo_watermark_cert.png" alt="" class="cert-watermark">
+                          <div class="cert-body-content">
+
+                            <div class="cert-doc-type">Certificate of Conformance</div>
+
+                            <div class="cert-focal">
+                              <div class="cert-verb">This is to certify that</div>
+                              <div class="cert-system-name">System Name</div>
+                              <div class="cert-attribution">Organization &middot; Version X.X &middot; Assessed Month YYYY</div>
+                              <div class="cert-standard-lead">has been formally assessed against the</div>
+                              <div class="cert-standard-name">SCL AI Requirements Framework</div>
+                              <div class="cert-standard-tail">and certified at the <strong>Safety-Critical</strong> level for the operational claim stated below.</div>
+                            </div>
+
+                            <div class="cert-claim">
+                              <div class="cert-claim-label">Operational Claim</div>
+                              <div class="cert-claim-body">One sentence operational claim describing the certified role and intended scope of the system.</div>
+                            </div>
+
+                            <div class="cert-pair">
+                              <div class="cert-excl">
+                                <div class="cert-excl-label">Notable Exclusions</div>
+                                <div class="cert-excl-body">Material exclusions from the certified scope, summarised so a third party can spot a mismatch with their own intended use.</div>
+                              </div>
+                              <div class="cert-score">
+                                <div class="cert-score-label">Assessed Risk Score</div>
+                                <div class="cert-score-value">2.4<span class="cert-score-scale">/ 5.0</span></div>
+                              </div>
+                            </div>
+
+                            <div class="cert-mid-rule"></div>
+
+                            <div class="cert-admin">
+                              <div class="cert-admin-cell">
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Certificate No.</div>
+                                  <div class="cert-admin-value">SCL-CERT-2025-001</div>
+                                </div>
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Determination Doc.</div>
+                                  <div class="cert-admin-value">SCL-DET-2025-001</div>
+                                </div>
+                              </div>
+                              <div class="cert-admin-cell">
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Issued</div>
+                                  <div class="cert-admin-value">DD Mon YYYY</div>
+                                </div>
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Valid Through</div>
+                                  <div class="cert-admin-value">DD Mon YYYY</div>
+                                </div>
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Surveillance Due</div>
+                                  <div class="cert-admin-value">DD Mon YYYY</div>
+                                </div>
+                              </div>
+                              <div class="cert-admin-cell">
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Framework DOI</div>
+                                  <div class="cert-admin-value">10.5281/zenodo.22775993</div>
+                                </div>
+                                <div class="cert-admin-row">
+                                  <div class="cert-admin-label">Requirement Areas</div>
+                                  <div class="cert-admin-value">AI-1 to AI-10, AI-12</div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="cert-sigs">
+                              <div class="cert-signature">
+                                <div class="cert-sig-line"></div>
+                                <div class="cert-sig-name">Lead Assessor Name</div>
+                                <div class="cert-sig-title">Lead Assessor</div>
+                              </div>
+                              <div class="cert-signature">
+                                <div class="cert-sig-line"></div>
+                                <div class="cert-sig-name">Principal Name</div>
+                                <div class="cert-sig-title">Principal</div>
+                              </div>
+                            </div>
+
+                          </div>
+
+                          <div class="cert-body-footer">
+                            <div class="cert-verify">
+                              <div class="cert-verify-text">
+                                <strong>Verify Online</strong>
+                                <span class="cert-verify-link">safetycriticallabs.com/verify?id=SCL-CERT-2025-001</span>
+                              </div>
+                              <div class="cert-qr" id="cert-mini-qr"></div>
+                            </div>
+
+                            <div class="cert-disclaimer">
+                              This certificate records conformance to a defined standard at the time of assessment. It does not constitute a claim that the assessed system is safe, free from defect, or approved for any specific regulatory purpose. The Certification Determination Document is the binding artifact and governs in case of conflict.
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="cert-accred">Independent Certification &middot; Safety Critical Labs</div>
+
+                      </div>
+                    </div>
+
+                    <!-- Expanded only: a live, pixel-exact embed of the real certificate template.
+                         (An iframe can't paint inside the card's 3D turntable, so it is shown only
+                         when the cert is expanded flat, where you actually read it.) -->
+                    <iframe class="cert-tpl-frame" src="certificate-template.html?embed=1" scrolling="no" tabindex="-1" aria-hidden="true" title="Certificate of Conformance"></iframe>
+
+                    <!-- Light-catching sheen overlay (animated on tilt, see stamp JS) -->
+                    <div class="cert-sheen" aria-hidden="true"></div>
+
+                    <button class="cert-flip-hint" type="button" aria-label="Flip to verification details">Verification &#8635;</button>
+                  </div>
+
+                  <!-- BACK: the verification face, a copy of certificate-template.html's
+                       back face; keep the two in step. -->
+                  <div class="cert-face cert-back">
+
+                    <div class="cert-sheet">
+
+                      <!-- SPECIMEN overlay, as on the template -->
+                      <div class="cert-specimen" aria-hidden="true">
+                        <div class="cert-specimen-inner">
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                          <span>Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen&ensp;Specimen</span>
+                        </div>
+                      </div>
+
+                      <div class="cert-content">
+
+                        <div class="cert-head">
+                          <img src="img/SCL_Logo_3d_sm.png" alt="" class="cert-head-logo" draggable="false">
+                          <div class="cert-head-wordmark">Safety Critical Labs</div>
+                          <div class="cert-head-sub">Conformance Verification</div>
+                        </div>
+
+                        <div class="cert-top-rule"></div>
+
+                        <div class="cert-body-region">
+                          <img src="img/SCL_Logo_watermark_cert.png" alt="" class="cert-watermark">
+                          <div class="cert-body-content">
+
+                            <div class="cert-doc-type">Framework Requirement Areas</div>
+
+                            <div class="cert-areas">
+                              <div class="cert-area"><span class="cert-area-id">AI-1</span><span class="cert-area-label">Operational and data foundations</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-2</span><span class="cert-area-label">Addressing AI bias</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-3</span><span class="cert-area-label">ML test coverage</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-4</span><span class="cert-area-label">Continuous validation</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-5</span><span class="cert-area-label">Hallucination prevention</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-6</span><span class="cert-area-label">Out-of-distribution detection</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-7</span><span class="cert-area-label">Adversarial robustness</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-8</span><span class="cert-area-label">Explainability</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-9</span><span class="cert-area-label">Human-AI teaming</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-10</span><span class="cert-area-label">Privacy and data protection</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-11</span><span class="cert-area-label">Multi-model systems</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-12</span><span class="cert-area-label">Neural networks</span></div>
+                              <div class="cert-area"><span class="cert-area-id">AI-13</span><span class="cert-area-label">Continuous learning and adaptation</span></div>
+                            </div>
+
+                            <div class="cert-mid-rule"></div>
+
+                            <div class="cert-back-note">
+                              Evaluated against the requirement areas listed on the face of this certificate, under the <strong>SCL AI Requirements Framework v3.7</strong>. Scan to confirm this record against the public register.
+                            </div>
+
+                          </div>
+
+                          <div class="cert-body-footer">
+                            <div class="cert-back-verify">
+                              <div class="cert-qr cert-qr-lg" id="cert-back-qr"></div>
+                              <div class="cert-verify-text">
+                                <strong>Verify Online</strong>
+                                <span class="cert-verify-link">safetycriticallabs.com/verify?id=SCL-CERT-2025-001</span>
+                              </div>
+                              <div class="cert-back-doi">DOI 10.5281/zenodo.22775993</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="cert-accred">Independent Certification &middot; Safety Critical Labs</div>
+
+                      </div>
+                    </div>
+
+                    <div class="cert-sheen" aria-hidden="true"></div>
+
+                    <button class="cert-flip-hint" type="button" aria-label="Flip to certificate">Certificate &#8635;</button>
+                  </div>
+
+                </div>
+          <button class="sc-modal-close" type="button" aria-label="Close">&times;</button>
+          <a class="sc-modal-cta" href="/assess">Take the readiness assessment &rarr;</a>
+        </div>
+        <button class="sc-expand" type="button" data-expands="sc-cert-stage" aria-label="Expand the certificate">Expand <span class="sc-expand-arw" aria-hidden="true">&rarr;</span></button>
+        <div class="sc-label"><a href="/process">Certificate of Conformance <span class="sc-label-arw" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <p class="hp-cert-cap">Specimen certificate. Shown to demonstrate the format. Not an issued certification.</p>
+    </div>
+  </div>
+  <div class="cert-reveal fade-up">
               <div class="cert-reveal-frame" id="certFrame">
                 <iframe src="certificate-template.html?embed=1" id="certIframe" scrolling="no" title="SCL Certificate of Conformance preview"></iframe>
               </div>
             </div>
+</div>
           </div>
         </div>
 
@@ -468,14 +1087,14 @@
         <div class="footer-logo" aria-hidden="true">SCL</div>
         <div class="footer-line">
           <p class="footer-name">Safety Critical Labs</p>
-          <p class="footer-what">AI Certification Authority</p>
+          <p class="footer-what">AI Safety Research and Certification Authority</p>
         </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
           <p class="footer-col-label" id="footer-standards">Standards</p>
           <ul class="footer-col-group" aria-labelledby="footer-standards">
-            <li><a href="/framework">Framework</a></li>
+            <li><a href="/architecture">Architecture</a></li>
             <li><a href="/requirements">Requirements</a></li>
             <li><a href="/glossary">Glossary</a></li>
             <li><a href="/documents">Documents</a></li>
@@ -652,5 +1271,428 @@ if (window.gsap && window.ScrollTrigger) {
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>
 <script src="/area-key.js" defer></script>
+<div class="sc-modal-backdrop" id="sc-modal-backdrop"></div>
+<script>
+/* ─── INTERACTIVE CERTIFICATE ───────────────────────────────────────── */
+/* The cert lives immediately in its card stage (no seal flight). It is a
+   physical object you can play with: it tilts in 3D with a light-catching
+   sheen + layer parallax (desktop hover / mobile gyro), you can grab and spin
+   it with momentum, and a click — or a spin past 90° — flips it to the
+   verification face. The same live element is re-parented in-place when the
+   card is expanded to the modal. */
+(function () {
+  var stage = document.getElementById('sc-cert-stage');
+  if (!stage) return;
+
+  /* Reduced motion — cert shown at rest via CSS; no tilt. The flip buttons
+     still work: they toggle the face swap directly. */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var rmCert = stage.querySelector('.cert-doc');
+    if (rmCert) {
+      Array.prototype.forEach.call(rmCert.querySelectorAll('.cert-flip-hint'), function (btn) {
+        btn.addEventListener('click', function () {
+          rmCert.classList.toggle('cert-show-back');
+        });
+      });
+    }
+    return;
+  }
+
+  /* No flight phase — start the interactive resting state right away. */
+  initCertInteraction();
+
+  var interactionInited = false;
+  function initCertInteraction() {
+    if (interactionInited) return;
+    interactionInited = true;
+
+    var cert = stage.querySelector('.cert-doc');
+    if (!cert) return;
+    var hero = stage;
+
+    /* Watermark inside the same-origin template embed (expanded front face).
+       Looked up lazily each frame until the iframe has rendered, then cached. */
+    var tplFrame = stage.querySelector('.cert-tpl-frame');
+    var tplWm = null;
+    function tplWatermark() {
+      if (!tplWm && tplFrame) {
+        try {
+          tplWm = tplFrame.contentDocument &&
+                  tplFrame.contentDocument.querySelector('.watermark');
+        } catch (e) { tplFrame = null; /* stop trying if inaccessible */ }
+      }
+      return tplWm;
+    }
+
+    var MAX_TILT  = 9;     // hover tilt at the edges (deg)
+    var GYRO_TILT = 14;    // gyro tilt range (deg)
+    var IDLE_MS   = 2400;  // stillness before ambient drift
+    var DRAG_SENS = 0.5;   // deg of rotation per px dragged
+    var FRICTION  = 0.94;  // momentum decay per frame
+    var EASE      = 0.10;  // ease toward rest in hover
+
+    function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+    var flipped = false;                 // false = front, true = back
+    var rx = 0, ry = 0, sheen = 0;       // current rotation (ry includes flip)
+    var prevRX = 0, prevRY = 0;
+    var tiltX = 0, tiltY = 0;            // hover/gyro tilt offset
+    var mode = 'hover';                  // 'hover' | 'drag' | 'fling'
+    var guiding = false, lastInput = 0;
+
+    // drag / fling state
+    var dragging = false, moved = false, ptr = null;
+    var sx = 0, sy = 0, sRX = 0, sRY = 0;
+    var lpx = 0, lpy = 0, lpt = 0, velX = 0, velY = 0;
+
+    function restY(){ return flipped ? 180 : 0; }
+    function flipCard(){ flipped = !flipped; guiding = true; lastInput = performance.now(); }
+
+    /* Hover tilt (desktop pointer) */
+    function onHover(e){
+      if (mode === 'drag') return;
+      var r = cert.getBoundingClientRect();
+      var nx = clamp((e.clientX - (r.left + r.width  / 2)) / (r.width  * 0.9), -1, 1);
+      var ny = clamp((e.clientY - (r.top  + r.height / 2)) / (r.height * 0.9), -1, 1);
+      tiltY =  nx * MAX_TILT;
+      tiltX = -ny * MAX_TILT;
+      guiding = true; lastInput = performance.now();
+    }
+    hero.addEventListener('mousemove', onHover);
+    hero.addEventListener('mouseleave', function(){ guiding = false; });
+
+    /* Grab + spin */
+    cert.addEventListener('pointerdown', function(e){
+      if (e.button && e.button !== 0) return;
+      /* Not yet opened, this press opens the large view when it lifts, and
+         the view moves focus to its close button. The mouse events a browser
+         sends after a tap would then move focus away again, so we cancel
+         them here. Scrolling by touch is not affected. */
+      if (!stage.classList.contains('is-expanded')) e.preventDefault();
+      dragging = true; moved = false; ptr = e.pointerId;
+      sx = e.clientX; sy = e.clientY; sRX = rx; sRY = ry;
+      lpx = e.clientX; lpy = e.clientY; lpt = performance.now();
+      velX = 0; velY = 0;
+      maybeEnableGyro();   // first touch is the user gesture iOS needs
+    });
+    window.addEventListener('pointermove', function(e){
+      if (!dragging || (ptr != null && e.pointerId !== ptr)) return;
+      if (!stage.classList.contains('is-expanded')) return;  // tiled: not grab-rotatable; a click expands it (see endDrag)
+      if (!moved){
+        if (Math.hypot(e.clientX - sx, e.clientY - sy) <= 6) return;
+        moved = true; mode = 'drag';
+        sx = e.clientX; sy = e.clientY; sRX = rx; sRY = ry;   // seamless grab from here
+        lpx = e.clientX; lpy = e.clientY; lpt = performance.now();
+        cert.classList.add('is-grabbing');
+        try { cert.setPointerCapture(ptr); } catch(_){}
+      }
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      ry = sRY + dx * DRAG_SENS;
+      rx = clamp(sRX - dy * DRAG_SENS * 0.5, -30, 30);   // limited pitch; never edge-on vertically
+      var now = performance.now(), dt = Math.max(8, now - lpt);
+      velY = clamp((e.clientX - lpx) * DRAG_SENS * 16 / dt, -25, 25);  // horizontal spin momentum only
+      lpx = e.clientX; lpy = e.clientY; lpt = now;
+    });
+    function endDrag(cancel){
+      if (!dragging) return;
+      dragging = false;
+      try { cert.releasePointerCapture(ptr); } catch(_){}
+      cert.classList.remove('is-grabbing');
+      ptr = null;
+      if (!moved && !cancel) {                                 // a click:
+        if (stage.classList.contains('is-expanded')) { flipCard(); }  // expanded → flip
+        else {                                                        // tiled → open it (then it's grab-rotatable)
+          var xb = document.querySelector('.sc-expand[data-expands="sc-cert-stage"]');
+          if (xb) xb.click();
+        }
+        mode = 'hover';
+      }
+      else if (moved)        { mode = 'fling'; }               // a drag throws it
+      else                   { mode = 'hover'; }
+    }
+    window.addEventListener('pointerup',     function(e){ if (ptr == null || e.pointerId === ptr) endDrag(false); });
+    window.addEventListener('pointercancel', function(e){ if (ptr == null || e.pointerId === ptr) endDrag(true);  });
+
+    /* Flip buttons — keyboard accessible, kept out of the drag/click path */
+    Array.prototype.forEach.call(cert.querySelectorAll('.cert-flip-hint'), function(btn){
+      btn.addEventListener('pointerdown', function(ev){ ev.stopPropagation(); });
+      btn.addEventListener('click',       function(ev){ ev.stopPropagation(); flipCard(); });
+    });
+
+    /* Gyro tilt (mobile) */
+    var gyroOn = false;
+    function enableGyro(){
+      if (gyroOn) return; gyroOn = true;
+      window.addEventListener('deviceorientation', function(e){
+        if (mode === 'drag' || e.gamma == null || e.beta == null) return;
+        tiltY =  clamp(e.gamma, -45, 45) / 45 * GYRO_TILT;
+        tiltX = -clamp(e.beta - 45, -45, 45) / 45 * GYRO_TILT;
+        guiding = true; lastInput = performance.now();
+      });
+    }
+    function maybeEnableGyro(){
+      if (gyroOn) return;
+      var DOE = window.DeviceOrientationEvent;
+      if (DOE && typeof DOE.requestPermission === 'function')
+        DOE.requestPermission().then(function(s){ if (s === 'granted') enableGyro(); }).catch(function(){});
+      else if (DOE) enableGyro();
+    }
+    // Non-iOS touch devices can attach gyro right away (no permission gate)
+    if ('ontouchstart' in window) {
+      var DOE0 = window.DeviceOrientationEvent;
+      if (DOE0 && typeof DOE0.requestPermission !== 'function') enableGyro();
+    }
+
+    /* Animation loop */
+    var running = true;
+    function frame(t){
+      if (!running) return;
+
+      // Back in the card (not expanded): the cert is a front-facing preview.
+      // Clear any flip/fling left over from the modal so it never returns facing
+      // away (front hidden + back pointing away = an empty-looking tile).
+      if (!stage.classList.contains('is-expanded') && flipped) {
+        flipped = false; ry = 0; velY = 0; mode = 'hover';
+        cert.classList.remove('cert-show-back');
+      }
+
+      if (mode === 'hover'){
+        var tX, tY;
+        if (guiding && (t - lastInput) <= IDLE_MS) { tX = tiltX; tY = tiltY; }
+        else { var s = t / 1000; tY = Math.sin(s * 0.55) * 2.4; tX = Math.cos(s * 0.42) * 1.7; }
+        rx += ((0 + tX) - rx) * EASE;
+        ry += ((restY() + tY) - ry) * EASE;
+      } else if (mode === 'fling'){
+        ry += velY;
+        velY *= FRICTION;
+        rx += (0 - rx) * 0.12;                          // pitch eases straight back to flat
+        if (Math.abs(velY) < 0.25){
+          var n = ((ry % 360) + 360) % 360;
+          flipped = (n > 90 && n < 270);                // settle on whichever face is forward
+          ry = flipped ? n : (n > 180 ? n - 360 : n);   // normalize for a short ease home
+          mode = 'hover';
+        }
+      }
+      /* mode 'drag' leaves rx/ry as set by the pointer handler */
+
+      var speed = Math.abs(rx - prevRX) + Math.abs(ry - prevRY);
+      prevRX = rx; prevRY = ry;
+      var sTarget;
+      if (mode === 'hover'){
+        if (guiding && (t - lastInput) <= IDLE_MS)
+          sTarget = Math.min(0.7, Math.hypot(tiltX, tiltY) / MAX_TILT * 0.5 + 0.08);
+        else sTarget = 0.16 + Math.sin(t / 1000 * 0.55) * 0.07;
+      } else sTarget = Math.min(0.78, 0.18 + speed * 0.05);
+      sheen += (sTarget - sheen) * 0.12;
+
+      var dY = ry - restY();          // tilt deviation from the facing rest
+
+      // Hide whichever face points away (robust replacement for backface-visibility)
+      var norm = ((ry % 360) + 360) % 360;
+      var showBack = norm > 90 && norm < 270;
+      if (showBack !== cert.classList.contains('cert-show-back'))
+        cert.classList.toggle('cert-show-back', showBack);
+
+      // Depth offsets (parallax + sheen) follow only the gentle viewing tilt —
+      // clamped so a flip/spin's large rotation never throws layers off the card.
+      var pDY = clamp(dY, -18, 18);
+      var pRX = clamp(rx, -18, 18);
+
+      var st = cert.style;
+      st.setProperty('--cert-rx', rx.toFixed(2) + 'deg');
+      st.setProperty('--cert-ry', ry.toFixed(2) + 'deg');
+      st.setProperty('--sheen-opacity', sheen.toFixed(3));
+      st.setProperty('--sheen-tx', (-pDY * 4).toFixed(1) + 'px');
+      st.setProperty('--sheen-ty', ( pRX * 4).toFixed(1) + 'px');
+      st.setProperty('--sheen-angle', (110 + pDY * 1.6).toFixed(1) + 'deg');
+      st.setProperty('--wm-x', ( pDY * 0.7).toFixed(1) + 'px');   // background watermark drifts for depth
+      st.setProperty('--wm-y', (-pRX * 0.7).toFixed(1) + 'px');
+
+      /* The EXPANDED front face is the same-origin template iframe, whose
+         watermark can't see this page's CSS vars — drive it directly so the
+         front parallaxes exactly like the back face's .cert-sheet. */
+      var wm = tplWatermark();
+      if (wm) wm.style.transform = 'translate(-50%, -50%) translate(' +
+        (pDY * 0.7).toFixed(1) + 'px, ' + (-pRX * 0.7).toFixed(1) + 'px)';
+
+      requestAnimationFrame(frame);
+    }
+
+    /* Pause the loop while the hero is scrolled out of view */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var vis = entries[0].isIntersecting;
+        if (vis && !running) { running = true; requestAnimationFrame(frame); }
+        else if (!vis) { running = false; }
+      }, { threshold: 0 }).observe(hero);
+    }
+
+    requestAnimationFrame(frame);
+  }
+})();
+
+/* ─── NEWS PILLAR AND PUBLIC RECORD ─────────────────────────── */
+(function () {
+  /* The home page no longer keeps a copy of the regulatory feeds, so an old one is removed. */
+  try { localStorage.removeItem('sclRegNews.v1'); } catch (e) {}
+
+  /* The News pillar carries the newest entry of the site's news feed at its foot: its month and its title. If the
+     feed fails or is empty, the foot keeps only its arrow. */
+  function renderLatest() {
+    var box = document.getElementById('hp-pl-latest');
+    if (!box) return;
+    fetch('/news.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (items) {
+        var it = Array.isArray(items) ? items[0] : null;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((it && it.date) || '');
+        if (!it || typeof it.title !== 'string' || !it.title.trim() || !m || +m[2] < 1 || +m[2] > 12) return;
+        /* Only the month is shown, so the day is left out of the date. */
+        box.querySelector('.hp-pl-latest-date').textContent = new Date(+m[1], +m[2] - 1, 1).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+        box.querySelector('.hp-pl-latest-title').textContent = normalizeDashes(it.title);
+        box.hidden = false;
+      })
+      .catch(function () {});
+  }
+  renderLatest();
+
+  /* The column of the public record that holds the newest dated line carries a NEW tag at the end of its top line,
+     if that line's date is today or earlier and no more than 45 days old. One tag at most; none if no line
+     qualifies. A data-date that is not a real day is skipped. */
+  (function markNewestRecord() {
+    var now = Date.now(), best = null, bestT = -Infinity;
+    var lines = document.querySelectorAll('#hp-record .hp-rc-line[data-date]');
+    for (var i = 0; i < lines.length; i++) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(lines[i].getAttribute('data-date') || '');
+      if (!m) continue;
+      var d = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) continue;
+      var t = d.getTime();
+      if (t <= now && now - t <= 45 * 86400000 && t > bestT) { best = lines[i]; bestT = t; }
+    }
+    var col = best && best.closest('.hp-rc-col');
+    var kind = col && col.querySelector('.hp-rc-kind');
+    if (!kind) return;
+    var tag = document.createElement('span');
+    tag.className = 'hp-rc-new';
+    tag.textContent = 'New';
+    kind.appendChild(document.createTextNode(' '));
+    kind.appendChild(tag);
+  })();
+
+  /* House rule: no em dashes or en dashes in anything SCL publishes. The title of the newest entry in /news.json
+     arrives at runtime, so it is cleaned here, as the News pillar writes it: each em dash or en dash becomes a
+     hyphen. */
+  function normalizeDashes(str) {
+    return String(str).replace(/[\u2014\u2013]/g, '-');
+  }
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous" defer></script>
+<script>
+  /* Deferred scripts finish before DOMContentLoaded, so the library is
+     available by the time this runs. */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof qrcode === 'undefined') return;
+    var url = 'https://safetycriticallabs.com/verify?id=SCL-CERT-2025-001';
+    ['cert-mini-qr', 'cert-back-qr'].forEach(function (id) {
+      var target = document.getElementById(id);
+      if (!target) return;
+      try {
+        var qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        target.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      } catch (e) { /* leaves QR fallback */ }
+    });
+  });
+</script>
+<script>
+/* The certificate's Expand: the button lifts the SAME live stage into a
+   floating modal; backdrop / close button / Escape restore it in place. No
+   duplication of the interactive. */
+(function () {
+  var body = document.body,
+      backdrop = document.getElementById('sc-modal-backdrop'),
+      open = null, lastTrigger = null;
+  var LABELS = { 'sc-cert-stage': 'Certificate of Conformance' };
+  /* Dialog semantics + focus contract: role/aria-modal only while expanded
+     (the same element is the turning certificate on the page the rest of the time), focus
+     moves to the close button on open, Tab is trapped inside, and focus
+     returns to the triggering Expand button on close. */
+  function focusables(el) {
+    return Array.prototype.filter.call(
+      el.querySelectorAll('a[href], button, [tabindex="0"]'),
+      function (n) {
+        if (!n.getClientRects().length) return false;   /* display:none */
+        return getComputedStyle(n).visibility !== 'hidden';   /* the face turned away */
+      });
+  }
+  function close() {
+    if (!open) return;
+    open.classList.remove('is-expanded');
+    open.removeAttribute('role');
+    open.removeAttribute('aria-modal');
+    open.removeAttribute('aria-label');
+    body.classList.remove('sc-modal-open');
+    open = null;
+    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+    lastTrigger = null;
+  }
+  function show(id, trigger) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    close();
+    lastTrigger = trigger || null;
+    el.classList.add('is-expanded');
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    if (LABELS[id]) el.setAttribute('aria-label', LABELS[id]);
+    body.classList.add('sc-modal-open');
+    open = el;
+    var cb = el.querySelector('.sc-modal-close');
+    if (cb) cb.focus();
+  }
+  document.querySelectorAll('.sc-expand').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      show(b.getAttribute('data-expands'), b);
+    });
+  });
+  /* A click in the certificate's place opens the same modal as the Expand
+     button. Guards: skip while expanded (the modal lives INSIDE the card, so
+     its clicks bubble here), skip the modal chrome (close and CTA: close
+     runs first in the bubble chain and would otherwise re-open), and skip the
+     sheet itself, which opens on its own press (see endDrag). */
+  [['sc-cert', 'sc-cert-stage', '.cert-doc']].forEach(function (cfg) {
+    var card = document.getElementById(cfg[0]);
+    var stage = document.getElementById(cfg[1]);
+    if (!card || !stage) return;
+    card.addEventListener('click', function (e) {
+      if (stage.classList.contains('is-expanded')) return;
+      if (e.target.closest('.sc-expand, .sc-modal-close, .sc-modal-cta, .sc-label a')) return;
+      if (cfg[2] && e.target.closest(cfg[2])) return;
+      show(cfg[1], card.querySelector('.sc-expand'));
+    });
+  });
+  document.querySelectorAll('.sc-modal-close').forEach(function (b) {
+    b.addEventListener('click', close);
+  });
+  /* The backdrop is parsed after this script, so looked up when clicked:
+     bound here at parse time it was always null and never closed the modal. */
+  document.addEventListener('click', function (e) { if (e.target && e.target.id === 'sc-modal-backdrop') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab' || !open) return;
+    var f = focusables(open);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!open.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+</script>
+<script src="/page-sky.js" defer></script>
 </body>
 </html>

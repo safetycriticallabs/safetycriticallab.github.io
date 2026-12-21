@@ -28,8 +28,8 @@
    marketing cookies, so those two rows are shown off and locked, in that
    page's own words, and are not switches. The first row lists every key the
    Site's own pages write: scl-ask-thread and scl-ask-consent (search.html),
-   sclNewsCache.v2 (news.html), sclRegNews.v1 and scl-vt-alone (index.html,
-   framework.html), and scl_subscriptions (subscribe.html). A page that starts
+   sclNewsCache.v2 (news.html), scl-vt-alone (index.html, framework.html), and
+   scl_subscriptions (subscribe.html). A page that starts
    or stops keeping something changes that row in the same commit.
 
    THE ONE SWITCH IS THE ASK PAGE'S OWN. It reads and writes scl-ask-consent

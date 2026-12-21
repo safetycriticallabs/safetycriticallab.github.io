@@ -261,6 +261,7 @@
   .verify-actions .btn { width: 100%; }
 }
 </style>
+<link rel="stylesheet" href="/paper.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -277,7 +278,7 @@
       <li class="gn-dropdown">
         <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
-          <li><a href="/framework">Framework</a></li>
+          <li><a href="/architecture">Architecture</a></li>
           <li><a href="/requirements">Requirements</a></li>
           <li><a href="/glossary">Glossary</a></li>
           <li><a href="/documents">Documents</a></li>
@@ -390,7 +391,7 @@
     <div class="verify-record" id="verify-record" hidden></div>
 
     <form class="verify-lookup" action="/verify" method="get">
-      <div class="verify-eyebrow" style="margin-bottom: 10px;">[ Look up a certificate number ]</div>
+      <div class="verify-eyebrow" style="margin-bottom: 10px;">Look up a certificate number</div>
       <div class="verify-lookup-row">
         <input type="text" name="id" placeholder="SCL-CERT-YYYY-NNN" aria-label="Certificate number" maxlength="64" autocomplete="off" spellcheck="false">
         <button type="submit" class="btn btn-solid">Check</button>
@@ -400,7 +401,7 @@
 
     <div class="verify-actions">
       <a href="/contact" class="btn btn-outline">Contact SCL</a>
-      <a href="/framework" class="btn btn-outline">View the framework</a>
+      <a href="/architecture" class="btn btn-outline">View the framework</a>
     </div>
 
     <div class="verify-file" id="verify-file" hidden>
@@ -428,14 +429,14 @@
         <div class="footer-logo" aria-hidden="true">SCL</div>
         <div class="footer-line">
           <p class="footer-name">Safety Critical Labs</p>
-          <p class="footer-what">AI Certification Authority</p>
+          <p class="footer-what">AI Safety Research and Certification Authority</p>
         </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
           <p class="footer-col-label" id="footer-standards">Standards</p>
           <ul class="footer-col-group" aria-labelledby="footer-standards">
-            <li><a href="/framework">Framework</a></li>
+            <li><a href="/architecture">Architecture</a></li>
             <li><a href="/requirements">Requirements</a></li>
             <li><a href="/glossary">Glossary</a></li>
             <li><a href="/documents">Documents</a></li>
@@ -795,5 +796,6 @@
 
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>
+<script src="/page-sky.js" defer></script>
 </body>
 </html>

@@ -308,6 +308,7 @@
   .news-grid { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="stylesheet" href="/paper.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -324,7 +325,7 @@
       <li class="gn-dropdown">
         <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
-          <li><a href="/framework">Framework</a></li>
+          <li><a href="/architecture">Architecture</a></li>
           <li><a href="/requirements">Requirements</a></li>
           <li><a href="/glossary">Glossary</a></li>
           <li><a href="/documents">Documents</a></li>
@@ -400,7 +401,7 @@
         <div class="news-featured-date" id="featured-date">Loading</div>
         <div class="news-featured-body">
           <h2 id="featured-title">Loading the register…</h2>
-          <p id="featured-summary">Fetching the most recent items from the Federal Register, EUR-Lex, NIST, MIT and Ai2, and the latest release from SCL.</p>
+          <p id="featured-summary">Fetching the most recent items from the Federal Register, EUR-Lex, the European Commission, NIST, MIT and Ai2, and the latest release from SCL.</p>
           <div class="news-featured-meta">
             <span class="news-featured-source" id="featured-source">Source</span>
             <a class="news-featured-read" id="featured-link" href="#" target="_blank" rel="noopener">Read</a>
@@ -454,14 +455,14 @@
         <div class="footer-logo" aria-hidden="true">SCL</div>
         <div class="footer-line">
           <p class="footer-name">Safety Critical Labs</p>
-          <p class="footer-what">AI Certification Authority</p>
+          <p class="footer-what">AI Safety Research and Certification Authority</p>
         </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
           <p class="footer-col-label" id="footer-standards">Standards</p>
           <ul class="footer-col-group" aria-labelledby="footer-standards">
-            <li><a href="/framework">Framework</a></li>
+            <li><a href="/architecture">Architecture</a></li>
             <li><a href="/requirements">Requirements</a></li>
             <li><a href="/glossary">Glossary</a></li>
             <li><a href="/documents">Documents</a></li>
@@ -539,6 +540,7 @@
     ai2:  { label: 'Allen Institute for AI', pill: 'Ai2' },
     us:   { label: 'Federal Register',     pill: 'Federal Register' },
     eu:   { label: 'EUR-Lex',              pill: 'EU' },
+    ec:   { label: 'European Commission',  pill: 'Have your say' },
     nist: { label: 'NIST',                 pill: 'NIST' },
     csrc: { label: 'NIST CSRC',            pill: 'Draft' }
   };
@@ -563,6 +565,7 @@
     { key: 'scl',  url: '/news.json', json: true, direct: true },
     { key: 'us',   url: 'https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22artificial+intelligence%22&order=newest&per_page=25&fields%5B%5D=title&fields%5B%5D=publication_date&fields%5B%5D=html_url&fields%5B%5D=type', json: true, filter: true },
     { key: 'eu',   url: 'https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162', filter: true },
+    { key: 'ec',   url: 'https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives?text=artificial%20intelligence&page=0&size=40&language=EN', json: true, filter: true },
     { key: 'nist', url: 'https://www.nist.gov/news-events/news/rss.xml', filter: true },
     { key: 'csrc', url: 'https://csrc.nist.gov/CSRC/media/feeds/pubs/drafts-open-for-comment.json', json: true, filter: true },
     { key: 'mit',  url: 'https://news.mit.edu/topic/mitartificial-intelligence2-rss.xml', filter: true },
@@ -626,6 +629,7 @@
 
   /* Filter chip → the source keys it covers. */
   var FILTER_GROUPS = {
+    eu:       ['eu', 'ec'],
     nist:     ['nist', 'csrc'],
     research: ['mit', 'ai2']
   };
@@ -914,7 +918,9 @@
      Three shapes, all lifted from parsers already running on the homepage:
      scl  /news.json, a plain array built by generate_news.py from /updates
      us   Federal Register, { results: [...] }
-     csrc NIST CSRC drafts open for comment, { entries: [...] } */
+     csrc NIST CSRC drafts open for comment, { entries: [...] }
+     ec   European Commission Have your say, { initiativeResultDtoPage: { content: [...] } }:
+          each initiative becomes one item, dated by its latest feedback period. */
   function parseJson(text, sourceKey, applyFilter) {
     var data;
     try { data = JSON.parse(String(text).replace(/^\uFEFF/, '')); } catch (e) { return []; }
@@ -928,6 +934,18 @@
       raw = data.results.map(function (doc) {
         return { title: doc.title, url: doc.html_url, date: doc.publication_date, summary: doc.type || '' };
       });
+    } else if (data.initiativeResultDtoPage) {
+      (data.initiativeResultDtoPage.content || []).forEach(function (x) {
+        var st = (x.currentStatuses || []).filter(function (c) { return c.feedbackStartDate; })
+          .sort(function (a, b) { return a.feedbackStartDate < b.feedbackStartDate ? 1 : -1; })[0];
+        if (!st || !x.id) return;
+        var start = String(st.feedbackStartDate).slice(0, 10).replace(/\//g, '-');
+        var end = String(st.feedbackEndDate || '').slice(0, 10).replace(/\//g, '-');
+        var open = st.receivingFeedbackStatus === 'OPEN';
+        raw.push({ title: x.shortTitle, url: 'https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/' + (x.id | 0) + '_en', date: start,
+          summary: (open ? 'Open for feedback' : 'Feedback closed') + (end ? (open ? ' until ' : ' on ') + new Date(end + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + '. European Commission initiative on Have your say.' });
+      });
+      raw.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     } else if (data.entries) {
       raw = data.entries.map(function (e) {
         var t = String(e.title || '')
@@ -1215,5 +1233,6 @@
 
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>
+<script src="/page-sky.js" defer></script>
 </body>
 </html>

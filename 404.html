@@ -44,14 +44,20 @@
   .nf-card {
     width: 100%;
     max-width: 520px;
-    background: #FAF9F5;
-    border: 1px solid rgba(46,109,180,0.12);
-    border-radius: 14px;
-    padding: 56px 48px;
+    background: #F6F1E4;
+    border: 1px solid rgba(12,34,66,0.10);
+    border-radius: 10px;
+    padding: 18px 18px 44px;
     text-align: center;
-    box-shadow: 0 10px 28px rgba(15,35,64,0.10);
   }
-  .nf-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(12,34,66,0.66); margin-bottom: 20px; }   /* this page loads no styles.css, so the shared label rule cannot reach it */
+  /* A small paper sky, the same picture the other pages open with */
+  .nf-sky { position: relative; height: 96px; border-radius: 6px; overflow: hidden; margin-bottom: 30px;
+    background: linear-gradient(180deg, #5E9FDB 0%, #8EC2EC 60%, #CBE5F6 100%); }
+  .nf-sky::before { content: ""; position: absolute; left: 18%; top: 22px; width: 64px; height: 18px; border-radius: 9px; background: #FBFAF6;
+    box-shadow: 18px -8px 0 2px #FBFAF6, 210px 12px 0 -1px #FBFAF6, 236px 6px 0 2px #FBFAF6; }
+  .nf-sky::after { content: ""; position: absolute; left: -5%; right: -5%; bottom: -14px; height: 34px; border-radius: 50%; background: #E9DFC8; }
+  .nf-inner { padding: 0 30px; }
+  .nf-eyebrow { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6A22; margin-bottom: 16px; }   /* this page loads no styles.css, so the shared label rule cannot reach it */
   .nf-title {
     font-size: 32px;
     font-weight: 600;
@@ -71,10 +77,11 @@
   .nf-btn { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; padding: 14px 32px; border-radius: 8px; text-decoration: none; transition: all 0.25s ease; display: inline-block; }
   .nf-btn-solid { background: #0C2242; color: #FAF9F5; border: 1px solid #0C2242; }
   .nf-btn-solid:hover { background: #081A34; border-color: #081A34; color: #FAF9F5; }
-  .nf-btn-outline { color: #0C2242; border: 1px solid #0C2242; }
+  .nf-btn-outline { color: #0C2242; background: #FFFFFF; border: 1px solid rgba(12,34,66,0.18); }
   .nf-btn-outline:hover { border-color: #0C2242; background: #0C2242; color: #FAF9F5; }
   @media (max-width: 480px) {
-    .nf-card { padding: 40px 24px; }
+    .nf-card { padding: 14px 14px 36px; }
+    .nf-inner { padding: 0 10px; }
     .nf-actions { flex-direction: column; }
     .nf-btn { text-align: center; }
   }
@@ -83,7 +90,9 @@
 <body>
 
 <div class="nf-card">
-  <div class="nf-eyebrow">[ 404 ]</div>
+  <div class="nf-sky" aria-hidden="true"></div>
+  <div class="nf-inner">
+  <div class="nf-eyebrow">404</div>
   <h1 class="nf-title">Page not found.</h1>
   <p class="nf-body">
     Nothing exists at this address. If you followed a certificate link, it can be checked on the verification page.
@@ -91,6 +100,7 @@
   <div class="nf-actions">
     <a href="/" class="nf-btn nf-btn-solid">Safety Critical Labs</a>
     <a href="/verify" class="nf-btn nf-btn-outline">Verify a certificate</a>
+  </div>
   </div>
 </div>
 

@@ -42,6 +42,7 @@
 .faq-more a::after { content: '92'; transition: transform 0.2s; }
 .faq-more a:hover::after { transform: translateX(3px); }
 </style>
+<link rel="stylesheet" href="/paper.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +59,7 @@
       <li class="gn-dropdown">
         <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
-          <li><a href="/framework">Framework</a></li>
+          <li><a href="/architecture">Architecture</a></li>
           <li><a href="/requirements">Requirements</a></li>
           <li><a href="/glossary">Glossary</a></li>
           <li><a href="/documents">Documents</a></li>
@@ -133,7 +134,7 @@
     <article class="faq-entry">
       <h2 id="faq-2">What is the SCL framework?</h2>
       <p>The AI Requirements Framework is SCL&#x27;s core standard for assuring AI in safety-critical systems. It defines ten core requirement areas, AI-1 through AI-10, that apply to every AI system, plus three conditional areas: AI-11 for multi-model systems, AI-12 for neural networks, and AI-13 for continuous learning. It is domain-agnostic and supplements established standards like DO-178C, ISO 26262, and NPR 7150.2D with AI-specific requirements and co-located verification. Its founding principle is that requirements are defined by the failures they prevent, not the capabilities they enable.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-3">How do I get certified?</h2>
@@ -163,47 +164,47 @@
     <article class="faq-entry">
       <h2 id="faq-8">What standards does the framework build on?</h2>
       <p>The framework is domain-agnostic and layers on top of established safety-critical software standards rather than replacing them. It supplements DO-178C for airborne software, ISO 26262 for automotive, and NASA&#x27;s NPR 7150.2D for spaceflight software, adding AI-specific requirements and verification. This lets teams keep their existing standard and add the AI assurance layer on top. Where a regulation bears on a requirement, the framework cites it too, for example articles of the EU AI Act, Regulation (EU) 2024/1689, which entered into force on 1 August 2024 and applies in stages.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-9">What kinds of AI does the framework cover?</h2>
       <p>The core areas AI-1 through AI-10 apply to any AI system. Three conditional areas cover specific paradigms: AI-11 for systems that combine multiple models, AI-12 for neural networks, and AI-13 for systems that keep learning after deployment. Because the requirements are defined by failure modes rather than by a particular technology, the framework spans classical machine learning through modern neural and multi-model systems. The boundary is behavioral, not technological: a system whose correctness can be fully verified against an explicitly written specification, with no reliance on an artifact learned from data, is not AI for the framework&#x27;s purposes, and standard software assurance applies to it.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-10">What are AI-11, AI-12, and AI-13?</h2>
       <p>They are the three conditional areas that apply only when a system uses a given paradigm. AI-11 covers systems that combine multiple models, AI-12 covers neural networks, and AI-13 covers systems that keep learning after deployment. A system is assessed against these only where they apply, on top of the always-applicable core areas AI-1 through AI-10.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-11">Why is the framework defined by failures instead of capabilities?</h2>
       <p>Capabilities change constantly, but the ways a safety-critical system can fail are more stable and more testable. By defining each requirement around a specific failure it prevents, the framework stays relevant as models evolve and produces verification that maps directly to safety outcomes. This mirrors long-standing safety engineering practice like FMEA and fault tree analysis.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-12">Does the framework replace my existing standard?</h2>
       <p>No. The framework supplements the safety-critical software standard you already follow, such as DO-178C, ISO 26262, or NPR 7150.2D. It adds the AI-specific requirements those standards do not yet cover, so you keep your existing process and layer AI assurance on top.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-13">What is co-located verification?</h2>
       <p>Co-located verification means each requirement in the framework ships with the verification method that proves it, in the same place. Instead of a separate test plan, the way you demonstrate compliance sits next to the requirement itself. This keeps the evidence traceable and makes assessment consistent across systems.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-14">Where is the framework published?</h2>
       <p>The AI Requirements Framework is published openly on Zenodo, with a concept DOI that always resolves to the latest version at 10.5281/zenodo.19024420. A companion white paper is posted on SSRN as a citable preprint. The framework page links the current release and its DOI.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-15">Can I read the framework?</h2>
       <p>Yes. The framework is open and freely available. The framework page links the current release, its DOI, and the companion white paper on SSRN. The Standard itself is open on purpose; the proprietary part is SCL&#x27;s assessment and audit methodology.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-16">What version of the framework is current?</h2>
       <p>The current published version is v3.7. The concept DOI at 10.5281/zenodo.19024420 always resolves to the latest version, so citing it keeps a reference current across updates. The framework page links the exact current release.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-17">How is SCL different from a consultancy?</h2>
@@ -253,32 +254,32 @@
     <article class="faq-entry">
       <h2 id="faq-27">How do you certify a system that is not deterministic?</h2>
       <p>SCL does not score a nondeterministic system against a single correct output. The certification claim is bounded by the Operational Design Domain the system declares up front (AI-1.0). Inside that envelope the framework asks for evidence that behavior stays within defined bounds: testing across representative operational inputs against pass/fail criteria (AI-3.3), calibrated confidence on probabilistic outputs (AI-8.3), and drift monitoring with performance threshold maintenance in operation (AI-4.1, AI-4.2). The result is a determination against the applicable requirements at the time of assessment; it is not a score.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-28">Where does the developer&#x27;s intent go in an AI system?</h2>
       <p>In traditional software the intent goes into the code: a developer who decides a word means spam writes a rule that says so, and a reviewer can read the rule and trace it to a requirement. In an AI system the intent goes into the loss function. The developer labels examples and defines one number that says how wrong the last guess was, and training adjusts the parameters until it gets smaller: warmer or colder, played by a machine. The decision logic is left to training, so behavior is learned from data rather than written down, and the traceability from requirements to code breaks (AI-1).</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-29">Why can&#x27;t a reviewer read an AI model the way they read code?</h2>
       <p>Training produces a set of weights, coordinates in a space nobody drew. In code the word the developer had in mind is still a string a reviewer can search for. After training it has dissolved into numbers, so you cannot grep for intent. The weights hold the same knowledge the rule would have, in a form that cannot be read back. The framework agrees: there is no code to cover in a neural network&#x27;s weights (AI-3), and decisions come from learned patterns in weights that are not directly interpretable (AI-8). Whether a system has crossed that line is a behavioral test (Section 1.2.1).</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-30">If you cannot read the model, what do you verify?</h2>
       <p>You verify the envelope around it. First, the conditions it was trained under: data provenance (AI-1.3), a characterized training distribution (AI-6.1), and testing across operational inputs (AI-3.3). Second, the conditions it operates under: a declared Operational Design Domain (AI-1.0), drift and performance monitoring (AI-4), and out of distribution detection (AI-6). Third, the mechanisms that catch it when it fails: hallucination response (AI-5) and human oversight with final decision authority (AI-9). The model stays opaque and probabilistic, or nondeterministic. The envelope does not.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-31">Why is testing alone not enough for AI?</h2>
       <p>A test result is a moment in time: how the model did on the inputs you chose, the day you ran it. Because its behavior was learned from data, the model holds patterns nobody designed or thought to test, and it can change in operation without any code change as the data around it drifts. The framework pairs every requirement with a verification method, of which test is one of four (Section 4.1), and requires some verification to continue in operation, including drift monitoring and performance threshold maintenance (Section 4.4). SCL surveillance then checks that this monitoring is working.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-32">How does an AI system that is getting better still fail?</h2>
       <p>A spam filter retrained weekly learns new spam terms; detection goes up. Then the finance team mails a crypto policy update, the model learns that too, and starts blocking internal finance mail. The loss function improved, detection is up, and the system blocks legitimate business. A regression test misses it: aggregate accuracy went up. That is drift under an improving loss. The framework monitors behavior: drift from the training baseline (AI-4.1) and performance thresholds with a defined response on breach (AI-4.2). AI-13.1 sets permission criteria for learning that continues in the field.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-33">What does a certification determination say and not say?</h2>
@@ -288,12 +289,12 @@
     <article class="faq-entry">
       <h2 id="faq-34">How does DO-178C decide how much rigor software needs?</h2>
       <p>DO-178C does not run the safety assessment that sets its rigor. The aircraft level assessment does, through the methods of ARP4761/A and the assurance level assignment of ARP4754A/B, and the resulting software level reaches the software life cycle as an input. That level then selects which Annex A objectives apply. SCL&#x27;s gate answers a narrower question, whether behavior rests on a learned artifact, so criticality still comes from your own domain&#x27;s process.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-35">Why does the framework have thirteen requirement areas?</h2>
       <p>The count follows from failure modes, not from a target number. Each area exists because a class of AI failure has already happened in the field, and the set grows as new classes are recognized. Ten core areas cover failures any AI system can exhibit. Three more apply only to systems that use multiple models, neural networks, or post-deployment learning.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-36">What is a readiness assessment?</h2>
@@ -323,7 +324,7 @@
     <article class="faq-entry">
       <h2 id="faq-41">Can SCL certify an AI system that is not safety-critical?</h2>
       <p>Yes. The applicability determination has one exit only: if no AI or ML is present, standard software assurance practices apply. If a learned component is present, the system is classified as Safety-Critical AI, Mission-Critical AI, or Operational Support AI, and that classification determines which requirements apply and at what stringency. Mission-Critical AI is AI whose outputs affect operational success but not human safety. Operational Support AI is AI that supports operations but does not drive critical decisions, and all remaining AI systems are Operational Support. The classification checklist in Appendix B works down those three in order at B.1, B.2 and B.3, and has no outcome meaning the system cannot be assessed. For Operational Support AI the requirement set is AI-1 through AI-6 and AI-10 as a minimum, with AI-7, AI-8 and AI-9 applied as tailored, approved by the Software Assurance authority. SCL concentrates on domains where a failure can hurt people, but that is a statement of focus, not a scope exclusion.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-42">The framework uses the word operational in two different ways. Which is which?</h2>
@@ -338,12 +339,12 @@
     <article class="faq-entry">
       <h2 id="faq-44">How is the framework versioned, and how should I cite it?</h2>
       <p>The framework is identified as SCL-ARF-001 regardless of version. Version increments follow conformity impact, not the size of the edit: major when the meaning of an existing requirement or verification changes or identifiers renumber, minor when normative content is added with every existing identifier stable, patch for editorial changes. Cite the framework at its concept DOI, 10.5281/zenodo.19024420, which resolves to the latest version. Certificates are the one exception: they cite the version assessed against and that version&#x27;s own DOI, so a new release does not change the conformity basis of an issued certificate.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-45">What is a deterministic system, and does the framework apply to it?</h2>
       <p>In the framework&#x27;s terms a deterministic system is one whose behavior is specified in writing, as programmed equations or hand-authored rules: the same inputs give the same outputs, and correctness can be verified against that specification. Such a system is not AI for the framework&#x27;s purposes and standard software assurance applies; Table 1-2b lists PID controllers, fixed rule-based systems, and lookup tables as examples. The line is learned behavior, not probabilistic output: a Kalman filter stays outside because its dynamics and noise models are explicitly specified. Deterministic AI is not a framework category.</p>
-      <p class="faq-more"><a href="/framework">Read more</a></p>
+      <p class="faq-more"><a href="/architecture">Read more</a></p>
     </article>
     <article class="faq-entry">
       <h2 id="faq-46">What is the difference between a learned system and a learning system, and does the framework apply to both?</h2>
@@ -379,14 +380,14 @@
         <div class="footer-logo" aria-hidden="true">SCL</div>
         <div class="footer-line">
           <p class="footer-name">Safety Critical Labs</p>
-          <p class="footer-what">AI Certification Authority</p>
+          <p class="footer-what">AI Safety Research and Certification Authority</p>
         </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
           <p class="footer-col-label" id="footer-standards">Standards</p>
           <ul class="footer-col-group" aria-labelledby="footer-standards">
-            <li><a href="/framework">Framework</a></li>
+            <li><a href="/architecture">Architecture</a></li>
             <li><a href="/requirements">Requirements</a></li>
             <li><a href="/glossary">Glossary</a></li>
             <li><a href="/documents">Documents</a></li>
@@ -456,5 +457,6 @@
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>
 <script src="/area-key.js" defer></script>
+<script src="/page-sky.js" defer></script>
 </body>
 </html>

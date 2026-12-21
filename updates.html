@@ -109,6 +109,8 @@
   padding: 0 0 40px;
 }
 .update-row:last-child { padding-bottom: 0; }
+/* A row reached by its own address stops clear of the bar. */
+.update-row[id] { scroll-margin-top: 96px; }
 .update-row::before {
   content: '';
   position: absolute;
@@ -227,6 +229,7 @@
   .updates-timeline { padding-left: 0; }
 }
 </style>
+<link rel="stylesheet" href="/paper.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -244,7 +247,7 @@
       <li class="gn-dropdown">
         <button class="gn-dropdown-toggle" type="button"><span class="gn-lbl" data-label="Standards">Standards</span> <span class="gn-dropdown-arrow" aria-hidden="true"></span></button>
         <ul class="gn-dropdown-menu">
-          <li><a href="/framework">Framework</a></li>
+          <li><a href="/architecture">Architecture</a></li>
           <li><a href="/requirements">Requirements</a></li>
           <li><a href="/glossary">Glossary</a></li>
           <li><a href="/documents">Documents</a></li>
@@ -320,11 +323,62 @@
       <button class="updates-filter-chip" aria-pressed="false" data-filter="framework">Framework</button>
       <button class="updates-filter-chip" aria-pressed="false" data-filter="trademark">Trademark</button>
       <button class="updates-filter-chip" aria-pressed="false" data-filter="publication">Publication</button>
+      <button class="updates-filter-chip" aria-pressed="false" data-filter="comment">Public Comment</button>
       <button class="updates-filter-chip" aria-pressed="false" data-filter="accreditation">Accreditation</button>
       <button class="updates-filter-chip" aria-pressed="false" data-filter="operations">Operations</button>
     </div>
 
     <div class="updates-timeline">
+
+      <!-- January 2027: Framework v4.0 -->
+      <div class="update-row" data-type="framework" id="framework-v4-0-released" data-date="2027-01-04">
+        <div class="update-date">January 2027</div>
+        <div class="update-card">
+          <span class="update-type">Framework Release</span>
+          <h2 class="update-title">Framework v4.0 released</h2>
+          <p class="update-body">
+            Version 4.0 of the AI Requirements Framework is published under a new citable DOI.
+          </p>
+        </div>
+      </div>
+
+      <!-- November 2026: SciTech 2027 manuscript -->
+      <div class="update-row" data-type="publication" id="manuscript-submitted-to-aiaa-scitech-forum-2027" data-date="2026-11-24">
+        <div class="update-date">November 2026</div>
+        <div class="update-card">
+          <span class="update-type">Publication</span>
+          <h2 class="update-title">Manuscript submitted to <em>AIAA SciTech Forum 2027</em></h2>
+          <p class="update-body">
+            The manuscript was submitted on November 24, 2026. The paper is to be presented at the AIAA SciTech Forum 2027 on January 11, 2027.
+          </p>
+        </div>
+      </div>
+
+      <!-- September 2026: public comments to NIST on AI 200-2. The link goes to NIST's document: see SOURCE LINKS in generate_news.py. -->
+      <div class="update-row" data-type="comment" id="public-comments-submitted-to-nist-on-ai-200-2" data-date="2026-09-30">
+        <div class="update-date">September 2026</div>
+        <div class="update-card">
+          <span class="update-type">Public Comment</span>
+          <h2 class="update-title">Public comments submitted to NIST on AI 200-2, The TEVV-Athlon Framework for Evaluating AI Systems</h2>
+          <p class="update-body">
+            SCL submitted public comments to NIST on September 30, 2026, during the comment period for the initial public draft of NIST AI 200-2, The TEVV-Athlon Framework for Evaluating AI Systems.
+          </p>
+          <a href="https://doi.org/10.6028/NIST.AI.200-2.ipd" class="update-link update-link--source" target="_blank" rel="noopener">Read the initial public draft at NIST (DOI, PDF) &rarr;</a>
+        </div>
+      </div>
+
+      <!-- September 2026: public comments to NIST on AI 300-1. The link goes to NIST's document: see SOURCE LINKS in generate_news.py. -->
+      <div class="update-row" data-type="comment" id="public-comments-submitted-to-nist-on-ai-300-1" data-date="2026-09-15">
+        <div class="update-date">September 2026</div>
+        <div class="update-card">
+          <span class="update-type">Public Comment</span>
+          <h2 class="update-title">Public comments submitted to NIST on AI 300-1, Guidance and Templates for Public-Facing AI Documentation</h2>
+          <p class="update-body">
+            SCL submitted public comments to NIST on September 15, 2026, during the comment period for the initial public draft of NIST AI 300-1, Guidance and Templates for Public-Facing AI Documentation.
+          </p>
+          <a href="https://doi.org/10.6028/NIST.AI.300-1.ipd" class="update-link update-link--source" target="_blank" rel="noopener">Read the initial public draft at NIST (DOI, PDF) &rarr;</a>
+        </div>
+      </div>
 
       <!-- September 2026: white paper revised to v3.7 -->
       <div class="update-row" data-type="publication" id="white-paper-revised-to-v3-7">
@@ -623,14 +677,14 @@
         <div class="footer-logo" aria-hidden="true">SCL</div>
         <div class="footer-line">
           <p class="footer-name">Safety Critical Labs</p>
-          <p class="footer-what">AI Certification Authority</p>
+          <p class="footer-what">AI Safety Research and Certification Authority</p>
         </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
           <p class="footer-col-label" id="footer-standards">Standards</p>
           <ul class="footer-col-group" aria-labelledby="footer-standards">
-            <li><a href="/framework">Framework</a></li>
+            <li><a href="/architecture">Architecture</a></li>
             <li><a href="/requirements">Requirements</a></li>
             <li><a href="/glossary">Glossary</a></li>
             <li><a href="/documents">Documents</a></li>
@@ -746,5 +800,6 @@
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>
 <script src="/area-key.js" defer></script>
+<script src="/page-sky.js" defer></script>
 </body>
 </html>

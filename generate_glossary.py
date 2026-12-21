@@ -290,7 +290,7 @@ version = data.get("version", "")
 published = data.get("published", "")   # the deposit date; "updated" is the corpus regeneration
 # While framework.json is still the 3.7 corpus, the page says so (added for the
 # Version 4.0 release, 2026-12-21). It drops out once framework.json is rebuilt at 4.0.
-NOTE_STILL_37 = '<strong>Version 4.0 is published, and this page is being brought up to it.</strong>'
+NOTE_STILL_37 = '<strong>Version 4.0 goes to Zenodo after the comment window on the eight standards closes, and this page will be brought up to it then.</strong>'
 note = (NOTE_STILL_37 + ' ') if version.startswith("3.") else ""
 
 n_cats = len([c for c in CATEGORIES if any(t["cat"] == c for t in terms)])

@@ -1,10 +1,10 @@
 [
   {
-    "title": "Framework v4.0 published, and eight standards open for comment",
-    "url": "https://safetycriticallabs.com/framework",
+    "title": "Eight standards open for public comment",
+    "url": "https://safetycriticallabs.com/standards-comment",
     "date": "2026-12-21",
-    "type": "Framework Release",
-    "summary": "Version 4.0 of the AI Requirements Framework was published on December 21, 2026 and is now the standard SCL assesses against. It goes to Zenodo under a new citable DOI after the comment window on the eight standards closes. It is the first major revision since the framework was published. It has fifteen requirement areas, AI-1 to AI-15, and comes in two parts: the standard itself (SCL-ARF-001) and"
+    "type": "Publication",
+    "summary": "Safety Critical Labs opened the drafts of eight standards for public comment on December 21, 2026. The eight are published beside the AI Requirements Framework, and each covers one subject the framework depends on. The comment window runs from December 21, 2026 to February 1, 2027, and February 1 is the last day to comment. The drafts, the comment template, the text of Version 4.0 of the framework"
   },
   {
     "title": "Manuscript submitted to AIAA SciTech Forum 2027",

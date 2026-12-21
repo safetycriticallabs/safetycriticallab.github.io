@@ -3040,6 +3040,12 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 /* The pause button keeps to the paper ground: no disc, ink at low strength, clearer only under the pointer or the keyboard. */
 .ps-hero-art .ps-hero-pause { z-index: 2; right: 12px; bottom: 10px; width: 30px; height: 30px; background: transparent; color: rgba(12,34,66,.28); backdrop-filter: none; -webkit-backdrop-filter: none; transition: color .2s ease; }
 .ps-hero-art .ps-hero-pause:hover, .ps-hero-art .ps-hero-pause:focus-visible { background: transparent; color: rgba(12,34,66,.7); }
+/* On phones the picture runs edge to edge and stands taller (3 by 2). The drawing keeps its own shape and is
+   cropped at the sides, so the middle of the fan and the certificate stay in view. */
+@media (max-width: 640px) {
+  .ps-hero-art { aspect-ratio: 3 / 2; margin-left: calc(-1 * var(--page-gut, 24px)); margin-right: calc(-1 * var(--page-gut, 24px)); border-radius: 0; }
+  .ps-hero-art canvas, .ps-hero-art img { object-fit: cover; }
+}
 </style>
 
 <figure class="ps-hero-art" id="ps-hero-art">
@@ -3292,6 +3298,13 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 @keyframes ps-beam { from { transform: rotate(-7deg); opacity: .7; } to { transform: rotate(5deg); opacity: 1; } }
 @media (max-width: 1080px) { .ps-cards { grid-template-columns: repeat(2, 1fr); row-gap: 48px; } }
 @media (max-width: 600px) { .ps-cards { grid-template-columns: 1fr; } .ps-card-art { aspect-ratio: 1 / 1; } }
+/* On phones the four cards scroll left and right, as the record's notes do above. */
+@media (max-width: 640px) {
+  .ps-cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: -8px -16px 0; padding: 8px 16px 14px; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .ps-cards::-webkit-scrollbar { display: none; }
+  .ps-cards > .ps-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .ps-card-art { aspect-ratio: 1 / 1; }
+}
 @media (prefers-reduced-motion: reduce) { .ps-card *, .ps-card { animation: none !important; transition: none !important; } }
 .ps-card-meta .hp-pl-latest-title { display: block; font: inherit; color: inherit; }
 .ps-card-meta[hidden] { display: none; }

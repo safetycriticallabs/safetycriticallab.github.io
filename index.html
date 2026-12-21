@@ -4169,6 +4169,14 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
     { src:'NIST', title:'NIST AI 300-1', id:'Initial public draft', url:'https://doi.org/10.6028/NIST.AI.300-1.ipd', filed:'2026-09-15' }
   ];
 
+  /* Drafts whose deadline no live source carries, kept by hand. NIST announced the SI RMF 2.0 draft in a news story
+     with no machine-readable deadline, and it is not on the CSRC list; the dates are from the draft's own notes for
+     reviewers. news: the NIST news story for the same draft, which this entry replaces when the live feed brings it. */
+  var KEPT = [
+    { s:'nist', src:'NIST', title:'Super Intelligence Risk Management Framework (SI RMF 2.0)', id:'SP 2400-101, Initial Public Draft', url:'https://doi.org/10.6028/NIST.SP.2400-101.ipd', d:'2026-12-09', due:'2027-02-08',
+      news:'https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks' }
+  ];
+
   /* Snapshot taken from the live sources on 16 December 2026. */
   var data = {
     csrc: [
@@ -4205,8 +4213,9 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
   }
 
   function openDrafts() {
-    var list = [], seen = {};
-    data.csrc.concat(data.fr, data.nist, data.uk, data.eu).forEach(function (it) {
+    var list = [], seen = {}, kept = {};
+    KEPT.forEach(function (k) { kept[k.news] = 1; });
+    KEPT.concat(data.csrc, data.fr, data.nist.filter(function (it) { return !kept[it.url]; }), data.uk, data.eu).forEach(function (it) {
       if (it.due ? daysTo(it.due) >= 0 : (TODAY - day(it.d)) / 864e5 <= 60) list.push(it);
     });
     list.sort(function (a, b) { var x = a.due || '9999', y = b.due || '9999'; return x < y ? -1 : x > y ? 1 : 0; });

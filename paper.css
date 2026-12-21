@@ -38,6 +38,12 @@
 .pp-sky-pause .i-play { display: none; }
 .pp-sky.is-paused .pp-sky-pause .i-play { display: block; }
 .pp-sky.is-paused .pp-sky-pause .i-pause { display: none; }
+/* Pages read in one narrow column (the legal pages, the mark, position, questions, requirements, glossary,
+   verify): the opening and its sky stand in that same 760px column, so the heading lines up with the text
+   under it instead of the wide frame's left edge. The band is taller there, as it is on a phone. */
+body:has(.legal-inner, .position-inner, .faq-wrap, .req-wrap, .gl-wrap, .verify-card) .inner-hero-inner,
+body:has(.legal-inner, .position-inner, .faq-wrap, .req-wrap, .gl-wrap, .verify-card) .pp-sky { max-width: 760px; margin-left: auto; margin-right: auto; }
+body:has(.legal-inner, .position-inner, .faq-wrap, .req-wrap, .gl-wrap, .verify-card) .pp-sky { aspect-ratio: 1200 / 400; }
 @media (max-width: 880.98px) {
   .inner-hero { padding: 48px 24px 0; }
   .pp-sky { margin-top: 32px; aspect-ratio: 1200 / 400; border-radius: 10px; }

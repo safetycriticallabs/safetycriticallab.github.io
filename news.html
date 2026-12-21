@@ -563,7 +563,7 @@
      filter:true feed is not AI scoped, so TOPIC_KEYWORDS gates it. */
   var FEEDS = [
     { key: 'scl',  url: '/news.json', json: true, direct: true },
-    { key: 'us',   url: 'https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22artificial+intelligence%22&order=newest&per_page=25&fields%5B%5D=title&fields%5B%5D=publication_date&fields%5B%5D=html_url&fields%5B%5D=type', json: true, filter: true },
+    { key: 'us',   url: 'https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22artificial+intelligence%22+%7C+%22super+intelligence%22&order=newest&per_page=25&fields%5B%5D=title&fields%5B%5D=publication_date&fields%5B%5D=html_url&fields%5B%5D=type', json: true, filter: true },
     { key: 'eu',   url: 'https://eur-lex.europa.eu/EN/display-feed.rss?rssId=162', filter: true },
     { key: 'ec',   url: 'https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives?text=artificial%20intelligence&page=0&size=40&language=EN', json: true, filter: true },
     { key: 'nist', url: 'https://www.nist.gov/news-events/news/rss.xml', filter: true },
@@ -602,7 +602,12 @@
      titled "Transfer Agent Rules", a securities filing, so it is now "agentic",
      "AI agent" or the plural "agents"; and bare "algorithm" admitted
      "Cryptographic Algorithms and Key Sizes for Personal Identity
-     Verification", so it is now "algorithmic".
+     Verification", so it is now "algorithmic". Since the executive order of
+     September 29, 2026, federal agencies write "super intelligence (SI)" where
+     they wrote "artificial intelligence", and NIST CSRC titles such as "Control
+     Overlays for Securing SI Systems" carried no AI term at all. Bare "SI" would
+     admit NIST's metrology news on SI units, so it counts only before systems,
+     models, agents, risk or RMF.
 
      PURPOSE last, and it names the three things this page is for.
 
@@ -612,9 +617,9 @@
 
   var GATE_EXCLUDE = /fund(ing|raise)|raises?\s+\$|valuation|\bIPO\b|revenue|profit|acquisi|acquires|merger|lawsuit|sues|sued|antitrust|layoff|\bhires\b|hiring|\bnamed\s+(?:\w+\s+){0,2}(?:director|dean|head|chair|president|provost|professor|fellow)|appointed|executive director|\bCEO\b|\bCTO\b|board of directors|partner(s|ship|ing)?\b|collaborat|wins?\b.{0,30}award|\baward|fellowship|postdoctoral|scholarship|prize|honou?red|obituary|memoriam|election|campaign|launches pilot/i;
 
-  var GATE_RELEVANCE = /artificial intelligence|\bAI\b|AI-|\bLLM\b|language model|machine learning|neural|deep learning|foundation model|frontier model|\bmodels\b|algorithmic|agentic|AI agent|\bagents\b|autonom|self.driving|robot|chatbot|generative|training data|post.?training/i;
+  var GATE_RELEVANCE = /artificial intelligence|super.?intelligence|\bSI (?:systems?|models?|agents?|risk|RMF)\b|\bAI\b|AI-|\bLLM\b|language model|machine learning|neural|deep learning|foundation model|frontier model|\bmodels\b|algorithmic|agentic|AI agent|\bagents\b|autonom|self.driving|robot|chatbot|generative|training data|post.?training/i;
 
-  var GATE_PURPOSE = /safety|hazard|\brisk|failure|mistake|reliab|assurance|robust|incident|harm|misuse|red.?team|adversarial|alignment|verif|validat|guardrail|out.of.distribution|drift|uncertainty|calibrat|secure|security|oversight|transparen|document|disclos|evaluat|benchmark|\baudit|interpretab|explainab|model card|provenance|behavio|traceab|accountab|measur|reproducib|open.weight|open.source|open model|capabilit|agentic|\bagents\b|autonom|reasoning|multimodal|fine.?tun|generaliz|efficien|regulat|standard|conformity|governance|framework|compliance|policy|guidance|\brule/i;
+  var GATE_PURPOSE = /safety|hazard|\brisk|failure|mistake|reliab|assurance|robust|incident|harm|misuse|red.?team|adversarial|alignment|verif|validat|guardrail|out.of.distribution|drift|uncertainty|calibrat|secur(?:e|ity|ing)|oversight|transparen|document|disclos|evaluat|benchmark|\baudit|interpretab|explainab|model card|provenance|behavio|traceab|accountab|measur|reproducib|open.weight|open.source|open model|capabilit|agentic|\bagents\b|autonom|reasoning|multimodal|fine.?tun|generaliz|efficien|regulat|standard|conformity|governance|framework|compliance|policy|guidance|\brule/i;
 
   function passesGate(title, summary) {
     var t = title + ' ' + (summary || '');
@@ -681,6 +686,9 @@
       url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689', date: d('2024-07-12') },
 
     /* NIST */
+    { key: 'nist', title: 'NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment',
+      summary: 'NIST has released a draft of its SI Risk Management Framework 2.0, the successor to the AI Risk Management Framework 1.0. Comments are due February 8, 2027.',
+      url: 'https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks', date: d('2026-12-09') },
     { key: 'nist', title: 'Announcing the AI Agent Standards Initiative for Interoperable and Secure Innovation',
       summary: 'NIST news announcement.',
       url: 'https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure', date: d('2026-02-17') },

@@ -6,7 +6,7 @@
 
    1. The opening: one statement in the homepage's voice, the lead under it,
       then a short paper sky drawn by page-sky.js.
-   2. Section heads: a ruled line across the column, a plain label (no
+   2. Section heads: no line between sections, a plain label (no
       brackets), a light heading.
    3. Tiles become paper notes: cream ground, no border, no lift.
    4. The footer stands on the paper, as on the homepage.
@@ -76,8 +76,8 @@ body:has(.legal-inner, .position-inner, .faq-wrap, .req-wrap, .gl-wrap, .verify-
 @media (forced-colors: active) { .pp-sky { display: none; } }
 
 /* ── 2. SECTION HEADS ───────────────────────────────────────────────────── */
-/* Every section of the page opens as the homepage's do: a ruled line across the column, the label, the heading. */
-.page-section > .section-inner { border-top: 1px solid rgba(12,34,66,0.16); padding-top: 22px; }
+/* Every section of the page opens as the homepage's do: no line between sections, the label, the heading. */
+.page-section > .section-inner { padding-top: 22px; }
 .fw-eyebrow-mono, .search-eyebrow, .sub-eyebrow, .verify-eyebrow, .news-eyebrow, .docs-section-heading,
 .phase-subsection-label, .sub-receive-label, .step-eyebrow { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(12,34,66,0.66) !important; }
 .fw-eyebrow-mono { margin: 0 0 14px !important; }
@@ -109,12 +109,11 @@ h2.section-title, .fw-showcase-title { font-size: clamp(24px, calc(8px + 1.667vw
 
 /* ── 4. THE FOOTER ON THE PAPER (the homepage's hf-css) ─────────────────── */
 html .site-footer { background: #FAF9F5; margin-top: 0; }
-html .site-footer .footer-inner { background: linear-gradient(rgba(12,34,66,0.16), rgba(12,34,66,0.16)) no-repeat 40px 0 / calc(100% - 80px) 1px; }
 html .site-footer, html .site-footer * { color: #0C2242 !important; }
 html .site-footer .footer-logo, html .site-footer .footer-name, html .site-footer .footer-col-label { color: #0C2242 !important; }
 html .site-footer .footer-what, html .site-footer .footer-col-group a, html .site-footer .footer-legal a, html .site-footer .footer-social a { color: rgba(12,34,66,0.72) !important; }
 html .site-footer .footer-copyright { color: rgba(12,34,66,0.66) !important; }
-html .site-footer .footer-foot { border-top-color: rgba(12,34,66,0.16); }
+html .site-footer .footer-foot { border-top: 0; }
 html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2E6DB4; }
 @media (hover: hover) {
   html .site-footer .footer-col-group a:hover, html .site-footer .footer-legal a:hover, html .site-footer .footer-social a:hover { color: #0C2242 !important; }
@@ -134,7 +133,7 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .phase-title { font-size: clamp(20px, 1.7vw, 24px); font-weight: 700; letter-spacing: -.015em; color: #0C2242; }
 .phase-subtitle { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; color: #566C84; }
 .phase-body, .phase-subsection .ev-intro { font-size: 16px; font-weight: 400; line-height: 1.65; color: #33475F; max-width: 860px; }
-.phase-block { border-top-color: rgba(12,34,66,.13); }
+.phase-block { border-top: 0 !important; }
 @media (max-width: 880.98px) { .phase-checklist, .ev-list { padding: 4px 18px; } }
 .phase-note, .ev-note { padding: 16px 22px !important; font-size: 14.5px !important; line-height: 1.55 !important; }
 
@@ -169,7 +168,7 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .docs-card-meta .docs-card-org { display: none !important; }
 .docs-card-link { display: flex !important; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 10px; background: rgba(12,34,66,.07); box-shadow: inset 0 0 0 1px rgba(12,34,66,.08); font-family: 'DM Sans', system-ui, sans-serif !important; font-size: 15px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: #0C2242 !important; transition: background .2s ease; }
 .docs-card:hover .docs-card-link { background: rgba(12,34,66,.13); }
-.docs-section-heading { border-top: 1px solid rgba(12,34,66,0.16) !important; padding-top: 22px !important; }
+.docs-section-heading { border-top: 0 !important; padding-top: 22px !important; }
 
 /* ── VERIFY: the look-up stands on a paper note; the two links are paper buttons ── */
 .verify-lookup { max-width: 560px; margin-left: auto; margin-right: auto; padding: 28px 28px 24px; border-radius: 16px; background: #F6F1E4; box-shadow: inset 0 0 0 1px rgba(12,34,66,.06); }
@@ -222,3 +221,11 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .contact-info-list { gap: 0 !important; padding: 4px 22px; border-radius: 16px; background: #F6F1E4; box-shadow: inset 0 0 0 1px rgba(12,34,66,.06); }
 .contact-info-list .ci-row { padding: 16px 0 !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; }
 .contact-info-list .ci-row + .ci-row { border-top: 1px solid rgba(12,34,66,.13) !important; }
+
+/* ── NO LINES BETWEEN SECTIONS (Kevin, 2026-12-21) ──────────────────────────
+   The site is one seamless paper: no ruled line opens a section, closes an
+   opening, or sits between bands, filters, categories or the footer. Lines
+   inside a note (its rows, a table) stay. */
+.hp-in, .gl-cat, .market-block, .accred-path-band, .accred-meaning-band, .expect-section,
+.agnostic-band, .news-basis, .news-subscribe-band, .updates-subscribe-band { border-top: 0 !important; }
+.accred-path-band, .legal-meta, .position-lede, .news-featured, .news-filter-row, .updates-filter-row { border-bottom: 0 !important; }

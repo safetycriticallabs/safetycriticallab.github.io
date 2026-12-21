@@ -18,6 +18,10 @@ const DOCS = [
 const LOOP = 18;
 
 const cv = document.getElementById('ps-hero-canvas'); if (!cv || !cv.getContext) return;
+/* On phones (the same width as the page's own rule for the picture) the drawing is tall: two rows of four papers
+   with the certificate in front, so the picture takes more of the page going down, not across. */
+const TALL = !!(window.matchMedia && matchMedia('(max-width: 640px)').matches);
+if (TALL) { cv.width = 1400; cv.height = 1250; }
 const ctx = cv.getContext('2d');
 const W = cv.width, H = cv.height;
 const LOGO = new Image(); LOGO.src = '/img/hero-paper-logo.png';
@@ -129,7 +133,10 @@ function inkSeal() {
 
 // where each page settles: a fan, like a hand of cards, around a point below the frame
 const N = DOCS.length, CX = W * 0.5, PIV = H * 2.42, RAD = H * 1.97;
-const slot = i => { const a = (i - (N - 1) / 2) * 0.12; return { x: CX + Math.sin(a) * RAD, y: PIV - Math.cos(a) * RAD, r: a }; };
+const slot = TALL
+  ? i => { const j = i % 4 - 1.5; return { x: CX + j * 300, y: (i < 4 ? 300 : 630) + j * j * 16, r: j * 0.07 }; }
+  : i => { const a = (i - (N - 1) / 2) * 0.12; return { x: CX + Math.sin(a) * RAD, y: PIV - Math.cos(a) * RAD, r: a }; };
+const CERT_Y = TALL ? 930 : H * 0.715;
 /* The papers arrive once and stay; the clouds go on drifting for as long as the page is open. Once the certificate
    is sealed the papers are drawn once onto a layer of their own, so each later frame only moves the clouds. */
 const HOLD = 8;
@@ -145,7 +152,7 @@ function drawPapers(g, t) {
   });
   const c = back(5.4, 6.6, t);
   if (t > 5.4) {
-    g.save(); g.translate(CX, H * 0.715 + (1 - c) * (H * 0.7)); g.rotate(-0.02 * c);
+    g.save(); g.translate(CX, CERT_Y + (1 - c) * (H * 0.7)); g.rotate(-0.02 * c);
     g.fillStyle = 'rgba(30,60,110,0.26)'; g.fillRect(-170 + 12, -220 + 16, 340, 440);
     certificate(g, 340, 440, ease(7.0, 7.5, t)); g.restore();
   }

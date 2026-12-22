@@ -6,6 +6,14 @@
     <description>Framework releases, publications and operational updates from Safety Critical Labs.</description>
     <language>en</language>
     <item>
+      <title>Paper published in Scientific Reports</title>
+      <link>https://doi.org/10.1038/s41598-026-83802-x</link>
+      <guid isPermaLink="false">scl-paper-published-in-scientific-reports</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Publication</category>
+      <description>“Evidence-based certification of artificial intelligence in safety-critical systems” was published in Scientific Reports, a Nature Portfolio journal, on December 22, 2026. The peer-reviewed, open access paper applies ten framework sub-requirements to a fault-detection network on simulated turbofan data, and reports where the component fails and where the evidence is insufficient.</description>
+    </item>
+    <item>
       <title>Eight standards open for public comment</title>
       <link>https://safetycriticallabs.com/standards-comment</link>
       <guid isPermaLink="false">scl-eight-standards-open-for-public-comment</guid>
@@ -91,7 +99,7 @@
       <guid isPermaLink="false">scl-open-verification-demonstration-on-nasa-turbofan-data</guid>
       <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
       <category>Publication</category>
-      <description>A public, reproducible demonstration applies the framework&#x27;s verification methods to NASA&#x27;s C-MAPSS turbofan degradation dataset. A series of experiments exercises data partitioning, drift monitoring, out-of-distribution detection, and calibration, with the full pipeline, measured results, and figures published as an open repository under an MIT license. It accompanies a methodology manuscript now</description>
+      <description>A public, reproducible demonstration applies the framework&#x27;s verification methods to NASA&#x27;s C-MAPSS turbofan degradation dataset. A series of experiments exercises data partitioning, drift monitoring, out-of-distribution detection, and calibration, with the full pipeline, measured results, and figures published as an open repository under an MIT license. It accompanies a methodology paper, since p</description>
     </item>
     <item>
       <title>Framework v3.3 released</title>

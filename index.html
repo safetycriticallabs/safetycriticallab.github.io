@@ -3171,17 +3171,20 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
   </div><!-- /.sc-inner : the opening stays in the centered column -->
 </section>
 
-<!-- ASK SCL. One centered box that sends its question to /search as q, with an example question that changes every
+<!-- ASK SCL. The logo above the heading, then one centered box that sends its question to /search as q, with an example question that changes every
      few seconds, three questions to start from as pills, and under them the model and a note.
      An empty box sends the example its placeholder holds: the one shown, or while one example gives way to the next,
      the one that was shown before (the script near </body>). -->
 <section class="hp-sec hp-ask" id="hp-ask" aria-labelledby="hp-ask-h"><div class="hp-in">
   <div class="hp-head">
+    <div class="hp-ask-logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false"><circle class="in-outer" cx="50" cy="50" r="46.5"/><circle class="in-text" cx="50" cy="50" r="39" pathLength="100"/><circle class="in-gold" cx="50" cy="50" r="30.5"/><circle class="in-thin1" cx="50" cy="50" r="24"/><circle class="in-thin2" cx="50" cy="50" r="18.5"/><circle class="in-lens" cx="50" cy="50" r="12.5"/><circle class="in-lens-rim" cx="50" cy="50" r="12.5"/><rect class="in-bar" x="39" y="48.5" width="22" height="3" rx="1.5"/><circle class="in-core" cx="50" cy="50" r="4.6"/></svg>
+    </div>
     <p class="hp-label">Ask SCL</p>
     <h2 class="hp-h" id="hp-ask-h">What do you want to know?</h2>
   </div>
   <form class="hp-ask-form" action="/search" method="get" role="search">
-    <div class="hp-ask-box" data-ask-bounce>
+    <div class="hp-ask-box">
       <label class="hp-ask-hit" for="hp-ask-q"><span class="visually-hidden">Ask a question</span></label>
       <textarea class="hp-ask-field" id="hp-ask-q" name="q" rows="1" placeholder="Can you verify deterministic software?" autocomplete="off" enterkeyhint="send"></textarea>
       <button class="hp-ask-send" type="submit" aria-label="Ask">
@@ -3195,91 +3198,71 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
     <li><a class="hp-ask-chip" href="/search?q=What%20happens%20after%20we%20are%20certified%3F">What happens after we are certified?</a></li>
   </ul>
 </div></section>
-<!-- ASK SCL SEAL that bounces inside the question box (data-ask-bounce). -->
+<!-- ASK SCL LOGO. It rests above the heading, as on /search. When the question box comes into view it hops, drops onto
+     the box's top edge, and bounces back up into its place. Leaving the section and coming back plays it again. With
+     reduced motion, or while someone is in the box, it stays where it is. -->
 <style>
-[data-ask-bounce] { position: relative; overflow: hidden; isolation: isolate; }
-/* The box's own layers (field z 1, example z 2, send button z 3) already stand above the seal (z 0). */
-.ps-bounce { position: absolute; left: 0; top: 0; width: 46px; height: 46px; z-index: 0; pointer-events: none;
-  will-change: transform; transition: opacity .3s; }
-.ps-bounce-in { width: 100%; height: 100%; transition: transform .16s cubic-bezier(.3,1.6,.5,1); }
-.ps-bounce.is-parked { opacity: .9; }
-/* the seal (scoped copy of the /search instrument, so it works on any page) */
-.ps-bounce svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ps-bounce svg circle, .ps-bounce svg rect { transform-origin: 50% 50%; }
-.ps-bounce .in-outer { fill: #FAF9F5; stroke: #0C2242; stroke-width: 5; }
-.ps-bounce .in-text { fill: none; stroke: rgba(12,34,66,.4); stroke-width: 3; stroke-dasharray: .9 1.7; }
-.ps-bounce .in-gold { fill: none; stroke: #DCB34B; stroke-width: 3.4; }
-.ps-bounce .in-thin1 { fill: none; stroke: rgba(12,34,66,.5); stroke-width: 1; }
-.ps-bounce .in-thin2 { fill: none; stroke: rgba(46,109,180,.55); stroke-width: 1; }
-.ps-bounce .in-lens { fill: #0C2242; }
-.ps-bounce .in-lens-rim { fill: none; stroke: #DCB34B; stroke-width: 1.6; }
-.ps-bounce .in-bar, .ps-bounce .in-core { fill: #6FA0DC; }
-.ps-bounce .in-core { animation: psb-breathe 4s ease-in-out infinite; }
-.ps-bounce .in-sweep { fill: none; stroke: #DCB34B; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 14 86;
-  animation: psb-rot 2.4s linear infinite; }
-.ps-bounce .in-ping { fill: none; stroke: #DCB34B; stroke-width: 3.2; opacity: 0; }
-.ps-bounce.is-corner .in-ping-a { animation: psb-ping 1s ease-out 1; }
-.ps-bounce.is-corner .in-ping-b { animation: psb-ping 1s ease-out .25s 1; }
-.ps-bounce.is-parked .in-sweep { animation-duration: 6s; }
-@keyframes psb-rot { to { transform: rotate(360deg); } }
-@keyframes psb-breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
-@keyframes psb-ping { 0% { opacity: 0; transform: scale(.4); } 15% { opacity: .8; } 100% { opacity: 0; transform: scale(1.7); } }
-@media (prefers-reduced-motion: reduce) { .ps-bounce svg * { animation: none !important; } }
+.hp-ask-logo { position: relative; z-index: 4; width: 76px; height: 76px; margin: 0 auto 22px; pointer-events: none; }
+.hp-ask-logo svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 98%; }
+/* the logo's drawing (the same one /search uses) */
+.hp-ask-logo .in-outer { fill: #FAF9F5; stroke: #0C2242; stroke-width: 5; }
+.hp-ask-logo .in-text { fill: none; stroke: rgba(12,34,66,.4); stroke-width: 3; stroke-dasharray: .9 1.7; }
+.hp-ask-logo .in-gold { fill: none; stroke: #DCB34B; stroke-width: 3.4; }
+.hp-ask-logo .in-thin1 { fill: none; stroke: rgba(12,34,66,.5); stroke-width: 1; }
+.hp-ask-logo .in-thin2 { fill: none; stroke: rgba(46,109,180,.55); stroke-width: 1; }
+.hp-ask-logo .in-lens { fill: #0C2242; }
+.hp-ask-logo .in-lens-rim { fill: none; stroke: #DCB34B; stroke-width: 1.6; }
+.hp-ask-logo .in-bar, .hp-ask-logo .in-core { fill: #6FA0DC; }
+.hp-ask-logo .in-core { animation: hp-ask-breathe 4s ease-in-out infinite; }
+@keyframes hp-ask-breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hp-ask-logo .in-core { animation: none; } }
 </style>
 
 <script>
 (function () {
-  var box = document.querySelector('[data-ask-bounce]'); if (!box) return;
-  var field = box.querySelector('textarea, input[type="text"], input[type="search"], input:not([type])');
-  var send = box.querySelector('button[type="submit"], button');
-  var el = document.createElement('span'); el.className = 'ps-bounce'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<span class="ps-bounce-in"><svg viewBox="0 0 100 100">'
-    + '<circle class="in-outer" cx="50" cy="50" r="46.5"/><circle class="in-text" cx="50" cy="50" r="39" pathLength="100"/>'
-    + '<circle class="in-gold" cx="50" cy="50" r="30.5"/><circle class="in-thin1" cx="50" cy="50" r="24"/>'
-    + '<circle class="in-thin2" cx="50" cy="50" r="18.5"/><circle class="in-lens" cx="50" cy="50" r="12.5"/>'
-    + '<circle class="in-lens-rim" cx="50" cy="50" r="12.5"/><rect class="in-bar" x="39" y="48.5" width="22" height="3" rx="1.5"/>'
-    + '<circle class="in-core" cx="50" cy="50" r="4.6"/><circle class="in-sweep" cx="50" cy="50" r="42.5" pathLength="100"/>'
-    + '<circle class="in-ping in-ping-a" cx="50" cy="50" r="30"/><circle class="in-ping in-ping-b" cx="50" cy="50" r="30"/>'
-    + '</svg></span>';
-  box.insertBefore(el, box.firstChild);
-  var inner = el.firstChild, S = 46, PAD = 10, SPEED = 70;      // px per second
-  var x = 40, y = 18, vx = SPEED * 0.8, vy = SPEED * 0.6, parked = false, visible = true, last = 0, raf = 0;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var logo = document.querySelector('.hp-ask-logo'), box = document.querySelector('.hp-ask-box');
+  if (!logo || !box || !('IntersectionObserver' in window)) return;
+  var svg = logo.querySelector('svg');
+  var still = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var G = 1500;                                         // gravity, px per second squared
+  var HOP = 24, OVER = 12;                              // px above its place: the first hop, and the return
+  var TOUCH = 0.11, DIP = 5;                            // seconds on the box, and how far the box gives, px
+  var raf = 0, ready = true;
 
-  function bounds() { return { w: box.clientWidth - S - PAD, h: box.clientHeight - S - PAD }; }
-  function park() {                                     // beside the arrow button
-    var bw = box.getBoundingClientRect(), r = send ? send.getBoundingClientRect() : null;
-    return r ? { x: r.left - bw.left - S - 12, y: r.top - bw.top + (r.height - S) / 2 } : { x: bounds().w, y: bounds().h };
-  }
-  function place() { el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
-  function squash(axis) { inner.style.transform = axis === 'x' ? 'scale(.82,1.12)' : 'scale(1.12,.82)';
-    setTimeout(function () { inner.style.transform = ''; }, 130); }
-  function corner() { el.classList.remove('is-corner'); void el.offsetWidth; el.classList.add('is-corner'); }
+  function rest() { raf = 0; logo.style.transform = svg.style.transform = box.style.transform = ''; }
 
-  function tick(now) {
-    raf = 0; if (!visible) return;
-    var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    var b = bounds();
-    if (parked) { var p = park(); x += (p.x - x) * Math.min(1, dt * 6); y += (p.y - y) * Math.min(1, dt * 6); }
-    else {
-      x += vx * dt; y += vy * dt; var hx = false, hy = false;
-      if (x < PAD) { x = PAD; vx = Math.abs(vx); hx = true; } else if (x > b.w) { x = b.w; vx = -Math.abs(vx); hx = true; }
-      if (y < PAD) { y = PAD; vy = Math.abs(vy); hy = true; } else if (y > b.h) { y = b.h; vy = -Math.abs(vy); hy = true; }
-      if (hx && hy) corner(); else if (hx) squash('x'); else if (hy) squash('y');
-    }
-    place(); raf = requestAnimationFrame(tick);
+  function play() {
+    var drop = box.getBoundingClientRect().top - logo.getBoundingClientRect().bottom;   // from its place to the box
+    if (raf || drop <= 0) return;
+    var v0 = Math.sqrt(2 * G * HOP), v1 = Math.sqrt(2 * G * (drop + OVER));
+    var hit = v0 / G + Math.sqrt(2 * (drop + HOP) / G); // when it lands
+    var off = hit + TOUCH, top = off + v1 / G;          // when it leaves the box, and the top of its return
+    var start = 0;
+    raf = requestAnimationFrame(function frame(now) {
+      if (!start) start = now;
+      var t = (now - start) / 1000, y, u, squash = 0, dip = 0;
+      if (t > top + 0.9) { rest(); return; }
+      if (t >= hit) { u = t - hit; dip = DIP * Math.exp(-7 * u) * Math.sin(Math.PI * u / TOUCH); }
+      if (t < hit) y = -v0 * t + G * t * t / 2;
+      else if (t < off) { y = drop + dip; squash = Math.sin(Math.PI * (t - hit) / TOUCH); }
+      else if (t < top) { u = t - off; y = drop - v1 * u + G * u * u / 2; }
+      else { u = t - top; y = -OVER * Math.exp(-6 * u) * (Math.cos(11 * u) + 6 / 11 * Math.sin(11 * u)); }
+      logo.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+      svg.style.transform = squash ? 'scale(' + (1 + 0.12 * squash).toFixed(3) + ',' + (1 - 0.18 * squash).toFixed(3) + ')' : '';
+      box.style.transform = 'translateY(' + dip.toFixed(2) + 'px)';
+      raf = requestAnimationFrame(frame);
+    });
   }
-  function go() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); } }
 
-  function setParked(p) { parked = p; el.classList.toggle('is-parked', p); go(); }
-  if (field) {
-    field.addEventListener('focus', function () { setParked(true); });
-    field.addEventListener('input', function () { setParked(true); });
-    field.addEventListener('blur', function () { if (!field.value) setParked(false); });
-  }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) go(); }).observe(box);
-  if (reduce) { var p = park(); x = p.x; y = p.y; el.classList.add('is-parked'); }
-  place(); go();
+  /* Play once most of the box is in view; be ready to play again once the box has left the view. */
+  new IntersectionObserver(function (es) {
+    var e = es[es.length - 1];
+    if (!e.isIntersecting) { ready = true; return; }
+    if (!ready || e.intersectionRatio < 0.6) return;
+    ready = false;
+    if ((still && still.matches) || box.contains(document.activeElement)) return;
+    play();
+  }, { threshold: [0, 0.6] }).observe(box);
 })();
 </script>
 

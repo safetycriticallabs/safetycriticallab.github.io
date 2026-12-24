@@ -2963,7 +2963,7 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
           mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 .tk-track { position: absolute; top: 0; left: 0; height: 100%; display: flex; align-items: center;
-  white-space: nowrap; animation: tk-run var(--tk-dur, 60s) linear infinite; will-change: transform; }
+  white-space: nowrap; will-change: transform; }
 .tk-run { display: inline-flex; align-items: center; font: 500 14.5px/1 var(--sans); letter-spacing: -.005em; }
 .tk-run i { display: inline-block; width: 5px; height: 5px; margin: 0 22px; border-radius: 50%; background: #DCB34B; }
 /* The still line is what a screen reader hears; on screen it shows only when motion is reduced. */
@@ -2973,7 +2973,6 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .tk-link:hover .tk-go span, .tk-link:focus-visible .tk-go span { transform: translateX(3px); }
 .tk-link:hover .tk-go { text-decoration: underline; text-underline-offset: 3px; }
 .tk-link:focus-visible { outline: 2px solid #0C2242; outline-offset: -4px; border-radius: 6px; }
-.tk:hover .tk-track, .tk:focus-within .tk-track, .tk.is-paused .tk-track { animation-play-state: paused; }
 .tk-pause { position: absolute; right: max(16px, calc((100vw - var(--content-max)) / 2 - 6px)); top: 50%;
   width: 30px; height: 30px; margin-top: -15px; border: 0; border-radius: 50%; background: transparent;
   cursor: pointer; display: grid; place-items: center; opacity: .6; transition: opacity .2s, background .2s; }
@@ -2983,7 +2982,6 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .tk-pause .i-play { display: none; }
 .tk.is-paused .tk-pause .i-play { display: block; }
 .tk.is-paused .tk-pause .i-pause { display: none; }
-@keyframes tk-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 #comment-ticker ~ .global-nav { top: var(--tk-h); }
 #comment-ticker ~ .global-nav .gn-links { top: calc(72px + var(--tk-h)); height: calc(100vh - 72px - var(--tk-h)); }
 #comment-ticker ~ main .showcase-cards { padding-top: calc(112px + var(--tk-h)); }
@@ -3036,13 +3034,45 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
   if (!tk) return;
   var until = Date.parse(tk.getAttribute('data-until'));
   if (until && Date.now() >= until) { tk.parentNode.removeChild(tk); return; }
-  var run = tk.querySelector('.tk-run'), track = tk.querySelector('.tk-track');
-  function pace() { var w = run.getBoundingClientRect().width; if (w) track.style.setProperty('--tk-dur', Math.round(w / 55) + 's'); }
-  pace();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pace);
+  /* The script moves the text itself instead of a CSS animation: Safari snaps a CSS animation back
+     and forth by some 25 to 40px each time it is paused and resumed. Here the text only ever moves
+     on from where it stands, easing to a stop when the mouse rests on it. A mouse that merely
+     crosses the strip changes nothing. */
+  var SPEED = 55, REST = 200, EASE = 180;   /* px per second; ms before a resting mouse counts; ms */
+  var run = tk.querySelector('.tk-run'), track = tk.querySelector('.tk-track'), link = tk.querySelector('.tk-link');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var width = 0, x = 0, speed = SPEED, last = 0, frame = 0, rest = 0, hovered = false, focused = false;
+  function measure() { width = run.getBoundingClientRect().width; }
+  function held() { return hovered || focused || tk.classList.contains('is-paused'); }
+  function step(now) {
+    frame = 0;
+    if (still.matches) return;
+    var dt = last ? Math.min(now - last, 50) : 0;   /* a late frame waits; it never leaps ahead */
+    last = now;
+    var goal = held() ? 0 : SPEED;
+    speed += (goal - speed) * (1 - Math.exp(-dt / EASE));
+    if (!goal && speed < 0.5) { speed = 0; return; }
+    if (width) { x = (x + speed * dt / 1000) % width; track.style.transform = 'translate3d(' + -x + 'px,0,0)'; }
+    frame = requestAnimationFrame(step);
+  }
+  function wake() { if (!frame && !still.matches) { last = 0; frame = requestAnimationFrame(step); } }
+  function remeasure() { measure(); wake(); }
+  remeasure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  window.addEventListener('resize', remeasure);
+  if (still.addEventListener) still.addEventListener('change', remeasure);
+  tk.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(rest);
+    rest = setTimeout(function () { hovered = true; }, REST);
+  });
+  tk.addEventListener('pointerleave', function () { clearTimeout(rest); hovered = false; wake(); });
+  link.addEventListener('focus', function () { focused = link.matches(':focus-visible'); });
+  link.addEventListener('blur', function () { focused = false; wake(); });
   var btn = tk.querySelector('.tk-pause');
   btn.addEventListener('click', function () {
     var on = tk.classList.toggle('is-paused');
+    wake();
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? 'Play the moving text' : 'Pause the moving text');
   });

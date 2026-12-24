@@ -154,7 +154,7 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .docs-filter-chip[aria-pressed="true"] { background: #0C2242 !important; border-color: #0C2242 !important; color: #FAF9F5 !important; }
 .docs-filter-chip[aria-pressed="true"] .docs-filter-count { color: rgba(250,249,245,.7) !important; }
 .docs-grid { gap: 20px !important; }
-.docs-card { position: relative; display: flex !important; flex-direction: column; padding: 26px 26px 24px; border: 0 !important; border-radius: 16px !important; background: #F6F1E4 !important; box-shadow: inset 0 0 0 1px rgba(12,34,66,.06) !important; transform: none !important; overflow: hidden; }
+.docs-card { position: relative; display: flex; flex-direction: column; padding: 26px 26px 24px; border: 0 !important; border-radius: 16px !important; background: #F6F1E4 !important; box-shadow: inset 0 0 0 1px rgba(12,34,66,.06) !important; transform: none !important; overflow: hidden; }
 .docs-card::after { content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px; border-top-right-radius: 16px; background: linear-gradient(225deg, #FBFAF6 50%, #E5DCC4 50%); }
 .docs-card:hover { box-shadow: inset 0 0 0 1px rgba(12,34,66,.12) !important; }
 .docs-card-cover { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; height: auto !important; min-height: 0 !important; padding: 0 28px 0 0 !important; background: none !important; border: 0 !important; }

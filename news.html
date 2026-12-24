@@ -125,6 +125,11 @@
   object-fit: cover;
   z-index: 1;
 }
+/* The drawn picture an item gets when its source sends none (news-art.js) */
+.news-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; font-family: var(--sans); }
+.news-art .na-shadow { opacity: 0.17; }
+.news-art .na-shadow * { fill: #14305C; }
+.news-art .na-shadow [stroke] { fill: none; stroke: #14305C; }
 
 /* Source filter chips */
 .news-filter-row {
@@ -529,6 +534,7 @@
   </div>
 </footer>
 
+<script src="/news-art.js"></script>
 <script>
 /* ─── NEWS AGGREGATOR ─────────────────────────────────────── */
 (function () {
@@ -761,9 +767,9 @@
 
   /* ── Thumbnail extraction ───────────────────────────────────
      Kept for feeds that carry media:content, media:thumbnail or enclosure.
-     None of the current sources does: regulatory and standards feeds publish
-     no article imagery, so every card shows the one flat var(--cream-2) cover keyed
-     by data-source. */
+     MIT and Ai2 send one. Regulatory and standards feeds publish no article
+     imagery, so those cards, and SCL's own, get a picture drawn from the
+     item's title by news-art.js. */
   function extractImage(node) {
     var candidates = [];
     var all = node.getElementsByTagName('*');
@@ -785,7 +791,8 @@
     candidates.sort(function (a, b) { return a.rank - b.rank; });
     for (var j = 0; j < candidates.length; j++) {
       var safe = safeUrl(candidates[j].url);
-      if (safe) return safe;
+      /* Ai2's feed asks its image host for a 200 pixel copy, which blurs on a card */
+      if (safe) return /^https:\/\/www\.datocms-assets\.com\//.test(safe) ? safe.replace(/([?&]w=)200\b/, '$1900') : safe;
     }
     return '';
   }
@@ -850,8 +857,8 @@
   /* ── og:image lookup ────────────────────────────────────────
      Empty by design. This page fetches no third party article page for a
      thumbnail any more: the sources that needed it were the press feeds, and
-     they are gone. Regulatory feeds carry no images, so every card uses the
-     flat var(--cream-2) cover; data-source is metadata only. Leaving the mechanism in place but
+     they are gone. Regulatory feeds carry no images, so those cards use the
+     drawn picture from news-art.js. Leaving the mechanism in place but
      unfed means restoring a vendor source does not silently restore a fetch to
      that vendor's servers as well. */
   var OG_HOSTS = {};
@@ -921,6 +928,8 @@
         img.referrerPolicy = 'no-referrer';
         img.src = item.image;
         var box = cards[i].querySelector('.news-card-image');
+        var art = box.querySelector('.news-art');
+        if (art) art.remove();
         box.insertBefore(img, box.firstChild);
         break;
       }
@@ -1122,27 +1131,35 @@
     document.getElementById('featured-link').href = item.url;
 
     /* Article thumbnail when the feed provides one; otherwise the
-       flat var(--cream-2) cover stands in. */
+       picture drawn by news-art.js stands in. */
     document.getElementById('featured-image').setAttribute('data-source', item.key);
     setFeaturedImage(item);
+  }
+
+  /* The drawn picture; an empty string leaves the plain paper sky. */
+  function drawArt(item, wide) {
+    try { return window.SCLNewsArt ? window.SCLNewsArt(item, wide) : ''; } catch (e) { return ''; }
   }
 
   function setFeaturedImage(item) {
     if (!item.image && imgByUrl[item.url]) item.image = imgByUrl[item.url];
     var featuredImage = document.getElementById('featured-image');
     var imgEl = featuredImage.querySelector('.news-featured-img');
+    var artEl = featuredImage.querySelector('.news-art');
+    if (artEl) artEl.remove();
     if (item.image && !BAD_IMAGES[item.image]) {
       if (!imgEl) {
         imgEl = document.createElement('img');
         imgEl.className = 'news-featured-img';
         imgEl.alt = '';
         imgEl.referrerPolicy = 'no-referrer';
-        imgEl.onerror = function () { BAD_IMAGES[this.src] = 1; this.remove(); };
+        imgEl.onerror = function () { BAD_IMAGES[this.src] = 1; setFeaturedImage(item); };
         featuredImage.appendChild(imgEl);
       }
       imgEl.src = item.image;
-    } else if (imgEl) {
-      imgEl.remove();
+    } else {
+      if (imgEl) imgEl.remove();
+      featuredImage.insertAdjacentHTML('beforeend', drawArt(item, true));
     }
   }
 
@@ -1204,7 +1221,7 @@
       if (!item.image && imgByUrl[item.url]) item.image = imgByUrl[item.url];
       var imgHtml = (item.image && !BAD_IMAGES[item.image])
         ? '<img class="news-card-img" src="' + escapeHtml(item.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
-        : '';
+        : drawArt(item);
       html += '<a href="' + item.url + '" target="_blank" rel="noopener" class="news-card" data-source="' + item.key + '">'
         +   '<div class="news-card-image">'
         +     imgHtml
@@ -1222,11 +1239,14 @@
   }
 
   /* Error events don't bubble but do capture: one listener on the
-     grid marks failed thumbnails and drops them from the layout. */
+     grid marks failed thumbnails and puts the drawn picture in their place. */
   document.getElementById('news-grid').addEventListener('error', function (e) {
     var t = e.target;
     if (t && t.classList && t.classList.contains('news-card-img')) {
       BAD_IMAGES[t.src] = 1;
+      var card = t.closest('.news-card');
+      var item = gridItems.filter(function (i) { return card && i.url === card.getAttribute('href'); })[0];
+      if (item) t.insertAdjacentHTML('beforebegin', drawArt(item));
       t.remove();
     }
   }, true);

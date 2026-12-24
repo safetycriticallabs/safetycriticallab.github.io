@@ -24,6 +24,10 @@
 .inner-hero h1 br { display: none; }
 .inner-hero-lead { max-width: 760px; margin: 22px 0 0; padding: 0 !important; border: 0 !important; font-size: clamp(17px, calc(10px + 0.7vw), 20px); font-weight: 400; line-height: 1.55; letter-spacing: -0.005em; text-wrap: pretty; color: #33475F !important; }
 
+/* The opening is centered in its column, so it stands over the middle of the page and of the sky below it. */
+.inner-hero-inner { text-align: center; }
+.inner-hero-breadcrumb { justify-content: center; flex-wrap: wrap; }
+.inner-hero h1, .inner-hero-lead { margin-left: auto; margin-right: auto; }
 /* The sky under the opening (page-sky.js). Same corners, ground and pause control as the homepage picture,
    much shorter: a band, not a picture. */
 .pp-sky { position: relative; max-width: var(--content-max); margin: 48px auto 0; aspect-ratio: 1200 / 260; border-radius: 14px; overflow: hidden; background: #8EC2EC; box-shadow: 0 1px 0 rgba(12,34,66,.06); }

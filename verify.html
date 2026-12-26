@@ -674,11 +674,9 @@
       }
       /* The verdict first, exactly as before. */
       if (!id) {
-        var count = (registry.register && typeof registry.register.issued_count === 'number')
-          ? registry.register.issued_count : 0;
         verdict = function () {
           setStatus('Register live');
-          bodyEl.textContent = 'The register is live. Certificates issued to date: ' + count + '. Issued certificates appear here upon publication.';
+          bodyEl.textContent = 'The register is live. Enter a certificate number to check it against the register.';
           offerSpecimen(registry);
         };
       } else if (record) {

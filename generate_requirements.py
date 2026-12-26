@@ -268,7 +268,7 @@ html {{ scroll-behavior: auto; }}
 
 <div class="page-shell">
 
-<div class="inner-hero">
+<div class="inner-hero ph-wide" data-scene="requirements">
   <div class="fw-hero-glow"></div>
   <div class="inner-hero-inner">
     <div>

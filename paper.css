@@ -233,3 +233,93 @@ html .site-footer a:focus-visible { color: #0C2242 !important; outline-color: #2
 .hp-in, .gl-cat, .market-block, .accred-path-band, .accred-meaning-band, .expect-section,
 .agnostic-band, .news-basis, .news-subscribe-band, .updates-subscribe-band { border-top: 0 !important; }
 .accred-path-band, .legal-meta, .position-lede, .news-featured, .news-filter-row, .updates-filter-row { border-bottom: 0 !important; }
+
+/* ── PAGE HEROES ────────────────────────────────────────────────────────────
+   Each page's opening has its own layout and picture. The class and data-scene
+   sit on the page's .inner-hero; the pictures are drawn in page-sky.js. */
+.ph-shade { opacity: .17; }
+.ph-shade * { fill: #14305C; }
+.ph-shade [stroke] { fill: none; stroke: #14305C; }
+
+/* wide: the text over one wide picture (every picture's proportions come from its box in page-sky.js) */
+
+@media (max-width: 880.98px) { html .ph-wide .pp-sky-pause { right: 0; bottom: -4px; } }
+
+/* beside: the text on the left, a tall picture on the right */
+html .ph-beside .inner-hero-inner { width: 100%; text-align: left; }
+html .ph-beside .inner-hero-breadcrumb { justify-content: flex-start; }
+html .ph-beside h1, html .ph-beside .inner-hero-lead { margin-left: 0; margin-right: 0; }
+@media (max-width: 880.98px) { html .ph-beside .pp-sky { max-width: 460px; margin-left: 0; } }
+@media (min-width: 881px) {
+  html .ph-beside { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; align-items: center; width: 100%; max-width: calc(var(--content-max) + 80px); margin-left: auto; margin-right: auto; padding-top: 56px; }
+  html .ph-beside .pp-sky { width: 100%; margin: 0; }
+}
+
+/* above: the picture stands on the page itself, over the text, with no frame */
+html .ph-above { display: flex; flex-direction: column; }
+html .ph-above .pp-sky { order: -1; width: 100%; max-width: 560px !important; margin: 0 auto 36px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+html .ph-above .pp-sky svg { overflow: visible; }
+html .ph-above .inner-hero-inner { width: 100%; }
+
+/* spot: a small unframed picture beside the text, inside the narrow reading column */
+html .ph-spot .inner-hero-inner { width: 100%; text-align: left; }
+html .ph-spot .inner-hero-breadcrumb { justify-content: flex-start; }
+html .ph-spot h1, html .ph-spot .inner-hero-lead { margin-left: 0; margin-right: 0; }
+html .ph-spot .pp-sky { width: 230px; margin-top: 28px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+@media (min-width: 881px) {
+  html .ph-spot { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; align-items: center; width: 100%; max-width: 840px; margin-left: auto; margin-right: auto; }
+  html .ph-spot .pp-sky { width: 100%; margin: 0; }
+}
+
+html .ph-above .pp-sky-pause, html .ph-spot .pp-sky-pause { right: -10px; bottom: -16px; }
+
+/* plain: text only, on the same left edge as the page under it */
+html .ph-plain .inner-hero-inner { text-align: left; }
+html .ph-plain .inner-hero-breadcrumb { justify-content: flex-start; }
+html .ph-plain h1, html .ph-plain .inner-hero-lead { margin-left: 0; margin-right: 0; }
+
+/* movement: slow, stopped by the pause button and by reduced motion */
+.ph-hover { animation: ph-hover 5s ease-in-out infinite alternate; }
+.ph-fly { animation: ph-fly 16s ease-in-out infinite alternate; }
+.ph-drive { animation: ph-drive 18s ease-in-out infinite alternate; }
+.ph-spin { animation: ph-spin 22s linear infinite; }
+.ph-trace { stroke-dasharray: 100; animation: ph-trace 9s ease-out infinite; }
+.ph-beam { transform-origin: 320px 51px; animation: ph-beam 7s ease-in-out infinite alternate; }
+.ph-pan-l { animation: ph-pan-l 7s ease-in-out infinite alternate; }
+.ph-pan-r { animation: ph-pan-r 7s ease-in-out infinite alternate; }
+.ph-say-a, .ph-say-b { animation: ph-say 9s ease-in-out infinite; }
+.ph-say-b { animation-delay: -4.5s; }
+.ph-orbit { animation: ph-orbit 24s linear infinite; }
+.ph-press { animation: ph-press 8s ease-in-out infinite; }
+.ph-look { animation: ph-look 10s ease-in-out infinite alternate; }
+.ph-lift { animation: ph-lift 8s ease-in-out infinite alternate; }
+.ph-back { animation: ph-back 12s ease-in-out infinite; }
+.ph-pull { animation: ph-lift 7s ease-in-out infinite alternate; }
+.ph-write { animation: ph-write 7s ease-in-out infinite alternate; }
+.ph-new { animation: ph-blink 5s ease-in-out infinite; }
+.ph-eyes { animation: ph-blink 6s ease-in-out infinite; }
+@keyframes ph-say { 0%, 40%, 100% { transform: translateY(0); } 20% { transform: translateY(-9px); } }
+@keyframes ph-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes ph-press { 0%, 45%, 100% { transform: translateY(0); } 62%, 70% { transform: translateY(52px); } }
+@keyframes ph-look { from { transform: translate(-16px, -26px); } to { transform: translate(8px, 4px); } }
+@keyframes ph-lift { from { transform: translateY(4px); } to { transform: translateY(-14px); } }
+@keyframes ph-back { 0%, 55% { transform: rotate(0deg); } 80%, 100% { transform: rotate(-360deg); } }
+@keyframes ph-write { from { transform: translate(-22px, 6px); } to { transform: translate(8px, -4px); } }
+@keyframes ph-blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes ph-hover { to { transform: translateY(-9px); } }
+@keyframes ph-fly { from { transform: translate(-26px, 6px); } to { transform: translate(34px, -10px); } }
+@keyframes ph-drive { from { transform: translateX(-46px); } to { transform: translateX(70px); } }
+@keyframes ph-spin { to { transform: rotate(360deg); } }
+@keyframes ph-trace { 0% { stroke-dashoffset: 100; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes ph-beam { from { transform: rotate(4deg); } to { transform: rotate(7deg); } }
+@keyframes ph-pan-l { from { transform: translateY(-14px); } to { transform: translateY(-25px); } }
+@keyframes ph-pan-r { from { transform: translateY(14px); } to { transform: translateY(25px); } }
+.pp-sky.is-paused [class^="ph-"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .pp-sky [class^="ph-"] { animation: none; }
+  .ph-trace { stroke-dasharray: none; }
+  .ph-orbit { offset-distance: 62%; }
+  .ph-beam { transform: rotate(7deg); }
+  .ph-pan-l { transform: translateY(-25px); }
+  .ph-pan-r { transform: translateY(25px); }
+}

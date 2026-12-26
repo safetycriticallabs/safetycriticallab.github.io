@@ -139,7 +139,7 @@ page = f"""<!DOCTYPE html>
 
 <div class="page-shell">
 
-<div class="inner-hero">
+<div class="inner-hero ph-spot" data-scene="questions">
   <div class="fw-hero-glow"></div>
   <div class="inner-hero-inner">
     <div>

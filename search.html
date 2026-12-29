@@ -815,7 +815,7 @@
 .scl-inst .in-outer { fill: var(--bg); stroke: #0C2242; stroke-width: 5; }
 .scl-inst .in-text {
   fill: none; stroke: rgba(12,34,66,0.4); stroke-width: 3;
-  stroke-dasharray: 0.9 1.7;   /* micro-text illusion at avatar sizes */
+  /* micro-text illusion at avatar sizes: 38 ticks, each its own short arc, so the ring closes evenly */
 }
 .scl-inst .in-gold { fill: none; stroke: var(--gold); stroke-width: 3.4; }
 .scl-inst .in-thin1 { fill: none; stroke: rgba(12,34,66,0.5); stroke-width: 1; }
@@ -922,7 +922,7 @@
 }
 @keyframes inst-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .scl-inst circle, .scl-inst rect, .scl-inst { animation: none !important; }
+  .scl-inst circle, .scl-inst rect, .scl-inst path, .scl-inst { animation: none !important; }
   .chat-avatar.is-waiting, .ask-msg-avatar.is-waiting { animation: none !important; }
 }
 
@@ -1422,7 +1422,7 @@ main:has(.search-page.chat-active) .ask-more { display: none; }
   function instrumentSvg(extra) {
     return '<svg class="scl-inst' + (extra ? ' ' + extra : '') + '" viewBox="0 0 100 100" aria-hidden="true">'
       + '<circle class="in-outer" cx="50" cy="50" r="46.5" pathLength="100"/>'
-      + '<circle class="in-text" cx="50" cy="50" r="39" pathLength="100"/>'
+      + '<path class="in-text" d="M89 50A39 39 0 0 1 88.94 52.2M88.47 56.42A39 39 0 0 1 88.04 58.58M86.89 62.66A39 39 0 0 1 86.11 64.73M84.3 68.56A39 39 0 0 1 83.2 70.47M80.78 73.95A39 39 0 0 1 79.37 75.66M76.41 78.69A39 39 0 0 1 74.75 80.14M71.33 82.65A39 39 0 0 1 69.45 83.8M65.67 85.72A39 39 0 0 1 63.62 86.54M59.57 87.81A39 39 0 0 1 57.42 88.29M53.22 88.87A39 39 0 0 1 51.02 88.99M46.78 88.87A39 39 0 0 1 44.59 88.62M40.43 87.81A39 39 0 0 1 38.3 87.21M34.33 85.72A39 39 0 0 1 32.34 84.77M28.67 82.65A39 39 0 0 1 26.86 81.39M23.59 78.69A39 39 0 0 1 22.01 77.15M19.22 73.95A39 39 0 0 1 17.92 72.18M15.7 68.56A39 39 0 0 1 14.71 66.59M13.11 62.66A39 39 0 0 1 12.46 60.56M11.53 56.42A39 39 0 0 1 11.23 54.23M11 50A39 39 0 0 1 11.06 47.8M11.53 43.58A39 39 0 0 1 11.96 41.42M13.11 37.34A39 39 0 0 1 13.89 35.27M15.7 31.44A39 39 0 0 1 16.8 29.53M19.22 26.05A39 39 0 0 1 20.63 24.34M23.59 21.31A39 39 0 0 1 25.25 19.86M28.67 17.35A39 39 0 0 1 30.55 16.2M34.33 14.28A39 39 0 0 1 36.38 13.46M40.43 12.19A39 39 0 0 1 42.58 11.71M46.78 11.13A39 39 0 0 1 48.98 11.01M53.22 11.13A39 39 0 0 1 55.41 11.38M59.57 12.19A39 39 0 0 1 61.7 12.79M65.67 14.28A39 39 0 0 1 67.66 15.23M71.33 17.35A39 39 0 0 1 73.14 18.61M76.41 21.31A39 39 0 0 1 77.99 22.85M80.78 26.05A39 39 0 0 1 82.08 27.82M84.3 31.44A39 39 0 0 1 85.29 33.41M86.89 37.34A39 39 0 0 1 87.54 39.44M88.47 43.58A39 39 0 0 1 88.77 45.77"/>'
       + '<circle class="in-gold" cx="50" cy="50" r="30.5" pathLength="100"/>'
       + '<circle class="in-thin1" cx="50" cy="50" r="24" pathLength="100"/>'
       + '<circle class="in-thin2" cx="50" cy="50" r="18.5" pathLength="100"/>'

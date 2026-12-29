@@ -124,7 +124,7 @@ function inkSeal() {
   ring(122, 5); ring(78, 9); ring(60, 2.5); ring(44, 2.5); g.beginPath(); g.arc(0, 0, 30, 0, 6.2832); g.lineWidth = 5; g.stroke();
   g.fillRect(-20, -3, 40, 6); g.beginPath(); g.arc(0, 0, 8, 0, 6.2832); g.fill();
   g.font = '700 21px "DM Sans"'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  const arcText = (txt, r, dir) => { const ch = [...txt]; ch.forEach((c, i) => { const a = dir * (i - (ch.length - 1) / 2) * 0.118; g.save(); g.rotate(a); g.translate(0, -r * dir); if (dir < 0) g.rotate(Math.PI); g.fillText(c, 0, 0); g.restore(); }); };
+  const arcText = (txt, r, dir) => { const ch = [...txt]; ch.forEach((c, i) => { const a = dir * (i - (ch.length - 1) / 2) * 0.118; g.save(); g.rotate(a); g.translate(0, -r * dir); g.fillText(c, 0, 0); g.restore(); }); };
   arcText('SAFETY CRITICAL LABS', 100, 1); arcText('AI CERTIFICATION AUTHORITY', 100, -1);
   // ink texture: knock out speckles so it reads as pressed, not printed flat
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-out'; sd = 77;

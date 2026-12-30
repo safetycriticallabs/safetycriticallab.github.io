@@ -905,6 +905,73 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
 .pc-seal figcaption { max-width: 560px; margin: 14px auto 0; font-size: 15px; line-height: 1.5; text-wrap: balance; color: #33475F; }
 </style>
 <link rel="stylesheet" href="/paper.css">
+<style id="pp-css">
+/* THE PICTURE of the four phase documents, written in order, and the hero it stands in. Every new name starts with pp.
+   Without script the picture is a still: the script adds pp-js, and every animation runs toward these rules. */
+/* The stage, the sky and the controls */
+.pp{--pp-navy:#0C2242;--pp-ink2:#33475F;--pp-gold:#C8962A;--pp-gold2:#E9C766;--pp-goldtext:#8A6A22;--pp-paper:#FBFAF6;--pp-sky1:#5E9FDB;--pp-sky2:#CBE5F6;color:var(--pp-navy);font:17px/1.55 'DM Sans',system-ui,sans-serif}
+.pp *{box-sizing:border-box;min-width:0}
+.pp h3,.pp h4,.pp p,.pp dl,.pp dd,.pp ul,.pp ol{margin:0}
+.pp p{color:var(--pp-ink2)}
+.pp-stage{position:relative;border-radius:16px;overflow:hidden;isolation:isolate}
+.pp-air{background:linear-gradient(var(--pp-sky1),var(--pp-sky2) 82%)}
+.pp-stage svg{display:block}
+.pp-cloud{position:absolute;z-index:-2;width:190px;animation:pp-float 46s ease-in-out infinite alternate}
+.pp-c1{left:4%;top:16px}.pp-c2{left:46%;top:-20px;width:240px;animation-duration:60s}.pp-c3{left:82%;top:34px;width:150px;animation-duration:38s}
+@keyframes pp-float{to{transform:translateX(70px)}}
+.pp-dune{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:200px}
+.pp-ctl{display:none}.pp-js .pp-ctl{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:4px;z-index:5}
+.pp-ctl button{height:30px;min-width:30px;display:grid;place-items:center;padding:0;border:0;border-radius:15px;background:transparent;color:rgba(12,34,66,.28);font:500 13px/1 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:color .2s ease}
+.pp-ctl svg{width:14px;height:14px}.pp-ctl [data-pp-replay]{padding:0 9px;color:rgba(12,34,66,.7)}
+.pp-ctl button:hover,.pp-ctl button:focus-visible{color:rgba(12,34,66,.7)}.pp-ctl [data-pp-replay]:hover,.pp-ctl [data-pp-replay]:focus-visible{color:#0C2242}
+.pp-pl,.pp-off .pp-pz{display:none}.pp-off .pp-pl{display:inline}
+.pp button:focus-visible,.pp-scroller:focus-visible{outline:3px solid var(--pp-navy);outline-offset:2px}
+.pp-ctl button:focus-visible{outline:2px solid #DCB34B;outline-offset:2px}
+.pp-off .pp-cloud{animation-play-state:paused}
+@media(max-width:600px){.pp-cloud{width:130px}.pp-c1{left:-8%}.pp-c2{display:none}.pp-c3{left:66%;width:110px}}
+@media(prefers-reduced-motion:reduce){.pp-cloud{animation:none}}
+/* Written in order */
+.pp-order .pp-scroller{overflow-x:auto;scrollbar-width:none}
+.pp-order .pp-scroller::-webkit-scrollbar{display:none}
+.pp-order .pp-track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:26px;min-width:1130px;padding:52px 30px 72px}
+.pp-order .pp-cell{position:relative}
+.pp-order .pp-sheet{width:100%;overflow:visible}
+.pp-order .pp-tag{position:absolute;right:-9px;bottom:-13px;padding:5px 12px;background:var(--pp-gold2);border:1.5px solid var(--pp-navy);border-radius:3px;font:500 14px 'IBM Plex Mono',ui-monospace,monospace;transform:rotate(-5deg);box-shadow:3px 4px 0 rgba(30,70,130,.16)}
+.pp-order .pp-slot{position:absolute;inset:4px 2px 8px;border:2px dashed rgba(12,34,66,.55);border-radius:4px;display:grid;place-content:center;text-align:center;padding:16px;font-weight:600;font-size:16px;line-height:1.35;background:rgba(251,250,246,.16)}
+.pp-order .pp-rail{grid-column:1/-1;position:relative;height:64px;margin-top:26px}
+.pp-order .pp-rail i{position:absolute;left:0;top:10px;height:5px;border-radius:3px;background:rgba(12,34,66,.18);width:79.6%}
+.pp-order .pp-rail i+i{background:var(--pp-gold);transform-origin:0 50%}
+.pp-order .pp-flag{position:absolute;top:-16px;height:62px;border-left:3px solid var(--pp-navy);transform-origin:0 100%}
+.pp-order .pp-flag span{display:block;margin-top:26px;background:var(--pp-navy);color:#FAF9F5;font-weight:600;font-size:15px;line-height:1;padding:9px 20px 10px 11px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);white-space:nowrap}
+.pp-order .pp-say{font-size:15.5px;line-height:1.35;font-weight:500;color:var(--pp-navy);padding-top:12px;border-top:2px solid var(--pp-navy)}
+.pp-order .pp-three{grid-column:span 3}
+.pp-order .pp-say p{color:inherit;position:relative}
+.pp-order .pp-say.pp-out p{padding-left:19px}.pp-order .pp-say.pp-out p+p{margin-top:7px}
+.pp-order .pp-dot{position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;border:2px solid var(--pp-navy)}
+.pp-order .pp-dot i{position:absolute;inset:-2px;border-radius:50%;background:var(--pp-gold);border:2px solid var(--pp-navy)}
+.pp-order svg .pp-w,.pp-order svg .pp-yes,.pp-order svg .pp-no{transform-box:fill-box;transform-origin:0 50%}
+.pp-order .pp-dune{height:246px}
+.pp-order .pp-yes,.pp-order .pp-no,.pp-order .pp-slot span,.pp-order .pp-dot i{opacity:0}
+@media(max-width:1180px){.pp-order .pp-three p{position:sticky;left:30px;width:290px}}
+.pp-order .pp-last .pp-sheet{position:relative}
+/* Fitted to this page */
+.pp-defs{position:absolute}
+.pp-order .pp-f1{left:19.3%}.pp-order .pp-f2{left:60.2%}
+.pp-order .pp-scroller:focus-visible{outline-offset:-5px;border-radius:16px}
+/* The hero: the heading at the left, the seal with its line at the right, the picture under both */
+.inner-hero .pp-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px 56px;text-align:left}
+.inner-hero .pp-top .inner-hero-breadcrumb{justify-content:flex-start}
+.inner-hero .pp-top h1{max-width:none;margin:0}
+.pp-top .pc-seal{display:flex;align-items:center;gap:18px;margin:0}
+.pp-top .pc-seal-art{flex:none;width:148px;margin:0}
+.pp-top .pc-seal-art img{width:148px;height:133px}
+.pp-top .pc-seal-tm{left:125px;top:10px;font-size:10px}
+.pp-top .pc-seal figcaption{max-width:290px;margin:0;text-wrap:pretty}
+.inner-hero .pp-order{max-width:var(--content-max);margin:40px auto 0}
+@media(max-width:880.98px){.inner-hero .pp-top{grid-template-columns:minmax(0,1fr)}.pp-top .pc-seal-art,.pp-top .pc-seal-art img{width:112px}.pp-top .pc-seal-art img{height:101px}.pp-top .pc-seal-tm{left:95px;top:7px;font-size:9px}.pp-top .pc-seal figcaption{max-width:none}.inner-hero .pp-order{margin-top:32px}}
+/* On paper the picture is left out: the four phases below say what it shows. */
+@media print{.pp-order{display:none}}
+</style>
 </head>
 <body data-pp-nosky>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -972,14 +1039,20 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
 
 <div class="page-shell">
 
-<!-- THE SEAL, over the four phases. No hero heading, intro or sky on this page (data-pp-nosky). -->
+<!-- THE HERO. The heading of the page stands at the left and the SCL seal, with the service it stands for, at the
+     right. Under both is the picture of the four phase documents written in order; its two endings take turns, a
+     certificate or none. Without script the picture is a still, with every paper written. The four phases below say
+     what each document holds. No sky on this page (data-pp-nosky). -->
 <div class="inner-hero">
   <div class="fw-hero-glow"></div>
   <div class="inner-hero-inner">
-    <div>
-      <div class="inner-hero-breadcrumb">
-        <a href="/">Safety Critical Labs</a>
-        <span>/</span> Certification Process
+    <div class="pp-top">
+      <div>
+        <div class="inner-hero-breadcrumb">
+          <a href="/">Safety Critical Labs</a>
+          <span>/</span> Certification Process
+        </div>
+        <h1>From kickoff to certificate.</h1>
       </div>
       <figure class="pc-seal">
         <div class="pc-seal-art">
@@ -990,13 +1063,39 @@ body.sc-modal-open .sc-card {transform:none!important; transition:none!important
       </figure>
     </div>
   </div>
+  <svg class="pp-defs" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="pp-cloud" viewBox="0 0 330 135"><g fill="rgba(30,70,130,.16)" transform="translate(7 9)"><circle cx="50" cy="72" r="42"/><circle cx="125" cy="58" r="56"/><circle cx="212" cy="62" r="50"/><circle cx="276" cy="80" r="34"/><path d="M50 76h226v38H50z"/></g><g fill="#FBFAF6"><circle cx="50" cy="72" r="42"/><circle cx="125" cy="58" r="56"/><circle cx="212" cy="62" r="50"/><circle cx="276" cy="80" r="34"/><path d="M50 76h226v38H50z"/></g></symbol><symbol id="pp-ring" viewBox="-22 -22 44 44"><g transform="translate(0 0) scale(1)"><circle r="20" fill="#FBFAF6" stroke="#0C2242" stroke-width="2.4"/><circle r="13.5" fill="none" stroke="#DCB34B" stroke-width="2"/><circle r="9.5" fill="none" stroke="rgba(46,109,180,.55)" stroke-width="1"/><circle r="5.5" fill="#0C2242"/><rect x="-5" y="-.8" width="10" height="1.6" rx=".8" fill="#6FA0DC"/></g></symbol></svg>
+  <div class="pp pp-order">
+    <div class="pp-stage pp-air"><svg class="pp-cloud pp-c1" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c2" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c3" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-dune" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 0 420 66 640 38S1020 0 1200 30V200H0Z" fill="#E9DFC8"/><path d="M0 96C240 62 520 116 760 98S1080 78 1200 96V200H0Z" fill="#F1EADB"/></svg>
+    <div class="pp-scroller" tabindex="0" role="group" aria-label="The four phase documents in order: the Applicability Determination Record, the Evidence Review Report, the Technical Assessment Report and the Certification Determination Document. Then the Certificate of Conformance, or none."><div class="pp-track">
+    <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M4 6L294 3L297 394L6 397Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M4 6L294 3L297 394L6 397Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+    <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 1</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Applicability</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Determination</text><text x="26" y="154" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Record</text><rect x="26" y="172" width="38" height="4" fill="#DCB34B"/>
+    <rect class="pp-w" x="26" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="62" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="98" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="134" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="170" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="206" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="242" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="26" y="238" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="62" y="238" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="98" y="238" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="134" y="238" width="28" height="26" rx="4" fill="none" stroke="#0C2242" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="pp-w" x="170" y="238" width="28" height="26" rx="4" fill="none" stroke="#0C2242" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="pp-w" x="206" y="238" width="28" height="26" rx="4" fill="none" stroke="#0C2242" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="pp-w" x="26" y="288" width="246" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="306" width="214" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="324" width="232" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="366" width="108" height="2.5" rx="1.25" fill="#0C2242"/><rect class="pp-w" x="164" y="366" width="108" height="2.5" rx="1.25" fill="#0C2242"/></svg><span class="pp-tag" aria-hidden="true">Signed</span></div>
+    <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M5 3L296 6L294 397L3 394Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M5 3L296 6L294 397L3 394Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+    <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 2</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Evidence Review</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Report</text><rect x="26" y="144" width="38" height="4" fill="#DCB34B"/>
+    <path class="pp-w" d="M28 204l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="201" width="208" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 234l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="231" width="176" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><circle class="pp-w" cx="37" cy="263" r="8" fill="none" stroke="#0C2242" stroke-width="2.5"/><rect class="pp-w" x="62" y="261" width="196" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 294l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="291" width="160" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 324l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="321" width="190" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><circle class="pp-w" cx="37" cy="353" r="8" fill="none" stroke="#0C2242" stroke-width="2.5"/><rect class="pp-w" x="62" y="351" width="208" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/></svg><span class="pp-tag" aria-hidden="true">Issued</span></div>
+    <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M3 5L295 3L298 396L5 394Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M3 5L295 3L298 396L5 394Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+    <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 3</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Technical</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Assessment Report</text><rect x="26" y="144" width="38" height="4" fill="#DCB34B"/>
+    <path class="pp-w" d="M28 200l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="197" width="208" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 230l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="227" width="176" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><circle class="pp-w" cx="37" cy="259" r="8" fill="none" stroke="#0C2242" stroke-width="2.5"/><rect class="pp-w" x="62" y="257" width="196" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="284" width="246" height="10" rx="5" fill="#E4E8EC"/><rect class="pp-w" x="26" y="284" width="120" height="10" rx="5" fill="#C8962A"/><rect class="pp-w" x="26" y="303" width="246" height="10" rx="5" fill="#E4E8EC"/><rect class="pp-w" x="26" y="303" width="82" height="10" rx="5" fill="#C8962A"/><rect class="pp-w" x="26" y="322" width="246" height="10" rx="5" fill="#E4E8EC"/><rect class="pp-w" x="26" y="322" width="150" height="10" rx="5" fill="#C8962A"/><rect class="pp-w" x="26" y="366" width="120" height="2.5" rx="1.25" fill="#0C2242"/></svg><span class="pp-tag" aria-hidden="true">Signed</span></div>
+    <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M5 4L297 5L295 395L3 397Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M5 4L297 5L295 395L3 397Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+    <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 4</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Certification</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Determination</text><text x="26" y="154" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Document</text><rect x="26" y="172" width="38" height="4" fill="#DCB34B"/>
+    <rect class="pp-w" x="26" y="208" width="246" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="226" width="206" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="244" width="232" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="262" width="180" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><text x="26" y="304" font-size="18" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace" class="pp-w">Determination</text><rect class="pp-w" x="26" y="318" width="26" height="26" rx="4" fill="#FBFAF6" stroke="#0C2242" stroke-width="2.2"/><text x="64" y="338" font-size="20" font-weight="600" fill="#0C2242" text-anchor="start" class="pp-w">Certified</text><path class="pp-yes" d="M31 331l7 8 13-19" fill="none" stroke="#C8962A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="26" y="354" width="26" height="26" rx="4" fill="#FBFAF6" stroke="#0C2242" stroke-width="2.2"/><text x="64" y="374" font-size="20" font-weight="600" fill="#0C2242" text-anchor="start" class="pp-w">Not Certified</text><path class="pp-no" d="M31 367l7 8 13-19" fill="none" stroke="#C8962A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pp-tag" aria-hidden="true">Issued</span></div>
+    <div class="pp-cell pp-last"><div class="pp-slot" aria-hidden="true"><span>No certificate is issued</span></div><svg class="pp-sheet pp-cert" viewBox="0 0 304 406" aria-hidden="true"><path d="M5 4L297 6L295 395L3 397Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M5 4L297 6L295 395L3 397Z" fill="#FFFBEA" stroke="#0C2242" stroke-width="1.6"/><path d="M17 17L285 18L283 383L15 384Z" fill="none" stroke="#C8962A" stroke-width="3"/>
+    <use href="#pp-ring" x="122.5" y="30.5" width="55" height="55"/><text x="150" y="122" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="middle">Certificate of</text><text x="150" y="150" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="middle">Conformance</text>
+    <text x="150" y="186" font-size="19" font-weight="500" fill="#33475F" text-anchor="middle">System Name</text><g fill="rgba(12,34,66,.32)"><rect x="50" y="208" width="200" height="5" rx="2.5"/><rect x="70" y="226" width="160" height="5" rx="2.5"/><rect x="60" y="244" width="180" height="5" rx="2.5"/></g>
+    <g transform="translate(218 322)"><circle r="37" fill="#E9C766" stroke="#C8962A" stroke-width="2"/><circle r="28" fill="none" stroke="#C8962A" stroke-width="2"/><path d="M-13 1l9 10 17-22" fill="none" stroke="#8A6A22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="36" y="330" font-size="22" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Sample</text><rect x="36" y="346" width="100" height="2.5" fill="#0C2242"/></svg></div>
+    <div class="pp-rail"><i></i><i class="pp-go"></i>
+    <div class="pp-flag pp-f1"><span>Evidence is read</span></div><div class="pp-flag pp-f2"><span>Outcome is decided</span></div></div>
+    <div class="pp-say pp-three"><p>These three exist before anyone knows the outcome. The first is signed before any evidence is read.</p></div>
+    <div class="pp-say"><p>Issued whether the determination is Certified or Not Certified.</p></div>
+    <div class="pp-say pp-out"><p><span class="pp-dot"><i class="pp-dy"></i></span>Certified: a certificate is issued.</p><p><span class="pp-dot"><i class="pp-dn"></i></span>Not Certified: no certificate.</p></div>
+    </div></div><div class="pp-ctl"><button type="button" data-pp-replay>Replay</button><button type="button" data-pp-pause aria-label="Pause the animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="pp-pz"><rect x="3" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/></g><path class="pp-pl" d="M4 2.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button></div></div>
+  </div>
 </div>
 
 <!-- PHASES -->
 <section class="page-section phases-section">
   <div class="section-inner">
     <div class="fw-eyebrow-mono">Four Phases</div>
-    <h1 class="fw-showcase-title">From kickoff to certificate.</h1>
     <div class="phases-layout">
       <div class="phases-detail">
 
@@ -1613,6 +1712,52 @@ if (window.gsap && window.ScrollTrigger) {
     el.style.opacity = '1';
     el.style.transform = 'none';
   });
+}
+</script>
+<script>
+/* The picture of the four phase documents. */
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+/* stage(): starts a picture when it comes into view, stops it off screen, and runs Pause and Replay.
+   build(add) adds animations. Every animation runs toward the page's own CSS, so the still version is the page without script. */
+const stage=(root,build,hooks={})=>{
+  let list=[],held=false,seen=false,on=false;
+  root.classList.add('pp-js');
+  const st=root.querySelector('.pp-stage'),pb=st.querySelector('[data-pp-pause]'),rb=st.querySelector('[data-pp-replay]');
+  const add=(el,frames,delay,duration,opt)=>{const a=el.animate(frames,{delay,duration,fill:'backwards',easing:'cubic-bezier(.3,.7,.3,1)',...opt});a.pause();list.push(a);return a};
+  const run=()=>{const go=on&&seen&&!held;list.forEach(a=>go?a.playState==='paused'&&a.play():a.playState==='running'&&a.pause());
+    st.classList.toggle('pp-off',held||!on);pb.setAttribute('aria-label',held||!on?'Play the animation':'Pause the animation');hooks.run?.(go)};
+  const start=()=>{list.forEach(a=>a.cancel());list=[];on=true;held=false;build(add);run()};
+  const stop=()=>{list.forEach(a=>a.cancel());list=[];on=false;run()};
+  pb.onclick=()=>{if(!on)return start();held=!held;run()};
+  rb.onclick=()=>{hooks.replay?.();start()};
+  const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()},{threshold:.25});io.observe(st);
+  calm.matches?stop():start();
+  calm.addEventListener('change',()=>calm.matches?stop():start());
+  return{isOn:()=>on,hold:()=>{held=true;run()}}};
+const $=(r,s)=>[...r.querySelectorAll(s)];
+/* Written in order */
+{const r=document.querySelector('.pp-order'),sc=r.querySelector('.pp-scroller'),cells=$(r,'.pp-cell');
+/* The frame follows the papers as they are written, until a visitor moves it sideways by hand. Replay starts it following again. */
+let last=0;
+const follow=i=>{const m=sc.scrollWidth-sc.clientWidth;if(m>4&&Math.abs(sc.scrollLeft-Math.min(last,m))<5){last=Math.max(0,Math.min(m,cells[i].offsetLeft-(sc.clientWidth-cells[i].offsetWidth)/2));sc.scrollTo({left:last,behavior:'smooth'})}};
+const at=[700,4300,7500,11300],loop=13200,L=11000;
+stage(r,add=>{
+  last=0;sc.scrollTo({left:0});
+  $(r,'[data-pp-p]').forEach((c,i)=>{const t=at[i],s=c.querySelector('.pp-sheet'),w=$(s,'.pp-w');
+    add(c,[{transform:'none'},{transform:'translateY(-14px) rotate(-.6deg)',offset:.18},{transform:'translateY(-14px) rotate(-.6deg)',offset:.82},{transform:'none'}],t,2900,{easing:'ease-in-out'}).onfinish=()=>follow(Math.min(i+1,4));
+    w.forEach((e,j)=>add(e,[{opacity:0,transform:'scaleX(.05)'},{opacity:1,transform:'none'}],t+300+j*1700/w.length,380));
+    add(c.querySelector('.pp-tag'),[{opacity:0,transform:'translateY(-26px) rotate(9deg) scale(1.3)'},{opacity:1,transform:'rotate(-5deg)'}],t+(i===3?3000:2350),420)});
+  const f=$(r,'.pp-flag');[3700,10500].forEach((t,i)=>add(f[i],[{transform:'scaleY(0)'},{transform:'scaleY(1.08)',offset:.7},{transform:'none'}],t,520));
+  add(r.querySelector('.pp-go'),[{transform:'scaleX(0)',easing:'linear'},{transform:'scaleX(.23)',offset:.21},{transform:'scaleX(.485)',offset:.48},{transform:'scaleX(.745)',offset:.72},{transform:'none',offset:1}],700,13500,{easing:'linear',fill:'both'});
+  /* the two endings repeat; the four papers stay as they are */
+  const o={iterations:Infinity,easing:'linear'},show=(el,a,b,x,y)=>add(el,[{...x,offset:0},{...x,offset:a},{...y,offset:a+.05,easing:'linear'},{...y,offset:b},{...x,offset:b+.04},{...x,offset:1}],loop,L,o);
+  const h={opacity:0},v={opacity:1},E='cubic-bezier(.2,.8,.3,1)';
+  show(r.querySelector('.pp-yes'),0,.48,h,v);show(r.querySelector('.pp-dy'),0,.48,h,v);
+  show(r.querySelector('.pp-no'),.52,.95,h,v);show(r.querySelector('.pp-dn'),.52,.95,h,v);show(r.querySelector('.pp-slot span'),.56,.95,h,v);
+  const dn={transform:'translateY(-135%) rotate(-7deg)'},up={transform:'none'};
+  add(r.querySelector('.pp-last .pp-sheet'),[{...dn,offset:0},{...dn,offset:.12,easing:E},{...up,offset:.22},{...up,offset:.48,easing:'ease-in'},{...dn,offset:.55},{...dn,offset:1}],loop,L,o);
+})}
 }
 </script>
 <script src="/footer.js" defer></script>

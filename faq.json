@@ -34,7 +34,7 @@
         "supplement",
         "domain"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-3",
@@ -140,7 +140,7 @@
         "eu ai act",
         "regulation"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-9",
@@ -160,7 +160,7 @@
         "models",
         "llm"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-10",
@@ -178,7 +178,7 @@
         "continuous",
         "learning"
       ],
-      "link": "/framework"
+      "link": "/requirements#ai-11"
     },
     {
       "id": "faq-11",
@@ -196,7 +196,7 @@
         "safety",
         "prevent"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-12",
@@ -213,7 +213,7 @@
         "compatible",
         "addition"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-13",
@@ -230,7 +230,7 @@
         "compliance",
         "test"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-14",
@@ -249,7 +249,7 @@
         "publication",
         "cite"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-15",
@@ -267,7 +267,7 @@
         "free",
         "obtain"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-16",
@@ -284,7 +284,7 @@
         "v3",
         "newest"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-17",
@@ -495,7 +495,7 @@
         "variance",
         "llm"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-28",
@@ -515,7 +515,7 @@
         "what is training",
         "how ai learns"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-29",
@@ -536,7 +536,7 @@
         "opaque",
         "explainability"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-30",
@@ -557,7 +557,7 @@
         "human oversight",
         "what certification checks"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-31",
@@ -578,7 +578,7 @@
         "monitoring",
         "drift"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-32",
@@ -600,7 +600,7 @@
         "silent failure",
         "metrics improved"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-33",
@@ -642,7 +642,7 @@
         "aviation",
         "compare"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-35",
@@ -662,7 +662,7 @@
         "core",
         "arbitrary"
       ],
-      "link": "/framework"
+      "link": "/requirements#req-index-h"
     },
     {
       "id": "faq-36",
@@ -788,7 +788,7 @@
         "any ai",
         "in scope"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-42",
@@ -866,7 +866,7 @@
         "editorial",
         "transition"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-45",
@@ -894,7 +894,7 @@
         "learned behavior",
         "applies"
       ],
-      "link": "/framework"
+      "link": "/architecture"
     },
     {
       "id": "faq-46",

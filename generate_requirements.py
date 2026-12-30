@@ -286,7 +286,7 @@ html {{ scroll-behavior: auto; }}
 
 /* The index of the thirteen areas. Its lines are our summary and not framework text: the line under its heading says so. */
 .req-index {{ margin: 0 0 64px; }}
-.req-index h2 {{ font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }}
+.req-index h2 {{ font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; scroll-margin-top: 90px; }}
 .prose p.req-index-note {{ margin: 0 0 22px; font-size: 0.94rem; color: var(--ink-2); }}
 .req-index-list {{ list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(12,34,66,0.13); }}
 .req-index-list li {{ margin: 0; padding: 0; }}

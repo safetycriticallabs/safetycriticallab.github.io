@@ -78,14 +78,10 @@ body { background: #FAF9F5; }
 /* Paper notes, as on the homepage's record: cream ground, folded corner, ruled rows at the foot. */
 .ar-notes { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
 .ar-notes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ar-notes-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ar-notes > li::before { content: none; }
 .ar-note { position: relative; display: flex; flex-direction: column; min-height: 340px; box-sizing: border-box; padding: 28px 26px 26px; border-radius: 16px; background: #F6F1E4; color: #0C2242; box-shadow: inset 0 0 0 1px rgba(12,34,66,.06); }
 .ar-note::after { content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px; border-top-right-radius: 16px; background: linear-gradient(225deg, #FAF9F5 50%, #E5DCC4 50%); }
 .ar-note-sm { min-height: 300px; }
-.ar-note-key { background: #EFE6CD; }
-.ar-note-gold { background: #F7EBC4; }
-.ar-note-gold::after { background: linear-gradient(225deg, #FAF9F5 50%, #E9D48F 50%); }
 .ar-meta { display: flex; align-items: center; gap: 10px; padding-right: 24px; margin: 0; font-size: 13px; line-height: 1.2; color: #566C84 !important; }
 .ar-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; letter-spacing: .06em; color: #8A6A22; }
 .ar-status { margin-left: auto; flex: none; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 10.5px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 99px; background: #EADDB4; color: #6B5214; }
@@ -100,8 +96,6 @@ body { background: #FAF9F5; }
 .ar-btn span { display: inline-block; transition: transform .22s ease; }
 .ar-btn:hover span { transform: translateX(4px); }
 .ar-btn:focus-visible { outline: 2px solid #DCB34B; outline-offset: 3px; }
-.ar-btn-dark { background: #0C2242; color: #FAF9F5 !important; }
-.ar-btn-dark:hover { background: #1A3A66; }
 
 /* The framework at a glance */
 .ar-facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 0 40px; border-top: 1px solid rgba(12,34,66,.13); border-bottom: 1px solid rgba(12,34,66,.13); }
@@ -109,35 +103,20 @@ body { background: #FAF9F5; }
 .ar-facts dt { font-size: 13px; color: #566C84; }
 .ar-facts dd { margin: 6px 0 0; font-size: 28px; font-weight: 400; letter-spacing: -.02em; color: #0C2242; }
 
-/* Outcomes */
-.ar-outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-.ar-outcomes > div { padding: 22px 26px; border-radius: 16px; background: #FFFDF6; box-shadow: inset 0 0 0 1px rgba(12,34,66,.1); }
-.ar-outcomes p { margin: 0; font-size: 15px; line-height: 1.55; color: #33475F; }
-.ar-outcomes .ar-out-k { margin-bottom: 6px; font-size: 18px; font-weight: 700; color: #0C2242; }
-
-/* Certificate: words at the left, the small gold note at the right */
-.ar-cert { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 22px; }
-.ar-cert .ar-note { max-width: 380px; justify-self: end; width: 100%; }
-
 /* Citation rows */
 .ar-cite .ar-row { align-items: baseline; padding: 13px 0; }
 .ar-cite .ar-row > span:first-child { flex: none; width: 170px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(12,34,66,.6); }
 .ar-cite .ar-row > span:last-child { flex: 1; text-align: left; font-size: 15px; line-height: 1.55; }
 .ar-cite .ar-row:last-child { border-bottom: 1px solid rgba(12,34,66,.13); }
-.ar-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 @media (max-width: 1180px) {
-  .ar-notes-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ar-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 880.98px) {
-  .ar-head, .ar-cert { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .ar-cert .ar-note { justify-self: start; }
+  .ar-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .ar-notes-3 { grid-template-columns: minmax(0, 1fr); }
-  .ar-outcomes { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .ar-notes-4 { grid-template-columns: minmax(0, 1fr); }
   .ar-note, .ar-note-sm { min-height: 0; }
   .ar-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ar-cite .ar-row { flex-direction: column; gap: 4px; }
@@ -256,6 +235,110 @@ body { background: #FAF9F5; }
   }
 }
 
+</style>
+<style id="pp-css">
+/* THE TWO PICTURES of the assessment and of the published papers (sections 04 and 06). Every name here starts with pp.
+   Without script both are stills: the script adds pp-js, and every animation runs toward these rules. */
+/* Shared by both pictures */
+.pp{--pp-navy:#0C2242;--pp-ink2:#33475F;--pp-gold:#C8962A;--pp-gold2:#E9C766;--pp-goldtext:#8A6A22;--pp-paper:#FBFAF6;--pp-sky1:#5E9FDB;--pp-sky2:#CBE5F6;color:var(--pp-navy);font:17px/1.55 'DM Sans',system-ui,sans-serif}
+.pp *{box-sizing:border-box;min-width:0}
+.pp h3,.pp h4,.pp p,.pp dl,.pp dd,.pp ul,.pp ol{margin:0}
+.pp p{color:var(--pp-ink2)}
+.pp-stage{position:relative;border-radius:16px;overflow:hidden;isolation:isolate}
+.pp-air{background:linear-gradient(var(--pp-sky1),var(--pp-sky2) 82%)}
+.pp-stage svg{display:block}
+.pp-cloud{position:absolute;z-index:-2;width:190px;animation:pp-float 46s ease-in-out infinite alternate}
+.pp-c1{left:4%;top:16px}.pp-c2{left:46%;top:-20px;width:240px;animation-duration:60s}.pp-c3{left:82%;top:34px;width:150px;animation-duration:38s}
+@keyframes pp-float{to{transform:translateX(70px)}}
+.pp-dune{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:200px}
+.pp-ctl{display:none}.pp-js .pp-ctl{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:4px;z-index:5}
+.pp-ctl button{height:30px;min-width:30px;display:grid;place-items:center;padding:0;border:0;border-radius:15px;background:transparent;color:rgba(12,34,66,.28);font:500 13px/1 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:color .2s ease}
+.pp-ctl svg{width:14px;height:14px}.pp-ctl [data-pp-replay]{padding:0 9px;color:rgba(12,34,66,.7)}
+.pp-ctl button:hover,.pp-ctl button:focus-visible{color:rgba(12,34,66,.7)}.pp-ctl [data-pp-replay]:hover,.pp-ctl [data-pp-replay]:focus-visible{color:#0C2242}
+.pp-pl,.pp-off .pp-pz{display:none}.pp-off .pp-pl{display:inline}
+.pp button:focus-visible,.pp-scroller:focus-visible{outline:3px solid var(--pp-navy);outline-offset:2px}
+.pp-ctl button:focus-visible{outline:2px solid #DCB34B;outline-offset:2px}
+.pp-off .pp-cloud{animation-play-state:paused}
+@media(max-width:600px){.pp-cloud{width:130px}.pp-c1{left:-8%}.pp-c2{display:none}.pp-c3{left:66%;width:110px}}
+@media(prefers-reduced-motion:reduce){.pp-cloud{animation:none}}
+.pp-kd{font:500 14px 'IBM Plex Mono',ui-monospace,monospace;color:var(--pp-goldtext)}
+.pp a.pp-rd{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:var(--pp-navy);color:#FAF9F5;font-weight:600;font-size:15.5px;text-decoration:none}
+.pp a.pp-rd:hover{background:#1A3A66}.pp a:focus-visible{outline:2px solid #DCB34B;outline-offset:3px}
+.pp-b1{--pp-c:#E9C766}.pp-b2{--pp-c:#7FAFDB}.pp-b3{--pp-c:#D9A27C}.pp-b4{--pp-c:#94CBD0}
+/* Written in order */
+.pp-order .pp-scroller{overflow-x:auto;scrollbar-width:none}
+.pp-order .pp-scroller::-webkit-scrollbar{display:none}
+.pp-order .pp-track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:26px;min-width:1130px;padding:52px 30px 72px}
+.pp-order .pp-cell{position:relative}
+.pp-order .pp-sheet{width:100%;overflow:visible}
+.pp-order .pp-tag{position:absolute;right:-9px;bottom:-13px;padding:5px 12px;background:var(--pp-gold2);border:1.5px solid var(--pp-navy);border-radius:3px;font:500 14px 'IBM Plex Mono',ui-monospace,monospace;transform:rotate(-5deg);box-shadow:3px 4px 0 rgba(30,70,130,.16)}
+.pp-order .pp-slot{position:absolute;inset:4px 2px 8px;border:2px dashed rgba(12,34,66,.55);border-radius:4px;display:grid;place-content:center;text-align:center;padding:16px;font-weight:600;font-size:16px;line-height:1.35;background:rgba(251,250,246,.16)}
+.pp-order .pp-rail{grid-column:1/-1;position:relative;height:64px;margin-top:26px}
+.pp-order .pp-rail i{position:absolute;left:0;top:10px;height:5px;border-radius:3px;background:rgba(12,34,66,.18);width:79.6%}
+.pp-order .pp-rail i+i{background:var(--pp-gold);transform-origin:0 50%}
+.pp-order .pp-flag{position:absolute;top:-16px;height:62px;border-left:3px solid var(--pp-navy);transform-origin:0 100%}
+.pp-order .pp-flag span{display:block;margin-top:26px;background:var(--pp-navy);color:#FAF9F5;font-weight:600;font-size:15px;line-height:1;padding:9px 20px 10px 11px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);white-space:nowrap}
+.pp-order .pp-say{font-size:15.5px;line-height:1.35;font-weight:500;color:var(--pp-navy);padding-top:12px;border-top:2px solid var(--pp-navy)}
+.pp-order .pp-three{grid-column:span 3}
+.pp-order .pp-say p{color:inherit;position:relative}
+.pp-order .pp-say.pp-out p{padding-left:19px}.pp-order .pp-say.pp-out p+p{margin-top:7px}
+.pp-order .pp-dot{position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;border:2px solid var(--pp-navy)}
+.pp-order .pp-dot i{position:absolute;inset:-2px;border-radius:50%;background:var(--pp-gold);border:2px solid var(--pp-navy)}
+.pp-order svg .pp-w,.pp-order svg .pp-yes,.pp-order svg .pp-no{transform-box:fill-box;transform-origin:0 50%}
+.pp-order .pp-dune{height:246px}
+.pp-order .pp-yes,.pp-order .pp-no,.pp-order .pp-slot span,.pp-order .pp-dot i{opacity:0}
+@media(max-width:1180px){.pp-order .pp-three p{position:sticky;left:30px;width:290px}}
+.pp-order .pp-last .pp-sheet{position:relative}
+.pp-order .pp-under{list-style:none;margin:22px 0 0;padding:0 30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.pp-order .pp-under li{display:flex;flex-direction:column;gap:7px}.pp-order .pp-under h3{margin:0;font-size:17px;line-height:1.22}.pp-order .pp-under p{font-size:15px;line-height:1.45}
+.pp-order .pp-under dl{margin:auto 0 0;font-size:14.5px;line-height:1.35}.pp-order .pp-under dl div{border-top:1px solid rgba(12,34,66,.13);padding:7px 0}.pp-order .pp-under dt{font-weight:600}.pp-order .pp-under dd{margin:0;color:var(--pp-ink2)}
+.pp-order .pp-two p+h3{margin-top:14px}
+@media(max-width:1180px){.pp-order .pp-under{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:28px}.pp-order .pp-two{grid-column:1/-1}}
+@media(max-width:560px){.pp-order .pp-under{grid-template-columns:minmax(0,1fr)}}
+/* Open the papers */
+.pp-books .pp-stage{padding:40px clamp(14px,3vw,40px) 84px}
+.pp-books .pp-area{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}.pp-books .pp-cv,.pp-books .pp-slots{display:none}
+.pp-books.pp-js .pp-cv{display:block}.pp-books.pp-js .pp-desk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,4vw,56px);align-items:center}
+.pp-books.pp-js .pp-area{display:block;position:relative;height:486px;z-index:2}
+.pp-books.pp-js .pp-bk{position:absolute;left:50%;top:0;width:min(330px,50%);height:100%;perspective:1900px;perspective-origin:0 50%;transform-origin:0 0;transform:translate(var(--pp-dx),var(--pp-dy)) scale(var(--pp-s));transition:transform .75s cubic-bezier(.5,0,.2,1) .4s,z-index 0s 1.1s;z-index:1;pointer-events:none}
+.pp-books.pp-js .pp-bk.pp-on{transform:none;z-index:3;pointer-events:auto;transition:transform .85s cubic-bezier(.4,0,.2,1) .45s,z-index 0s .2s}
+.pp-books.pp-js .pp-pg{position:absolute;inset:0}.pp-books .pp-pg{height:100%;background:var(--pp-paper);border:1.5px solid var(--pp-navy);border-radius:2px 5px 5px 2px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:7px 9px 0 rgba(30,70,130,.16);font-size:15.5px;line-height:1.4}
+.pp-books .pp-pg h3{margin:0;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.pp-books dl{margin:0;font-size:14.5px;line-height:1.35}.pp-books dl div{display:grid;grid-template-columns:96px 1fr;gap:6px;border-top:1px solid rgba(12,34,66,.13);padding:6px 0}.pp-books dt{font-weight:600}.pp-books dd{margin:0;color:var(--pp-ink2);overflow-wrap:anywhere}
+.pp-books .pp-pg .pp-rd{margin-top:auto;align-self:flex-start}
+.pp-books .pp-cv{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .55s cubic-bezier(.5,0,.5,1)}
+.pp-books .pp-set *{transition:none!important}.pp-books.pp-js .pp-bk:not(.pp-on) .pp-pg>*{visibility:hidden;transition:visibility 0s .5s}
+.pp-books .pp-on .pp-cv{transform:rotateY(-180deg);transition:transform 1.05s cubic-bezier(.45,0,.2,1) 1.15s}
+.pp-books .pp-cv>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--pp-navy);border-radius:2px 5px 5px 2px;background:var(--pp-c);display:flex;flex-direction:column;padding:26px 24px 20px}
+.pp-books .pp-fr b{font-size:34px;line-height:1.08;letter-spacing:-.03em;margin-top:8px}.pp-books .pp-fr .pp-kd{color:var(--pp-navy);font-size:18px}.pp-books .pp-fr svg{width:66%;margin:auto}.pp-books .pp-fr small{font-size:16px;font-weight:600}
+.pp-books .pp-b1 .pp-fr{background:var(--pp-navy);color:#FAF9F5}.pp-books .pp-b1 .pp-fr .pp-kd{color:var(--pp-gold2)}
+.pp-books .pp-cv .pp-bc{transform:rotateY(180deg);background:#F6F1E4;border-radius:5px 2px 2px 5px;align-items:center;justify-content:center;gap:20px;text-align:center}
+.pp-books .pp-bc svg{width:62%}.pp-books .pp-bc span{font-size:16px;font-weight:500;max-width:15em;line-height:1.35}
+.pp-books .pp-b1 .pp-bc{background:var(--pp-navy);color:#FAF9F5}
+.pp-books.pp-js .pp-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.pp-books .pp-slots button{position:relative;border:0;background:none;padding:0;color:var(--pp-navy);font:600 15.5px/1.2 'DM Sans',system-ui,sans-serif;cursor:pointer;text-align:center}
+.pp-books .pp-ho{display:block;aspect-ratio:330/486;width:124px;margin:auto;border:2px dashed rgba(12,34,66,.55);border-radius:4px}
+.pp-books .pp-nm{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:7px;background:#FBFAF6}
+.pp-books [aria-pressed=true] .pp-nm{background:var(--pp-navy);color:#FAF9F5}
+.pp-books .pp-slots i{position:absolute;left:10%;bottom:-6px;width:80%;height:4px;border-radius:2px;background:var(--pp-gold);transform:scaleX(0);transform-origin:0 0}
+@media(max-width:1180px){.pp-books.pp-js .pp-area{height:548px}}
+@media(max-width:1060px){.pp-books.pp-js .pp-desk{grid-template-columns:minmax(0,1fr)}.pp-books.pp-js .pp-slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:auto;width:100%}.pp-books .pp-ho{width:min(88px,100%)}}
+@media(max-width:640px){.pp-books .pp-stage{padding-top:20px}.pp-books.pp-js .pp-bk{left:0;width:calc(100% - 7px)}.pp-books.pp-js .pp-area{height:520px}.pp-books .pp-pg{padding:18px 18px 16px}.pp-books .pp-ho{aspect-ratio:315/520}.pp-books .pp-ho{width:min(62px,100%)}.pp-books .pp-nm{font-size:13.5px;padding:4px 3px}.pp-books.pp-js .pp-desk{gap:22px}}
+@media(prefers-reduced-motion:reduce){.pp-books.pp-js .pp-bk,.pp-books.pp-js .pp-bk.pp-on,.pp-books.pp-js .pp-cv,.pp-books.pp-js .pp-on .pp-cv{transition:none}}
+/* Fitted to this page */
+.pp-defs{position:absolute}
+.pp-order .pp-f1{left:19.3%}.pp-order .pp-f2{left:60.2%}
+.pp-books{margin-bottom:40px}
+.ar-head.pp-end{margin-bottom:0}
+.pp-links{display:flex;flex-wrap:wrap;gap:10px 28px}
+.pp-books.pp-js .pp-slots{align-items:start}.pp-books .pp-slots button{display:grid;justify-items:center}
+.pp-order .pp-scroller:focus-visible{outline-offset:-5px;border-radius:16px}
+/* On paper the first picture is left out: the words of sections 04 and 05 say what it shows. The four booklet pages stand side by side. */
+@media print{.pp-order .pp-stage,.pp-js .pp-ctl,.pp-stage .pp-cloud,.pp-stage .pp-dune,.pp-books.pp-js .pp-slots,.pp-books.pp-js .pp-cv{display:none}
+.pp-books .pp-stage{padding:0;background:none;overflow:visible}.pp-books.pp-js .pp-desk{display:block}.pp-books.pp-js .pp-area{display:grid;height:auto;min-height:0!important}
+.pp-books.pp-js .pp-bk{position:static;width:auto;height:auto;transform:none}.pp-books.pp-js .pp-bk,.pp-books.pp-js .pp-bk.pp-on{transition:none}.pp-books.pp-js .pp-pg{position:static}
+.pp-books.pp-js .pp-bk:not(.pp-on) .pp-pg>*{visibility:visible;transition:none}.pp-books .pp-pg{box-shadow:none;break-inside:avoid}
+.pp a.pp-rd{min-height:0;padding:0;background:none;color:var(--pp-navy);text-decoration:underline}}
 </style>
 </head>
 <body>
@@ -402,38 +485,65 @@ body { background: #FAF9F5; }
 
 <section class="hp-sec ar-sec" id="assessment" aria-labelledby="ar-h4"><div class="hp-in">
   <div class="ar-head"><div><p class="hp-label">04&nbsp;&nbsp;Assessment</p><h2 class="hp-h" id="ar-h4">Four documents for every assessment, issued whatever the outcome.</h2></div><div><p class="ar-lead">An assessment runs in four phases and each phase closes with a document. Three of them exist before anyone knows the outcome: the scope is fixed in writing before the evidence is read.</p><dl class="ar-chain"><div><dt>Draws on</dt><dd>The framework version in force and the client&#39;s evidence. Under Version 4.0, each SCL standard applies from its issue.</dd></div><div><dt>Feeds</dt><dd>The determination, and the certificate when it is Certified.</dd></div></dl></div></div>
-  <ul class="ar-notes ar-notes-4" role="list"><li class="ar-note"><p class="ar-meta"><span class="ar-mono">Phase 1</span></p><h3>Applicability Determination Record</h3><p class="ar-desc">Which requirement areas apply, the tier, the Operational Claim and its domain, and any tailoring. Signed before any evidence is read, so scope cannot move to fit a result.</p><div class="ar-rows"><div class="ar-row"><span>Issued</span><span>Always, and signed</span></div><div class="ar-row"><span>Settles</span><span>Scope and tier</span></div></div><a class="ar-btn" href="/process#phase1">Phase 1 <span aria-hidden="true">&rarr;</span></a></li><li class="ar-note"><p class="ar-meta"><span class="ar-mono">Phase 2</span></p><h3>Evidence Review Report</h3><p class="ar-desc">The client's documentation reviewed against the applicable requirements, before anyone looks at the running system. Findings here are preliminary.</p><div class="ar-rows"><div class="ar-row"><span>Issued</span><span>Always</span></div><div class="ar-row"><span>Settles</span><span>Open items</span></div></div><a class="ar-btn" href="/process#phase2">Phase 2 <span aria-hidden="true">&rarr;</span></a></li><li class="ar-note"><p class="ar-meta"><span class="ar-mono">Phase 3</span></p><h3>Technical Assessment Report</h3><p class="ar-desc">Findings against each applicable requirement with the evidence each rests on, and the quantified risk score. The last word on findings.</p><div class="ar-rows"><div class="ar-row"><span>Issued</span><span>Always, signed</span></div><div class="ar-row"><span>Settles</span><span>Findings and risk score</span></div></div><a class="ar-btn" href="/process#phase3">Phase 3 <span aria-hidden="true">&rarr;</span></a></li><li class="ar-note ar-note-key"><p class="ar-meta"><span class="ar-mono">Phase 4</span></p><h3>Certification Determination Document</h3><p class="ar-desc">The authoritative record: what was assessed, against which version, the findings, the risk score and the determination. Issued whether the answer is yes or no.</p><div class="ar-rows"><div class="ar-row"><span>Issued</span><span>Always, certified or not</span></div><div class="ar-row"><span>Settles</span><span>The determination</span></div></div><a class="ar-btn" href="/process#phase4">Phase 4 <span aria-hidden="true">&rarr;</span></a></li></ul>
-  <div class="ar-outcomes">
-    <div><p class="ar-out-k">Certified</p><p>All applicable requirements met. A certificate is issued with a validity period and a scheduled surveillance audit.</p></div>
-    <div><p class="ar-out-k">Not Certified</p><p>One or more requirements not met. Findings are documented, and remediation and re-assessment are required.</p></div>
+  <!-- Written in order. The four phase documents are written one after another, then the two endings take turns:
+       a certificate, or none. Without script it is a still, with every paper written. The words of the four cards
+       and of the two outcomes stand under it, one column under each paper. -->
+  <svg class="pp-defs" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="pp-cloud" viewBox="0 0 330 135"><g fill="rgba(30,70,130,.16)" transform="translate(7 9)"><circle cx="50" cy="72" r="42"/><circle cx="125" cy="58" r="56"/><circle cx="212" cy="62" r="50"/><circle cx="276" cy="80" r="34"/><path d="M50 76h226v38H50z"/></g><g fill="#FBFAF6"><circle cx="50" cy="72" r="42"/><circle cx="125" cy="58" r="56"/><circle cx="212" cy="62" r="50"/><circle cx="276" cy="80" r="34"/><path d="M50 76h226v38H50z"/></g></symbol><symbol id="pp-ring" viewBox="-22 -22 44 44"><g transform="translate(0 0) scale(1)"><circle r="20" fill="#FBFAF6" stroke="#0C2242" stroke-width="2.4"/><circle r="13.5" fill="none" stroke="#DCB34B" stroke-width="2"/><circle r="9.5" fill="none" stroke="rgba(46,109,180,.55)" stroke-width="1"/><circle r="5.5" fill="#0C2242"/><rect x="-5" y="-.8" width="10" height="1.6" rx=".8" fill="#6FA0DC"/></g></symbol></svg>
+  <div class="pp pp-order">
+  <div class="pp-stage pp-air"><svg class="pp-cloud pp-c1" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c2" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c3" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-dune" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 0 420 66 640 38S1020 0 1200 30V200H0Z" fill="#E9DFC8"/><path d="M0 96C240 62 520 116 760 98S1080 78 1200 96V200H0Z" fill="#F1EADB"/></svg>
+  <div class="pp-scroller" tabindex="0" role="group" aria-label="The four phase documents in order, then the certificate"><div class="pp-track">
+  <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M4 6L294 3L297 394L6 397Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M4 6L294 3L297 394L6 397Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+  <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 1</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Applicability</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Determination</text><text x="26" y="154" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Record</text><rect x="26" y="172" width="38" height="4" fill="#DCB34B"/>
+  <rect class="pp-w" x="26" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="62" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="98" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="134" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="170" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="206" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="242" y="204" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="26" y="238" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="62" y="238" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="98" y="238" width="28" height="26" rx="4" fill="#7FAFDB" stroke="#0C2242" stroke-width="1.6"/><rect class="pp-w" x="134" y="238" width="28" height="26" rx="4" fill="none" stroke="#0C2242" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="pp-w" x="170" y="238" width="28" height="26" rx="4" fill="none" stroke="#0C2242" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="pp-w" x="206" y="238" width="28" height="26" rx="4" fill="none" stroke="#0C2242" stroke-width="1.6" stroke-dasharray="4 3"/><rect class="pp-w" x="26" y="288" width="246" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="306" width="214" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="324" width="232" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="366" width="108" height="2.5" rx="1.25" fill="#0C2242"/><rect class="pp-w" x="164" y="366" width="108" height="2.5" rx="1.25" fill="#0C2242"/></svg><span class="pp-tag" aria-hidden="true">Signed</span></div>
+  <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M5 3L296 6L294 397L3 394Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M5 3L296 6L294 397L3 394Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+  <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 2</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Evidence Review</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Report</text><rect x="26" y="144" width="38" height="4" fill="#DCB34B"/>
+  <path class="pp-w" d="M28 204l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="201" width="208" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 234l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="231" width="176" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><circle class="pp-w" cx="37" cy="263" r="8" fill="none" stroke="#0C2242" stroke-width="2.5"/><rect class="pp-w" x="62" y="261" width="196" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 294l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="291" width="160" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 324l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="321" width="190" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><circle class="pp-w" cx="37" cy="353" r="8" fill="none" stroke="#0C2242" stroke-width="2.5"/><rect class="pp-w" x="62" y="351" width="208" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/></svg><span class="pp-tag" aria-hidden="true">Issued</span></div>
+  <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M3 5L295 3L298 396L5 394Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M3 5L295 3L298 396L5 394Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+  <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 3</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Technical</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Assessment Report</text><rect x="26" y="144" width="38" height="4" fill="#DCB34B"/>
+  <path class="pp-w" d="M28 200l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="197" width="208" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><path class="pp-w" d="M28 230l6 7 12-15" fill="none" stroke="#0C2242" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="62" y="227" width="176" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><circle class="pp-w" cx="37" cy="259" r="8" fill="none" stroke="#0C2242" stroke-width="2.5"/><rect class="pp-w" x="62" y="257" width="196" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="284" width="246" height="10" rx="5" fill="#E4E8EC"/><rect class="pp-w" x="26" y="284" width="120" height="10" rx="5" fill="#C8962A"/><rect class="pp-w" x="26" y="303" width="246" height="10" rx="5" fill="#E4E8EC"/><rect class="pp-w" x="26" y="303" width="82" height="10" rx="5" fill="#C8962A"/><rect class="pp-w" x="26" y="322" width="246" height="10" rx="5" fill="#E4E8EC"/><rect class="pp-w" x="26" y="322" width="150" height="10" rx="5" fill="#C8962A"/><rect class="pp-w" x="26" y="366" width="120" height="2.5" rx="1.25" fill="#0C2242"/></svg><span class="pp-tag" aria-hidden="true">Signed</span></div>
+  <div class="pp-cell" data-pp-p><svg class="pp-sheet" viewBox="0 0 304 406" aria-hidden="true"><path d="M5 4L297 5L295 395L3 397Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M5 4L297 5L295 395L3 397Z" fill="#FBFAF6" stroke="#0C2242" stroke-width="1.6"/>
+  <text x="26" y="56" font-size="19" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Phase 4</text><use href="#pp-ring" x="244.2" y="28.2" width="39.6" height="39.6"/><text x="26" y="98" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Certification</text><text x="26" y="126" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Determination</text><text x="26" y="154" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="start">Document</text><rect x="26" y="172" width="38" height="4" fill="#DCB34B"/>
+  <rect class="pp-w" x="26" y="208" width="246" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="226" width="206" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="244" width="232" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><rect class="pp-w" x="26" y="262" width="180" height="5" rx="2.5" fill="rgba(12,34,66,.32)"/><text x="26" y="304" font-size="18" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace" class="pp-w">Determination</text><rect class="pp-w" x="26" y="318" width="26" height="26" rx="4" fill="#FBFAF6" stroke="#0C2242" stroke-width="2.2"/><text x="64" y="338" font-size="20" font-weight="600" fill="#0C2242" text-anchor="start" class="pp-w">Certified</text><path class="pp-yes" d="M31 331l7 8 13-19" fill="none" stroke="#C8962A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect class="pp-w" x="26" y="354" width="26" height="26" rx="4" fill="#FBFAF6" stroke="#0C2242" stroke-width="2.2"/><text x="64" y="374" font-size="20" font-weight="600" fill="#0C2242" text-anchor="start" class="pp-w">Not Certified</text><path class="pp-no" d="M31 367l7 8 13-19" fill="none" stroke="#C8962A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pp-tag" aria-hidden="true">Issued</span></div>
+  <div class="pp-cell pp-last"><div class="pp-slot" aria-hidden="true"><span>No certificate is issued</span></div><svg class="pp-sheet pp-cert" viewBox="0 0 304 406" aria-hidden="true"><path d="M5 4L297 6L295 395L3 397Z" fill="rgba(30,70,130,.16)" transform="translate(7 9)"/><path d="M5 4L297 6L295 395L3 397Z" fill="#FFFBEA" stroke="#0C2242" stroke-width="1.6"/><path d="M17 17L285 18L283 383L15 384Z" fill="none" stroke="#C8962A" stroke-width="3"/>
+  <use href="#pp-ring" x="122.5" y="30.5" width="55" height="55"/><text x="150" y="122" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="middle">Certificate of</text><text x="150" y="150" font-size="24.5" font-weight="700" fill="#0C2242" text-anchor="middle">Conformance</text>
+  <text x="150" y="186" font-size="19" font-weight="500" fill="#33475F" text-anchor="middle">System Name</text><g fill="rgba(12,34,66,.32)"><rect x="50" y="208" width="200" height="5" rx="2.5"/><rect x="70" y="226" width="160" height="5" rx="2.5"/><rect x="60" y="244" width="180" height="5" rx="2.5"/></g>
+  <g transform="translate(218 322)"><circle r="37" fill="#E9C766" stroke="#C8962A" stroke-width="2"/><circle r="28" fill="none" stroke="#C8962A" stroke-width="2"/><path d="M-13 1l9 10 17-22" fill="none" stroke="#8A6A22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="36" y="330" font-size="22" font-weight="500" fill="#8A6A22" text-anchor="start" font-family="'IBM Plex Mono', ui-monospace, monospace">Sample</text><rect x="36" y="346" width="100" height="2.5" fill="#0C2242"/></svg></div>
+  <div class="pp-rail"><i></i><i class="pp-go"></i>
+  <div class="pp-flag pp-f1"><span>Evidence is read</span></div><div class="pp-flag pp-f2"><span>Outcome is decided</span></div></div>
+  <div class="pp-say pp-three"><p>These three exist before anyone knows the outcome. The first is signed before any evidence is read.</p></div>
+  <div class="pp-say"><p>Issued whether the determination is Certified or Not Certified.</p></div>
+  <div class="pp-say pp-out"><p><span class="pp-dot"><i class="pp-dy"></i></span>Certified: a certificate is issued.</p><p><span class="pp-dot"><i class="pp-dn"></i></span>Not Certified: no certificate.</p></div>
+  </div></div><div class="pp-ctl"><button type="button" data-pp-replay>Replay</button><button type="button" data-pp-pause aria-label="Pause the animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="pp-pz"><rect x="3" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/></g><path class="pp-pl" d="M4 2.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button></div></div>
+  <ul class="pp-under" role="list"><li><div class="pp-kd">Phase 1</div><h3>Applicability Determination Record</h3><p>Which requirement areas apply, the tier, the Operational Claim and its domain, and any tailoring. Signed before any evidence is read, so scope cannot move to fit a result.</p><dl><div><dt>Issued</dt><dd>Always, and signed</dd></div><div><dt>Settles</dt><dd>Scope and tier</dd></div></dl><a class="ar-btn" href="/process#phase1">Phase 1 <span aria-hidden="true">&rarr;</span></a></li><li><div class="pp-kd">Phase 2</div><h3>Evidence Review Report</h3><p>The client's documentation reviewed against the applicable requirements, before anyone looks at the running system. Findings here are preliminary.</p><dl><div><dt>Issued</dt><dd>Always</dd></div><div><dt>Settles</dt><dd>Open items</dd></div></dl><a class="ar-btn" href="/process#phase2">Phase 2 <span aria-hidden="true">&rarr;</span></a></li><li><div class="pp-kd">Phase 3</div><h3>Technical Assessment Report</h3><p>Findings against each applicable requirement with the evidence each rests on, and the quantified risk score. The last word on findings.</p><dl><div><dt>Issued</dt><dd>Always, signed</dd></div><div><dt>Settles</dt><dd>Findings and risk score</dd></div></dl><a class="ar-btn" href="/process#phase3">Phase 3 <span aria-hidden="true">&rarr;</span></a></li><li><div class="pp-kd">Phase 4</div><h3>Certification Determination Document</h3><p>The authoritative record: what was assessed, against which version, the findings, the risk score and the determination. Issued whether the answer is yes or no.</p><dl><div><dt>Issued</dt><dd>Always, certified or not</dd></div><div><dt>Settles</dt><dd>The determination</dd></div></dl><a class="ar-btn" href="/process#phase4">Phase 4 <span aria-hidden="true">&rarr;</span></a></li><li class="pp-two"><h3>Certified</h3><p>All applicable requirements met. A certificate is issued with a validity period and a scheduled surveillance audit.</p><h3>Not Certified</h3><p>One or more requirements not met. Findings are documented, and remediation and re-assessment are required.</p></li></ul>
   </div>
   <p class="ar-more"><a class="hp-link" href="/process">The four phase process <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>
 
 <section class="hp-sec ar-sec" id="certificate" aria-labelledby="ar-h5"><div class="hp-in">
-  <div class="ar-cert">
-    <div>
-      <p class="hp-label">05&nbsp;&nbsp;Certificate</p>
-      <h2 class="hp-h" id="ar-h5">The certificate is the shortest document of all.</h2>
-      <p class="ar-lead ar-lead-gap">It summarizes the Certification Determination Document and is issued only when the determination is Certified. It names the specific version DOI of the framework, never the concept DOI, so the basis under it cannot change when the framework is revised. Anyone can check it at <a href="/verify">/verify</a> without contacting us.</p>
-      <dl class="ar-chain"><div><dt>Draws on</dt><dd>The Certification Determination Document.</dd></div><div><dt>Feeds</dt><dd>The public register, and the badge a holder may display.</dd></div></dl>
-      <p class="ar-more"><a class="hp-link" href="/deliverables">What SCL issues <span aria-hidden="true">&rarr;</span></a></p>
-    </div>
-    <div class="ar-note ar-note-gold"><p class="ar-meta"><span class="ar-mono">On a Certified determination</span></p><h3>Certificate of Conformance</h3><p class="ar-desc">The certificate face summarizes the Certification Determination Document on one page. Where the two appear to differ, the Determination Document governs.</p><div class="ar-rows"><div class="ar-row"><span>Cites</span><span>The framework version DOI</span></div><div class="ar-row"><span>Checked at</span><span><a href="/verify">/verify</a></span></div></div><a class="ar-btn" href="/certificate-template">Certificate template <span aria-hidden="true">&rarr;</span></a></div>
-  </div>
+  <div class="ar-head pp-end"><div><p class="hp-label">05&nbsp;&nbsp;Certificate</p><h2 class="hp-h" id="ar-h5">The certificate is the shortest document of all.</h2></div><div><p class="ar-lead">It summarizes the Certification Determination Document and is issued only when the determination is Certified. It names the specific version DOI of the framework, never the concept DOI, so the basis under it cannot change when the framework is revised. Anyone can check it at <a href="/verify">/verify</a> without contacting us.</p><p class="ar-lead ar-lead-gap">The certificate face summarizes the Certification Determination Document on one page. Where the two appear to differ, the Determination Document governs.</p><dl class="ar-chain"><div><dt>Draws on</dt><dd>The Certification Determination Document.</dd></div><div><dt>Feeds</dt><dd>The public register, and the badge a holder may display.</dd></div><div><dt>Cites</dt><dd>The framework version DOI</dd></div><div><dt>Checked at</dt><dd><a href="/verify">/verify</a></dd></div></dl><p class="ar-more pp-links"><a class="hp-link" href="/certificate-template">Certificate template <span aria-hidden="true">&rarr;</span></a><a class="hp-link" href="/deliverables">What SCL issues <span aria-hidden="true">&rarr;</span></a></p></div></div>
 </div></section>
 
 <section class="hp-sec ar-sec" id="cite" aria-labelledby="ar-h6"><div class="hp-in">
   <div class="ar-head"><div><p class="hp-label">06&nbsp;&nbsp;Published framework</p><h2 class="hp-h" id="ar-h6">Read every requirement before you engage.</h2></div><div><p class="ar-lead">The framework is openly published under a citable DOI. Every requirement, verification method and evidence standard is available before any assessment begins, and every verification traces to a requirement. If a requirement is technically incorrect, insufficiently grounded or missing a known AI failure mode, we welcome the challenge. The standard improves through scrutiny.</p><dl class="ar-chain"><div><dt>Draws on</dt><dd>Thirteen versions published on Zenodo since 14 March 2026.</dd></div><div><dt>Feeds</dt><dd>Every assessment, pinned to the version it was made against.</dd></div></dl></div></div>
+  <!-- Open the papers. Four booklets, one open at a time. Without script, the four pages stand side by side. -->
+  <div class="pp pp-books">
+  <div class="pp-stage pp-air"><svg class="pp-cloud pp-c1" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c2" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c3" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-dune" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 0 420 66 640 38S1020 0 1200 30V200H0Z" fill="#E9DFC8"/><path d="M0 96C240 62 520 116 760 98S1080 78 1200 96V200H0Z" fill="#F1EADB"/></svg><div class="pp-desk"><div class="pp-area"><article class="pp-bk pp-b1"><div class="pp-pg"><div class="pp-kd">Framework</div><h3>Requirements and Verification Standards for Artificial Intelligence in Safety-Critical Applications</h3><p>The requirements an assessment is made against: 93 in thirteen areas, each paired with its verification.</p><dl><div><dt>Published on</dt><dd>Zenodo</dd></div><div><dt>Version</dt><dd>3.7, September 15, 2026</dd></div><div><dt>License</dt><dd>CC BY-SA 4.0</dd></div><div><dt>Cite</dt><dd>10.5281/<wbr>zenodo.19024420</dd></div></dl><a class="pp-rd" href="https://doi.org/10.5281/zenodo.19024420">Read the framework</a></div>
+  <div class="pp-cv" aria-hidden="true"><div class="pp-fr"><div class="pp-kd">Framework</div><b>AI Requirements Framework</b><svg viewBox="0 0 200 200" aria-hidden="true"><g id="pp-pic1"><rect x="8" y="30" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="46" y="30" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="84" y="30" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="122" y="30" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="160" y="30" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="8" y="80" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="46" y="80" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="84" y="80" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="122" y="80" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="160" y="80" width="30" height="38" rx="4" fill="#E9C766" stroke="#0C2242" stroke-width="3"/><rect x="8" y="130" width="30" height="38" rx="4" fill="none" stroke="#E9C766" stroke-width="3"/><rect x="46" y="130" width="30" height="38" rx="4" fill="none" stroke="#E9C766" stroke-width="3"/><rect x="84" y="130" width="30" height="38" rx="4" fill="none" stroke="#E9C766" stroke-width="3"/></g></svg><small>Safety Critical Labs</small></div><div class="pp-bc"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pp-pic1"/></svg><span>Thirteen areas, each defined by the failure it prevents.</span></div></div></article>
+  <article class="pp-bk pp-b2"><div class="pp-pg"><div class="pp-kd">White paper</div><h3>AI Requirements Framework for Safety-Critical Systems</h3><p>Why each requirement is defined by a failure, how the areas are organized, and how each requirement is verified.</p><dl><div><dt>Posted on</dt><dd>SSRN, as a preprint</dd></div><div><dt>Revised</dt><dd>December 21, 2026</dd></div><div><dt>Describes</dt><dd>Version 4.0, which is not yet published</dd></div></dl><a class="pp-rd" href="https://ssrn.com/abstract=6875639">Read the white paper</a></div>
+  <div class="pp-cv" aria-hidden="true"><div class="pp-fr"><div class="pp-kd">White paper</div><b>The framework explained</b><svg viewBox="0 0 200 200" aria-hidden="true"><g id="pp-pic2"><path d="M44 22h94l30 30v130H44z" fill="#FBFAF6" stroke="#0C2242" stroke-width="5" stroke-linejoin="round"/><path d="M138 22v30h30" fill="#CBE5F6" stroke="#0C2242" stroke-width="5" stroke-linejoin="round"/><rect x="62" y="74" width="60" height="7" rx="3.5" fill="#C8962A"/><rect x="62" y="93" width="88" height="7" rx="3.5" fill="#5E9FDB"/><rect x="62" y="112" width="80" height="7" rx="3.5" fill="#5E9FDB"/><rect x="62" y="131" width="88" height="7" rx="3.5" fill="#5E9FDB"/><rect x="62" y="150" width="54" height="7" rx="3.5" fill="#5E9FDB"/></g></svg><small>Safety Critical Labs</small></div><div class="pp-bc"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pp-pic2"/></svg><span>One reference for practitioners and reviewers.</span></div></div></article>
+  <article class="pp-bk pp-b3"><div class="pp-pg"><div class="pp-kd">Journal paper</div><h3>Evidence-based certification of artificial intelligence in safety-critical systems</h3><p>Applies ten of the 93 requirements to a fault-detection network on simulated turbofan data. It reports where the network fails and where the evidence is insufficient.</p><dl><div><dt>Published in</dt><dd><i>Scientific Reports</i> (2026)</dd></div><div><dt>Review</dt><dd>Peer reviewed, open access</dd></div><div><dt>Version</dt><dd>Early access. The final version keeps the same DOI.</dd></div></dl><a class="pp-rd" href="https://doi.org/10.1038/s41598-026-83802-x">Read the paper</a></div>
+  <div class="pp-cv" aria-hidden="true"><div class="pp-fr"><div class="pp-kd">Journal paper</div><b>Evidence-based certification</b><svg viewBox="0 0 200 200" aria-hidden="true"><g id="pp-pic3"><circle cx="100" cy="100" r="92" fill="#FBFAF6" stroke="#0C2242" stroke-width="5"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(0 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(30 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(60 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(90 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(120 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(150 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(180 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(210 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(240 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(270 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(300 100 100)"/><path d="M100 100C112 70 118 45 108 17L126 21C134 48 124 78 100 100Z" fill="#7FAFDB" stroke="#0C2242" stroke-width="2" transform="rotate(330 100 100)"/><circle cx="100" cy="100" r="24" fill="#E9C766" stroke="#0C2242" stroke-width="4"/><path d="M100 88a12 12 0 1 1-11 8" fill="none" stroke="#0C2242" stroke-width="4" stroke-linecap="round"/></g></svg><small>Safety Critical Labs</small></div><div class="pp-bc"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pp-pic3"/></svg><span>The test case is a simulated turbofan engine.</span></div></div></article>
+  <article class="pp-bk pp-b4"><div class="pp-pg"><div class="pp-kd">Open demonstration</div><h3>C-MAPSS Applied Verification Demonstration</h3><p>The code, settings and measured results that accompany the journal paper, open for anyone to run again.</p><dl><div><dt>Hosted on</dt><dd>GitHub</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>Data</dt><dd>C-MAPSS, a public NASA dataset</dd></div></dl><a class="pp-rd" href="https://github.com/safetycriticallabs/cmapss-verification-demo">Open the repository</a></div>
+  <div class="pp-cv" aria-hidden="true"><div class="pp-fr"><div class="pp-kd">Open demonstration</div><b>Code and results</b><svg viewBox="0 0 200 200" aria-hidden="true"><g id="pp-pic4"><rect x="14" y="34" width="172" height="132" rx="10" fill="#FBFAF6" stroke="#0C2242" stroke-width="5"/><path d="M14 60h172" stroke="#0C2242" stroke-width="5"/><path d="M34 80l14 12-14 12" fill="none" stroke="#C8962A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#5E9FDB"><rect x="66" y="118" width="18" height="32"/><rect x="92" y="98" width="18" height="52"/><rect x="118" y="108" width="18" height="42"/><rect x="144" y="82" width="18" height="68"/></g></g></svg><small>Safety Critical Labs</small></div><div class="pp-bc"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pp-pic4"/></svg><span>Each measured result comes from a script in the repository.</span></div></div></article>
+  </div><div class="pp-slots" role="group" aria-label="Choose a paper"><button type="button"><span class="pp-ho"></span><span class="pp-nm">Framework</span><i></i></button><button type="button"><span class="pp-ho"></span><span class="pp-nm">White paper</span><i></i></button><button type="button"><span class="pp-ho"></span><span class="pp-nm">Journal paper</span><i></i></button><button type="button"><span class="pp-ho"></span><span class="pp-nm">Open demo</span><i></i></button></div></div><div class="pp-ctl"><button type="button" data-pp-replay>Replay</button><button type="button" data-pp-pause aria-label="Pause the animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="pp-pz"><rect x="3" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/></g><path class="pp-pl" d="M4 2.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button></div></div>
+  </div>
   <div class="ar-cite">
-    <div class="ar-row"><span>Document</span><span>Requirements and Verification Standards for Artificial Intelligence in Safety-Critical Applications, Version 3.7</span></div>
     <div class="ar-row"><span>Cite this</span><span><a href="https://doi.org/10.5281/zenodo.19024420">10.5281/zenodo.19024420</a> (all versions, always the current one)</span></div>
     <div class="ar-row"><span>Version history</span><span>v1.0 (March 2026), v2.0 (April 2026), v3.0 (May 2026, thirteen areas established), v3.6 (13 August 2026), v3.7 (15 September 2026, current). Version 4.0 is not yet published. Its text can be read on the <a href="/standards-comment">standards comment page</a>, and it goes to Zenodo after the comment window on the eight standards closes. The <a href="/framework-4-0-comment">record of the Version 4.0 comment window</a> is published. See the <a href="/updates">release history</a>.</span></div>
     <div class="ar-row"><span>Local copies</span><span><a href="/docs/AI_Requirements_Framework_v3_7.pdf">Framework v3.7 (PDF, 1.5 MB)</a>, a copy of the Zenodo deposit. The white paper, revised for Version 4.0, is <a href="https://ssrn.com/abstract=6875639">published on SSRN</a>. Cite the framework at the concept DOI, not at these files.</span></div>
     <div class="ar-row"><span>Peer-reviewed paper</span><span><a href="https://doi.org/10.1038/s41598-026-83802-x">Evidence-based certification of artificial intelligence in safety-critical systems</a>, Scientific Reports (2026), open access. It applies part of the framework to a fault-detection network on simulated turbofan data.</span></div>
     <div class="ar-row"><span>License</span><span>CC BY-SA 4.0. Free to read, cite and reproduce with attribution.</span></div>
   </div>
-  <div class="ar-btns"><a class="ar-btn ar-btn-dark" href="https://doi.org/10.5281/zenodo.19024420">Download the framework <span aria-hidden="true">&rarr;</span></a><a class="ar-btn" href="https://ssrn.com/abstract=6875639">Read the white paper on SSRN <span aria-hidden="true">&rarr;</span></a></div>
 </div></section>
 
 </main>
@@ -528,6 +638,66 @@ body { background: #FAF9F5; }
     b.setAttribute('aria-label', p ? 'Play the animation' : 'Pause the animation');
   });
 })();
+</script>
+<script>
+/* The two pictures of sections 04 and 06. */
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+/* stage(): starts a picture when it comes into view, stops it off screen, and runs Pause and Replay.
+   build(add) adds animations. Every animation runs toward the page's own CSS, so the still version is the page without script. */
+const stage=(root,build,hooks={})=>{
+  let list=[],held=false,seen=false,on=false;
+  root.classList.add('pp-js');
+  const st=root.querySelector('.pp-stage'),pb=st.querySelector('[data-pp-pause]'),rb=st.querySelector('[data-pp-replay]');
+  const add=(el,frames,delay,duration,opt)=>{const a=el.animate(frames,{delay,duration,fill:'backwards',easing:'cubic-bezier(.3,.7,.3,1)',...opt});a.pause();list.push(a);return a};
+  const run=()=>{const go=on&&seen&&!held;list.forEach(a=>go?a.playState==='paused'&&a.play():a.playState==='running'&&a.pause());
+    st.classList.toggle('pp-off',held||!on);pb.setAttribute('aria-label',held||!on?'Play the animation':'Pause the animation');hooks.run?.(go)};
+  const start=()=>{list.forEach(a=>a.cancel());list=[];on=true;held=false;build(add);run()};
+  const stop=()=>{list.forEach(a=>a.cancel());list=[];on=false;run()};
+  pb.onclick=()=>{if(!on)return start();held=!held;run()};
+  rb.onclick=()=>{hooks.replay?.();start()};
+  const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()},{threshold:.25});io.observe(st);
+  calm.matches?stop():start();
+  calm.addEventListener('change',()=>calm.matches?stop():start());
+  return{isOn:()=>on,hold:()=>{held=true;run()}}};
+const $=(r,s)=>[...r.querySelectorAll(s)];
+/* Written in order */
+{const r=document.querySelector('.pp-order'),sc=r.querySelector('.pp-scroller'),cells=$(r,'.pp-cell');
+/* The frame follows the papers as they are written, until a visitor moves it sideways by hand. Replay starts it following again. */
+let last=0;
+const follow=i=>{const m=sc.scrollWidth-sc.clientWidth;if(m>4&&Math.abs(sc.scrollLeft-Math.min(last,m))<5){last=Math.max(0,Math.min(m,cells[i].offsetLeft-(sc.clientWidth-cells[i].offsetWidth)/2));sc.scrollTo({left:last,behavior:'smooth'})}};
+const at=[700,4300,7500,11300],loop=13200,L=11000;
+stage(r,add=>{
+  last=0;sc.scrollTo({left:0});
+  $(r,'[data-pp-p]').forEach((c,i)=>{const t=at[i],s=c.querySelector('.pp-sheet'),w=$(s,'.pp-w');
+    add(c,[{transform:'none'},{transform:'translateY(-14px) rotate(-.6deg)',offset:.18},{transform:'translateY(-14px) rotate(-.6deg)',offset:.82},{transform:'none'}],t,2900,{easing:'ease-in-out'}).onfinish=()=>follow(Math.min(i+1,4));
+    w.forEach((e,j)=>add(e,[{opacity:0,transform:'scaleX(.05)'},{opacity:1,transform:'none'}],t+300+j*1700/w.length,380));
+    add(c.querySelector('.pp-tag'),[{opacity:0,transform:'translateY(-26px) rotate(9deg) scale(1.3)'},{opacity:1,transform:'rotate(-5deg)'}],t+(i===3?3000:2350),420)});
+  const f=$(r,'.pp-flag');[3700,10500].forEach((t,i)=>add(f[i],[{transform:'scaleY(0)'},{transform:'scaleY(1.08)',offset:.7},{transform:'none'}],t,520));
+  add(r.querySelector('.pp-go'),[{transform:'scaleX(0)',easing:'linear'},{transform:'scaleX(.23)',offset:.21},{transform:'scaleX(.485)',offset:.48},{transform:'scaleX(.745)',offset:.72},{transform:'none',offset:1}],700,13500,{easing:'linear',fill:'both'});
+  /* the two endings repeat; the four papers stay as they are */
+  const o={iterations:Infinity,easing:'linear'},show=(el,a,b,x,y)=>add(el,[{...x,offset:0},{...x,offset:a},{...y,offset:a+.05,easing:'linear'},{...y,offset:b},{...x,offset:b+.04},{...x,offset:1}],loop,L,o);
+  const h={opacity:0},v={opacity:1},E='cubic-bezier(.2,.8,.3,1)';
+  show(r.querySelector('.pp-yes'),0,.48,h,v);show(r.querySelector('.pp-dy'),0,.48,h,v);
+  show(r.querySelector('.pp-no'),.52,.95,h,v);show(r.querySelector('.pp-dn'),.52,.95,h,v);show(r.querySelector('.pp-slot span'),.56,.95,h,v);
+  const dn={transform:'translateY(-135%) rotate(-7deg)'},up={transform:'none'};
+  add(r.querySelector('.pp-last .pp-sheet'),[{...dn,offset:0},{...dn,offset:.12,easing:E},{...up,offset:.22},{...up,offset:.48,easing:'ease-in'},{...dn,offset:.55},{...dn,offset:1}],loop,L,o);
+})}
+/* Open the papers. The small covers are the books themselves, scaled into their places. */
+{const r=document.querySelector('.pp-books'),st=r.querySelector('.pp-stage'),bk=$(r,'.pp-bk'),bt=$(r,'.pp-slots button'),area=r.querySelector('.pp-area');
+let n=0,bar=null,auto=true,live=false,api;
+const place=()=>{const ho=bt.map(b=>b.querySelector('.pp-ho'));ho.forEach(h=>h.style.aspectRatio=bk[0].offsetWidth+'/'+bk[0].offsetHeight);const a=area.getBoundingClientRect();bk.forEach((b,i)=>{const h=ho[i].getBoundingClientRect();
+  b.style.setProperty('--pp-dx',h.left-a.left-b.offsetLeft+'px');b.style.setProperty('--pp-dy',h.top-a.top+'px');b.style.setProperty('--pp-s',h.width/b.offsetWidth)})};
+const draw=()=>{bk.forEach((b,i)=>{b.classList.toggle('pp-on',i===n);b.querySelector('.pp-pg').inert=i!==n});bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+const tick=()=>{bar?.cancel();bar=null;if(!auto||!live)return;bar=bt[n].querySelector('i').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:10000});bar.onfinish=()=>{n=(n+1)%bk.length;draw();tick()}};
+bt.forEach((b,i)=>b.onclick=()=>{auto=false;bar?.cancel();bar=null;n=i;draw();api.hold()});
+area.addEventListener('focusin',()=>{auto=false;bar?.cancel();bar=null;api.hold()});
+/* The page is given the height its longest booklet needs, where that is more than the height the styles give it. */
+const fit=()=>{area.style.minHeight=Math.ceil(Math.max(...bk.map(b=>{const g=b.querySelector('.pp-pg'),l=g.lastElementChild,p=l.previousElementSibling,c=getComputedStyle(g);
+  return p.offsetTop+p.offsetHeight+parseFloat(c.rowGap)+l.offsetHeight+parseFloat(c.paddingBottom)+2*parseFloat(c.borderTopWidth)})))+'px'};
+r.classList.add('pp-js');st.classList.add('pp-set');fit();place();draw();setTimeout(()=>st.classList.remove('pp-set'),400);new ResizeObserver(place).observe(area);addEventListener('resize',()=>{fit();place()});document.fonts?.ready.then(()=>{fit();place()});
+api=stage(r,()=>{},{run:go=>{live=go;if(go){auto=true;bar?bar.play():tick()}else bar?.pause()},replay:()=>{n=0;auto=true;bar?.cancel();bar=null;draw()}});}
+}
 </script>
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>

@@ -50,6 +50,43 @@ CONCEPT_DOI = "10.5281/zenodo.19024420"
 AREA_RE = re.compile(r"^AI-(\d{1,2})$")
 SUB_RE = re.compile(r"^AI-(\d{1,2})\.(\d{1,2})$")
 
+# The index at the top of the page: for each area its title in plain words and the failure it prevents. These lines
+# are a summary by Safety Critical Labs and are not in framework.json, so they are kept here, with the framework
+# version they were written for. The build stops if framework.json names other areas or carries another version,
+# so a new framework version cannot go out under an index written for the old one: read the lines against the new
+# text, correct them, then set INDEX_VERSION.
+INDEX_VERSION = "3.7"
+INDEX_HEADING = "The thirteen areas, and the failure each prevents"
+INDEX_NOTE = "These lines are a summary by Safety Critical Labs. They are not part of the framework text below."
+AREA_INDEX = [
+    ("AI-1", "Operational and data foundations",
+     "A system evaluated on data it effectively trained on, reporting skill it does not have outside its declared operating domain."),
+    ("AI-2", "Addressing AI bias",
+     "Outcomes that are systematically worse for some users because the training data encoded a historical bias."),
+    ("AI-3", "ML test coverage",
+     "Strong average performance that hides untested edge cases, boundary conditions, and injected failure modes."),
+    ("AI-4", "Continuous validation",
+     "A model accurate at deployment quietly drifting wrong as the world changes around it."),
+    ("AI-5", "Hallucination prevention",
+     "An AI stating fabricated facts, policies, or values with the same confidence as correct ones."),
+    ("AI-6", "Out-of-distribution detection",
+     "The model meeting an input unlike anything it was trained on and responding as if it were routine."),
+    ("AI-7", "Adversarial robustness",
+     "Inputs, training data, or the model itself manipulated by an adversary to force a chosen failure."),
+    ("AI-8", "Explainability",
+     "A safety-critical decision that cannot be inspected, questioned, or justified after the fact."),
+    ("AI-9", "Human-AI teaming",
+     "Operators who over-trust, under-trust, or lose the authority to override the AI when it matters."),
+    ("AI-10", "Privacy and data protection",
+     "Personal or protected data exposed, retained, or transferred without lawful basis or control."),
+    ("AI-11", "Multi-model systems",
+     "One model’s error cascading through a chain of models into a system-level failure."),
+    ("AI-12", "Neural networks",
+     "Network-specific failures: miscalibrated confidence, brittle features, and unverified deployment transforms."),
+    ("AI-13", "Continuous learning and adaptation",
+     "A model that keeps learning after deployment teaching itself the wrong thing, unnoticed."),
+]
+
 
 def esc(s):
     """Every value out of framework.json passes through here, text and attributes alike."""
@@ -197,6 +234,17 @@ for a in areas:
 
 body = "\n".join(sections)
 
+if [a["id"] for a in areas] != [i[0] for i in AREA_INDEX]:
+    sys.exit("generate_requirements.py: AREA_INDEX does not name the areas of framework.json one for one and in order")
+if version != INDEX_VERSION:
+    sys.exit(f"generate_requirements.py: the index at the top of the page was written for Version {INDEX_VERSION} and "
+             f"framework.json is Version {version}. Read the lines of AREA_INDEX against the new text, correct them, "
+             "then set INDEX_VERSION.")
+index_rows = "\n".join(
+    f'        <li><a href="#{esc(anchor(i))}"><span class="req-id">{esc(i)}</span>'
+    f'<span class="req-index-t">{esc(t)}</span><span class="req-index-p">{esc(p)}</span></a></li>'
+    for i, t, p in AREA_INDEX)
+
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -236,10 +284,24 @@ html {{ scroll-behavior: auto; }}
 .req-section {{ padding: calc(var(--section-space) / 2) 40px; }}
 @media (max-width: 880.98px) {{ .req-section {{ padding: calc(var(--section-space) / 2) 24px; }} }}
 
-.req-toc {{ list-style: none; padding: 0; margin: 0 0 56px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 18px; }}
-.req-toc li {{ font-size: 14px; }}
-.req-toc a {{ color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }}
-.req-toc a:hover {{ color: var(--blue); border-bottom-color: rgba(46,109,180,0.3); }}
+/* The index of the thirteen areas. Its lines are our summary and not framework text: the line under its heading says so. */
+.req-index {{ margin: 0 0 64px; }}
+.req-index h2 {{ font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }}
+.prose p.req-index-note {{ margin: 0 0 22px; font-size: 0.94rem; color: var(--ink-2); }}
+.req-index-list {{ list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(12,34,66,0.13); }}
+.req-index-list li {{ margin: 0; padding: 0; }}
+.req-index-list li::before {{ content: none; }}
+.req-index-list a {{ display: grid; grid-template-columns: 58px minmax(0, 0.8fr) minmax(0, 1.45fr); gap: 4px 20px; align-items: baseline; padding: 13px 0; border-top: 1px solid rgba(12,34,66,0.13); text-decoration: none; color: var(--ink); }}
+.req-index-list .req-id {{ margin-right: 0; }}
+.req-index-t {{ font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--ink); }}
+.req-index-p {{ font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--ink-2); }}
+.req-index-list a:hover {{ background: rgba(46,109,180,0.06); box-shadow: -10px 0 0 rgba(46,109,180,0.06), 10px 0 0 rgba(46,109,180,0.06); }}
+.req-index-list a:hover .req-index-t {{ color: var(--blue-dk); }}
+.req-index-list a:focus-visible {{ outline: 2px solid #DCB34B; outline-offset: 2px; }}
+@media (max-width: 640px) {{
+  .req-index-list a {{ grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; }}
+  .req-index-p {{ grid-column: 1 / -1; }}
+}}
 .req-area {{ margin-bottom: 56px; }}
 .req-area > h2 {{ font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; scroll-margin-top: 90px; }}
 .req-area {{ scroll-margin-top: 90px; }}   /* the area anchors (#ai-N) are on the section, so it clears the fixed nav too */
@@ -282,7 +344,7 @@ html {{ scroll-behavior: auto; }}
       verified, and the criteria that decide whether the verification succeeded. This is the same
       text as the deposited record; cite the framework at the concept DOI
       <a href="https://doi.org/{CONCEPT_DOI}" rel="noopener">{CONCEPT_DOI}</a>, not at this URL.
-      The <a href="/architecture#framework">framework overview</a> summarizes the thirteen areas, and
+      The <a href="/architecture">architecture page</a> shows how the framework and the eight standards fit together, and
       <a href="/search">Ask SCL</a> answers questions grounded in this text.
     </p>
   </div>
@@ -290,9 +352,13 @@ html {{ scroll-behavior: auto; }}
 
   <section class="req-section">
   <div class="req-wrap prose">
-    <ul class="req-toc">
-{chr(10).join(f'      <li><a href="#{esc(anchor(a["id"]))}">{esc(a["id"])}</a></li>' for a in areas)}
-    </ul>
+    <nav class="req-index" aria-labelledby="req-index-h">
+      <h2 id="req-index-h">{esc(INDEX_HEADING)}</h2>
+      <p class="req-index-note">{esc(INDEX_NOTE)}</p>
+      <ol class="req-index-list" role="list">
+{index_rows}
+      </ol>
+    </nav>
 
 {body}
 

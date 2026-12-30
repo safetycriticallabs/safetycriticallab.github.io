@@ -37,10 +37,24 @@ html { scroll-behavior: auto; }
 .req-section { padding: calc(var(--section-space) / 2) 40px; }
 @media (max-width: 880.98px) { .req-section { padding: calc(var(--section-space) / 2) 24px; } }
 
-.req-toc { list-style: none; padding: 0; margin: 0 0 56px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 18px; }
-.req-toc li { font-size: 14px; }
-.req-toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
-.req-toc a:hover { color: var(--blue); border-bottom-color: rgba(46,109,180,0.3); }
+/* The index of the thirteen areas. Its lines are our summary and not framework text: the line under its heading says so. */
+.req-index { margin: 0 0 64px; }
+.req-index h2 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
+.prose p.req-index-note { margin: 0 0 22px; font-size: 0.94rem; color: var(--ink-2); }
+.req-index-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid rgba(12,34,66,0.13); }
+.req-index-list li { margin: 0; padding: 0; }
+.req-index-list li::before { content: none; }
+.req-index-list a { display: grid; grid-template-columns: 58px minmax(0, 0.8fr) minmax(0, 1.45fr); gap: 4px 20px; align-items: baseline; padding: 13px 0; border-top: 1px solid rgba(12,34,66,0.13); text-decoration: none; color: var(--ink); }
+.req-index-list .req-id { margin-right: 0; }
+.req-index-t { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.req-index-p { font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--ink-2); }
+.req-index-list a:hover { background: rgba(46,109,180,0.06); box-shadow: -10px 0 0 rgba(46,109,180,0.06), 10px 0 0 rgba(46,109,180,0.06); }
+.req-index-list a:hover .req-index-t { color: var(--blue-dk); }
+.req-index-list a:focus-visible { outline: 2px solid #DCB34B; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .req-index-list a { grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; }
+  .req-index-p { grid-column: 1 / -1; }
+}
 .req-area { margin-bottom: 56px; }
 .req-area > h2 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; margin: 0 0 8px; scroll-margin-top: 90px; }
 .req-area { scroll-margin-top: 90px; }   /* the area anchors (#ai-N) are on the section, so it clears the fixed nav too */
@@ -141,7 +155,7 @@ html { scroll-behavior: auto; }
       verified, and the criteria that decide whether the verification succeeded. This is the same
       text as the deposited record; cite the framework at the concept DOI
       <a href="https://doi.org/10.5281/zenodo.19024420" rel="noopener">10.5281/zenodo.19024420</a>, not at this URL.
-      The <a href="/architecture">framework overview</a> summarizes the thirteen areas, and
+      The <a href="/architecture">architecture page</a> shows how the framework and the eight standards fit together, and
       <a href="/search">Ask SCL</a> answers questions grounded in this text.
     </p>
   </div>
@@ -149,21 +163,25 @@ html { scroll-behavior: auto; }
 
   <section class="req-section">
   <div class="req-wrap prose">
-    <ul class="req-toc">
-      <li><a href="#ai-1">AI-1</a></li>
-      <li><a href="#ai-2">AI-2</a></li>
-      <li><a href="#ai-3">AI-3</a></li>
-      <li><a href="#ai-4">AI-4</a></li>
-      <li><a href="#ai-5">AI-5</a></li>
-      <li><a href="#ai-6">AI-6</a></li>
-      <li><a href="#ai-7">AI-7</a></li>
-      <li><a href="#ai-8">AI-8</a></li>
-      <li><a href="#ai-9">AI-9</a></li>
-      <li><a href="#ai-10">AI-10</a></li>
-      <li><a href="#ai-11">AI-11</a></li>
-      <li><a href="#ai-12">AI-12</a></li>
-      <li><a href="#ai-13">AI-13</a></li>
-    </ul>
+    <nav class="req-index" aria-labelledby="req-index-h">
+      <h2 id="req-index-h">The thirteen areas, and the failure each prevents</h2>
+      <p class="req-index-note">These lines are a summary by Safety Critical Labs. They are not part of the framework text below.</p>
+      <ol class="req-index-list" role="list">
+        <li><a href="#ai-1"><span class="req-id">AI-1</span><span class="req-index-t">Operational and data foundations</span><span class="req-index-p">A system evaluated on data it effectively trained on, reporting skill it does not have outside its declared operating domain.</span></a></li>
+        <li><a href="#ai-2"><span class="req-id">AI-2</span><span class="req-index-t">Addressing AI bias</span><span class="req-index-p">Outcomes that are systematically worse for some users because the training data encoded a historical bias.</span></a></li>
+        <li><a href="#ai-3"><span class="req-id">AI-3</span><span class="req-index-t">ML test coverage</span><span class="req-index-p">Strong average performance that hides untested edge cases, boundary conditions, and injected failure modes.</span></a></li>
+        <li><a href="#ai-4"><span class="req-id">AI-4</span><span class="req-index-t">Continuous validation</span><span class="req-index-p">A model accurate at deployment quietly drifting wrong as the world changes around it.</span></a></li>
+        <li><a href="#ai-5"><span class="req-id">AI-5</span><span class="req-index-t">Hallucination prevention</span><span class="req-index-p">An AI stating fabricated facts, policies, or values with the same confidence as correct ones.</span></a></li>
+        <li><a href="#ai-6"><span class="req-id">AI-6</span><span class="req-index-t">Out-of-distribution detection</span><span class="req-index-p">The model meeting an input unlike anything it was trained on and responding as if it were routine.</span></a></li>
+        <li><a href="#ai-7"><span class="req-id">AI-7</span><span class="req-index-t">Adversarial robustness</span><span class="req-index-p">Inputs, training data, or the model itself manipulated by an adversary to force a chosen failure.</span></a></li>
+        <li><a href="#ai-8"><span class="req-id">AI-8</span><span class="req-index-t">Explainability</span><span class="req-index-p">A safety-critical decision that cannot be inspected, questioned, or justified after the fact.</span></a></li>
+        <li><a href="#ai-9"><span class="req-id">AI-9</span><span class="req-index-t">Human-AI teaming</span><span class="req-index-p">Operators who over-trust, under-trust, or lose the authority to override the AI when it matters.</span></a></li>
+        <li><a href="#ai-10"><span class="req-id">AI-10</span><span class="req-index-t">Privacy and data protection</span><span class="req-index-p">Personal or protected data exposed, retained, or transferred without lawful basis or control.</span></a></li>
+        <li><a href="#ai-11"><span class="req-id">AI-11</span><span class="req-index-t">Multi-model systems</span><span class="req-index-p">One model’s error cascading through a chain of models into a system-level failure.</span></a></li>
+        <li><a href="#ai-12"><span class="req-id">AI-12</span><span class="req-index-t">Neural networks</span><span class="req-index-p">Network-specific failures: miscalibrated confidence, brittle features, and unverified deployment transforms.</span></a></li>
+        <li><a href="#ai-13"><span class="req-id">AI-13</span><span class="req-index-t">Continuous learning and adaptation</span><span class="req-index-p">A model that keeps learning after deployment teaching itself the wrong thing, unnoticed.</span></a></li>
+      </ol>
+    </nav>
 
   <section class="req-area" id="ai-1">
     <h2><span class="req-id">AI-1</span> Operational and Data Foundations</h2>

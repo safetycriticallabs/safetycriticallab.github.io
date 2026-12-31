@@ -230,6 +230,76 @@
 }
 </style>
 <link rel="stylesheet" href="/paper.css">
+<style id="pp-css">
+/* THE PICTURE of the record by month. Every new name starts with pp.
+   Without script it is a still: the script adds pp-js, and every animation runs toward these rules. */
+/* The stage, the sky and the controls */
+.pp{--pp-navy:#0C2242;--pp-ink2:#33475F;--pp-gold:#C8962A;--pp-gold2:#E9C766;--pp-goldtext:#8A6A22;--pp-paper:#FBFAF6;--pp-sky1:#5E9FDB;--pp-sky2:#CBE5F6;color:var(--pp-navy);font:17px/1.55 'DM Sans',system-ui,sans-serif}
+.pp *{box-sizing:border-box;min-width:0}
+.pp h3,.pp h4,.pp p,.pp dl,.pp dd,.pp ul,.pp ol{margin:0}
+.pp p{color:var(--pp-ink2)}
+.pp-stage{position:relative;border-radius:16px;overflow:hidden;isolation:isolate}
+.pp-air{background:linear-gradient(var(--pp-sky1),var(--pp-sky2) 82%)}
+.pp-stage svg{display:block}
+.pp-cloud{position:absolute;z-index:-2;width:190px;animation:pp-float 46s ease-in-out infinite alternate}
+.pp-c1{left:4%;top:16px}.pp-c2{left:46%;top:-20px;width:240px;animation-duration:60s}.pp-c3{left:82%;top:34px;width:150px;animation-duration:38s}
+@keyframes pp-float{to{transform:translateX(70px)}}
+.pp-dune{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:200px}
+.pp-ctl{display:none}.pp-js .pp-ctl{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;gap:4px;z-index:5}
+.pp-ctl button{height:30px;min-width:30px;display:grid;place-items:center;padding:0;border:0;border-radius:15px;background:transparent;color:rgba(12,34,66,.28);font:500 13px/1 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:color .2s ease}
+.pp-ctl svg{width:14px;height:14px}.pp-ctl [data-pp-replay]{padding:0 9px;color:rgba(12,34,66,.7)}
+.pp-ctl button:hover,.pp-ctl button:focus-visible{color:rgba(12,34,66,.7)}.pp-ctl [data-pp-replay]:hover,.pp-ctl [data-pp-replay]:focus-visible{color:#0C2242}
+.pp-pl,.pp-off .pp-pz{display:none}.pp-off .pp-pl{display:inline}
+.pp button:focus-visible,.pp-scroller:focus-visible{outline:3px solid var(--pp-navy);outline-offset:2px}
+.pp-ctl button:focus-visible{outline:2px solid #DCB34B;outline-offset:2px}
+.pp-off .pp-cloud{animation-play-state:paused}
+@media(max-width:600px){.pp-cloud{width:130px}.pp-c1{left:-8%}.pp-c2{display:none}.pp-c3{left:66%;width:110px}}
+@media(prefers-reduced-motion:reduce){.pp-cloud{animation:none}}
+.pp-b1{--pp-c:#E9C766}.pp-b2{--pp-c:#7FAFDB}.pp-b3{--pp-c:#D9A27C}.pp-b4{--pp-c:#94CBD0}
+/* The record by month */
+.pp-b5{--pp-c:#B08A5E}
+.pp-record .pp-stage{padding:44px 30px 78px}
+.pp-record .pp-cap{margin:16px 0 0;font-weight:600;font-size:18px;color:var(--pp-navy)}
+.pp-record .pp-cap span{font-weight:400;font-size:16px}
+.pp-record .pp-cal{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end}
+.pp-record li{display:flex;flex-direction:column-reverse}
+.pp-record .pp-mo{border-top:3px solid var(--pp-navy);padding-top:7px;font-weight:600;text-align:center}
+.pp-record .pp-pile{display:flex;flex-direction:column-reverse;gap:9px;min-height:272px;padding-bottom:6px}
+.pp-record .pp-sh{display:block;min-height:84px;padding:9px 8px;background:var(--pp-paper);border:1.5px solid var(--pp-navy);border-top:9px solid var(--pp-c);border-radius:2px;font-size:13.5px;line-height:1.25;color:var(--pp-ink2);text-decoration:none;box-shadow:4px 5px 0 #1d3f6b2e}
+.pp-record .pp-sh b{display:block;color:var(--pp-navy);font-size:14px;line-height:1.15;margin-bottom:3px}
+.pp-record .pp-b1 b{font:500 17px 'IBM Plex Mono',ui-monospace,monospace}
+.pp-record a.pp-sh b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pp-record .pp-sh.pp-now{outline:4px solid var(--pp-gold);outline-offset:1px}
+.pp-record .pp-sh:nth-child(2n){transform:rotate(1.2deg)}.pp-record .pp-sh:nth-child(3n){transform:rotate(-1.4deg)}
+.pp-record a.pp-sh:hover{background:#fff;transform:translateY(-3px)}
+.pp-record a.pp-sh:focus-visible{outline:4px solid var(--pp-navy);outline-offset:2px}
+/* The focus ring wins over the gold line also while that line fades in. */
+.pp-record a.pp-now:focus-visible{outline-color:var(--pp-navy)!important}
+.pp-record .pp-key{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--pp-ink2)}
+.pp-record .pp-key li{display:flex;flex-direction:row;align-items:center;gap:8px}
+.pp-record .pp-key i{width:18px;height:14px;background:var(--pp-c);border:1.5px solid var(--pp-navy)}
+.pp-record .pp-key .pp-g{background:var(--pp-paper);border:3px solid var(--pp-gold)}
+@media(max-width:1200px){.pp-record .pp-b1 b{font-size:15px}}
+@media(max-width:1000px){.pp-record .pp-stage{padding:30px 16px 72px}
+.pp-record .pp-cal{grid-auto-flow:row;gap:7px}
+.pp-record .pp-cal li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;border-top:2px solid #0b224259;padding-top:7px}
+.pp-record .pp-cal li:has(.pp-pile:empty){display:none}
+.pp-record .pp-mo{border:0;padding:0;text-align:left}
+.pp-record .pp-pile{flex-direction:row;min-height:30px;gap:8px;padding:0 4px 0 0}
+.pp-record .pp-sh{flex:0 1 128px;min-height:56px;padding:5px 7px;border-top-width:7px}}
+@media(max-width:560px){.pp-record .pp-sh,.pp-record .pp-sh b{font-size:13px}.pp-record .pp-b1 b{font-size:14px}}
+/* On the narrowest phones a month of three cards takes two lines, so that no title runs out of its card. */
+@media(max-width:374.98px){.pp-record .pp-pile{flex-wrap:wrap}.pp-record .pp-sh{flex:1 1 76px;max-width:calc(50% - 4px)}}
+/* Fitted to this page: the title at the left, the text at its right, the record under both */
+.pp-defs{position:absolute}
+.inner-hero .inner-hero-inner.pp-top{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px 64px}
+.inner-hero .pp-top .inner-hero-lead{max-width:none;margin:0 0 4px}
+.inner-hero .pp-record{max-width:var(--content-max);margin:40px auto 0;text-align:left}
+.updates-page-section{padding-top:64px}
+@media(max-width:880.98px){.inner-hero .inner-hero-inner.pp-top{grid-template-columns:minmax(0,1fr)}.inner-hero .pp-top .inner-hero-lead{margin:0}.inner-hero .pp-record{margin-top:32px}.updates-page-section{padding-top:48px}}
+/* On paper the cards stand on the page without the sky. */
+@media print{.pp-record .pp-ctl,.pp-record .pp-cloud,.pp-record .pp-dune{display:none}.pp-record .pp-stage{padding:0;background:none;overflow:visible}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -297,10 +367,12 @@
 
 <div class="page-shell">
 
-<!-- HERO -->
-<div class="inner-hero ph-beside" data-scene="updates">
+<!-- HERO. The title, the text beside it, and the record by month under both. The notebook drawing of this page
+     (scene "updates" in page-sky.js) is switched off by the class ph-plain, and its hook, data-scene, stays. The
+     drawing comes back when the class is ph-beside again and the record stands outside this hero. -->
+<div class="inner-hero ph-plain" data-scene="updates">
   <div class="fw-hero-glow"></div>
-  <div class="inner-hero-inner">
+  <div class="inner-hero-inner pp-top">
     <div>
       <div class="inner-hero-breadcrumb">
         <a href="/">Safety Critical Labs</a>
@@ -311,6 +383,53 @@
     <p class="inner-hero-lead">
       A running record of framework releases, trademark filings, publications submitted, and the institutional steps that build out the certification authority. Newest first.
     </p>
+  </div>
+  <svg class="pp-defs" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="pp-cloud" viewBox="0 0 330 135"><g fill="rgba(30,70,130,.16)" transform="translate(7 9)"><circle cx="50" cy="72" r="42"/><circle cx="125" cy="58" r="56"/><circle cx="212" cy="62" r="50"/><circle cx="276" cy="80" r="34"/><path d="M50 76h226v38H50z"/></g><g fill="#FBFAF6"><circle cx="50" cy="72" r="42"/><circle cx="125" cy="58" r="56"/><circle cx="212" cy="62" r="50"/><circle cx="276" cy="80" r="34"/><path d="M50 76h226v38H50z"/></g></symbol></svg>
+  <!-- THE RECORD BY MONTH. One card for each framework release and each paper of 2026, on the pile of its month,
+       the oldest first. A card that has an entry in the timeline below is a link to the id of that entry; a release
+       with no entry of its own is a plain card. The days are the publication dates on the Zenodo records. Without
+       script every card shows; the script lets the cards fall into place.
+       To add a release: 1. add its entry to the timeline below; 2. add one line to the pile of its month here, after
+       the last card of that pile, with the id of the entry as its address; 3. move pp-now and aria-current to it
+       from the card of the version it replaces. Version 4.0 gets its card when it is published. -->
+  <div class="pp pp-record">
+    <div class="pp-stage pp-air"><svg class="pp-cloud pp-c1" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c2" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-cloud pp-c3" viewBox="0 0 330 135" aria-hidden="true"><use href="#pp-cloud"/></svg><svg class="pp-dune" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 0 420 66 640 38S1020 0 1200 30V200H0Z" fill="#E9DFC8"/><path d="M0 96C240 62 520 116 760 98S1080 78 1200 96V200H0Z" fill="#F1EADB"/></svg>
+      <ol class="pp-cal" aria-label="Framework releases and papers in 2026, by month">
+        <li><span class="pp-mo">Mar</span><div class="pp-pile">
+          <a class="pp-sh pp-b1" href="#first-zenodo-deposit-citable-doi-registered"><b>v1.0</b>Mar 14</a>
+          <span class="pp-sh pp-b1"><b>v1.0.1</b>Mar 28</span>
+          <span class="pp-sh pp-b1"><b>v1.0.3</b>Mar 29</span></div></li>
+        <li><span class="pp-mo">Apr</span><div class="pp-pile">
+          <a class="pp-sh pp-b1" href="#framework-v2-0-risk-score-methodology"><b>v2.0</b>Apr 10</a>
+          <a class="pp-sh pp-b1" href="#framework-v2-1-1-human-factors-expansion"><b>v2.1.1</b>Apr 16</a>
+          <a class="pp-sh pp-b1" href="#framework-v2-1-odd-and-privacy"><b>v2.1.2</b>Apr 16</a></div></li>
+        <li><span class="pp-mo">May</span><div class="pp-pile">
+          <a class="pp-sh pp-b1" href="#framework-v2-1-3-deployment-format-validation"><b>v2.1.3</b>May</a>
+          <a class="pp-sh pp-b1" href="#framework-v3-0-released-architecture-and-paradigm-requirements"><b>v3.0</b>May 6</a></div></li>
+        <li><span class="pp-mo">Jun</span><div class="pp-pile">
+          <a class="pp-sh pp-b1" href="#framework-v3-1-released-refinements-and-clarifications"><b>v3.1</b>Jun 11</a>
+          <a class="pp-sh pp-b1" href="#framework-v3-3-released"><b>v3.3</b>Jun 14</a>
+          <a class="pp-sh pp-b2" href="#white-paper-posted-on-ssrn"><b>White paper</b>June</a></div></li>
+        <li><span class="pp-mo">Jul</span><div class="pp-pile">
+          <a class="pp-sh pp-b1" href="#framework-v3-4-released"><b>v3.4</b>Jul 9</a>
+          <a class="pp-sh pp-b1" href="#framework-v3-5-released"><b>v3.5</b>Jul 29</a>
+          <a class="pp-sh pp-b4" href="#open-verification-demonstration-on-nasa-turbofan-data"><b>Open demo</b>July</a></div></li>
+        <li><span class="pp-mo">Aug</span><div class="pp-pile">
+          <a class="pp-sh pp-b1" href="#framework-v3-6-released"><b>v3.6</b>Aug 13</a></div></li>
+        <li><span class="pp-mo">Sep</span><div class="pp-pile">
+          <a class="pp-sh pp-b1 pp-now" href="#framework-v3-7-released" aria-current="true"><b>v3.7</b>Sep 15</a>
+          <a class="pp-sh pp-b2" href="#white-paper-revised-to-v3-7"><b>White paper</b>Revised, Sep</a></div></li>
+        <li><span class="pp-mo">Oct</span><div class="pp-pile"></div></li>
+        <li><span class="pp-mo">Nov</span><div class="pp-pile"></div></li>
+        <li><span class="pp-mo">Dec</span><div class="pp-pile">
+          <a class="pp-sh pp-b5" href="#eight-standards-open-for-public-comment"><b>Eight drafts</b>Dec 21</a>
+          <a class="pp-sh pp-b2 pp-now" href="#eight-standards-open-for-public-comment" aria-current="true"><b>White paper</b>Revised, Dec</a>
+          <a class="pp-sh pp-b3 pp-now" href="#paper-published-in-scientific-reports" aria-current="true"><b>Journal paper</b>Dec 22</a></div></li>
+      </ol>
+      <div class="pp-ctl"><button type="button" data-pp-replay>Replay</button><button type="button" data-pp-pause aria-label="Pause the animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><g class="pp-pz"><rect x="3" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="0.8" fill="currentColor"/></g><path class="pp-pl" d="M4 2.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button></div>
+    </div>
+    <p class="pp-cap">Framework releases and papers, by month. <span>Select an underlined card to go to its entry.</span></p>
+    <ul class="pp-key" aria-label="Card colors"><li><i class="pp-b1"></i>Framework</li><li><i class="pp-b2"></i>White paper</li><li><i class="pp-b3"></i>Journal paper</li><li><i class="pp-b4"></i>Open demonstration</li><li><i class="pp-b5"></i>Standards drafts</li><li><i class="pp-g"></i>Current</li></ul>
   </div>
 </div>
 
@@ -824,6 +943,39 @@
     });
   });
 })();
+</script>
+<script>
+/* The picture of the record by month. */
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+/* stage(): starts a picture when it comes into view, stops it off screen, and runs Pause and Replay.
+   build(add) adds animations. Every animation runs toward the page's own CSS, so the still version is the page without script. */
+const stage=(root,build,hooks={})=>{
+  let list=[],held=false,seen=false,on=false;
+  root.classList.add('pp-js');
+  const st=root.querySelector('.pp-stage'),pb=st.querySelector('[data-pp-pause]'),rb=st.querySelector('[data-pp-replay]');
+  const add=(el,frames,delay,duration,opt)=>{const a=el.animate(frames,{delay,duration,fill:'backwards',easing:'cubic-bezier(.3,.7,.3,1)',...opt});a.pause();list.push(a);return a};
+  const run=()=>{const go=on&&seen&&!held;list.forEach(a=>go?a.playState==='paused'&&a.play():a.playState==='running'&&a.pause());
+    st.classList.toggle('pp-off',held||!on);pb.setAttribute('aria-label',held||!on?'Play the animation':'Pause the animation');hooks.run?.(go)};
+  const start=()=>{list.forEach(a=>a.cancel());list=[];on=true;held=false;build(add);run()};
+  const stop=()=>{list.forEach(a=>a.cancel());list=[];on=false;run()};
+  pb.onclick=()=>{if(!on)return start();held=!held;run()};
+  rb.onclick=()=>{hooks.replay?.();start()};
+  const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()},{threshold:.25});io.observe(st);
+  calm.matches?stop():start();
+  calm.addEventListener('change',()=>calm.matches?stop():start());
+  return{isOn:()=>on,hold:()=>{held=true;run()}}};
+const $=(r,s)=>[...r.querySelectorAll(s)];
+/* The record by month. The cards fall onto the piles of their months, the oldest first, and the gold line of the
+   current ones comes last. Every animation runs toward the page's own CSS, so without script every card shows. */
+{const r=document.querySelector('.pp-record');
+stage(r,add=>{$(r,'.pp-sh').forEach((s,i,a)=>{const t=400+i*270,end=getComputedStyle(s).transform;
+  add(s,[{opacity:0,transform:`translateY(-240px) rotate(${i%2?-14:12}deg)`},{opacity:1,offset:.25},{opacity:1,transform:'translateY(5px) rotate(0deg)',offset:.8},{opacity:1,transform:end}],t,800,{easing:'cubic-bezier(.4,0,.5,1)'});
+  if(s.classList.contains('pp-now'))add(s,[{outlineColor:'transparent'},{outlineColor:'transparent',offset:.6},{outlineColor:'#C8962A'}],0,400+(a.length-1)*270+1000,{easing:'linear'})})});
+/* A card leads to its entry. If a filter hides that entry, the filter goes back to All first, so the jump has a place to land. */
+r.addEventListener('click',e=>{const a=e.target.closest('a.pp-sh'),row=a&&document.getElementById(a.hash.slice(1));
+  if(row&&!row.getClientRects().length)document.querySelector('.updates-filter-chip[data-filter="all"]').click()})}
+}
 </script>
 <script src="/footer.js" defer></script>
 <script src="/nav.js" defer></script>

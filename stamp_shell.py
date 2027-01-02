@@ -133,7 +133,7 @@ MARK = "SCL"
 NAME = "Safety Critical Labs"
 WHAT = "AI Safety Research and Certification Authority"
 # The copyright's year. Change it here at the new year and run this file.
-YEAR = "2026"
+YEAR = "2027"
 # The lists are the header's four doors, each under its own name with its own
 # links, in the header's order. These are the links that only the footer adds,
 # after a door's own. A name here that is no door stops the run.
